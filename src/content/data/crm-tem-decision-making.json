@@ -1,0 +1,285 @@
+{
+  "version": "1.0",
+  "sectionId": "crm-tem-decision-making",
+  "sectionTitle": "Multi-Crew CRM, TEM & Human Factors",
+  "sectionDescription": "Transitioning from single-pilot IFR to multi-crew airline flight decks: PF/PM division, automation discipline, TEM, DODAR/FORDEC, PACE assertiveness, startle, and CAO 48.1 fatigue.",
+  "categories": [
+    {
+      "id": "crm-multicrew",
+      "title": "Multi-Crew Operations & Decision-Making",
+      "description": "PF/PM roles, FMA callouts, TEM, DODAR/FORDEC structured decisions, and PACE graded assertiveness.",
+      "moduleIds": ["CRM-001", "CRM-002"]
+    },
+    {
+      "id": "crm-human-factors",
+      "title": "Startle, Workload & Fatigue (CAO 48.1)",
+      "description": "Managing startle effect, task shedding, circadian lows (WOCL), and CASA fatigue risk management.",
+      "moduleIds": ["CRM-003"]
+    }
+  ],
+  "modules": [
+    {
+      "id": "CRM-001",
+      "title": "Multi-Crew PF/PM Roles, Callouts & Automation Discipline",
+      "categoryId": "crm-multicrew",
+      "level": "airline",
+      "estReadingMinutes": 8,
+      "tags": ["crm", "pf-pm", "fma", "automation", "incapacitation", "multi-crew"],
+      "summary": "How airline flight decks split flying and monitoring cleanly, keep automation transparent via FMA callouts, and handle subtle pilot incapacitation.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "PF (Pilot Flying) controls the flight path (manually or by directing autopilot/MCP/FCU inputs), monitors energy/FMA, and calls for configuration changes and checklists.",
+            "PM (Pilot Monitoring — never 'pilot not flying') actively monitors flight path, FMA modes, energy, and deviations; handles ATC radio, sets MCP/FCU when PF is hand-flying, runs checklists, and intervenes promptly if limits are exceeded.",
+            "Golden Rules of Automation: (1) Always verify and announce every Flight Mode Annunciator (FMA) change out loud; (2) If the aircraft is NOT doing what you expect, step DOWN a level of automation immediately (e.g., VNAV → FLCH/VS → hand-fly) rather than head-down typing into the FMC at low altitude.",
+            "Positive Transfer of Control: Explicit three-step verbal handover — 'You have control' → 'I have control' → 'You have control' (never ambiguous).",
+            "Two-Challenge Rule (Pilot Incapacitation): If a crew member fails to respond appropriately to two consecutive challenges — or to one challenge if an immediate safety limit is about to be breached — the other pilot takes control immediately ('I have control'), stabilises the aircraft, and treats it as pilot incapacitation."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "Two-Challenge Rule — Standard airline intervention threshold before assuming control for subtle pilot incapacitation",
+            "Aviate → Navigate → Communicate → Manage — Universal flight-deck priority hierarchy during any abnormal or emergency",
+            "3-step handover — Positive transfer of control protocol ('You have control' / 'I have control' / 'You have control')"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "The biggest transition shock for single-pilot GA/charter pilots entering airlines is learning to delegate as PF and speak up concisely as PM. Trying to do both jobs yourself breaks the multi-crew safety net.",
+            "During high-workload abnormal situations, the Captain frequently hands PF flying duties to the First Officer (or stays PF while FO runs ECAM/QRH depending on airline SOP), freeing maximum cognitive bandwidth for system diagnosis and strategic decisions.",
+            "Monitor the FMA, not the button you pushed: pushing a button on the MCP/FCU is only a REQUEST — the FMA tells you what the aircraft is ACTUALLY doing."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Going 'heads-down' reprogramming the FMC below 10,000 ft while nobody watches the flight path — Always keep one pilot heads-up flying/monitoring; use basic heading/vertical speed modes when ATC changes plans late",
+            "Calling out the button pushed instead of reading the FMA — Mode-confusion accidents happen when crews assume a mode engaged without verifying the FMA",
+            "Hesitating to challenge a senior Captain on a deviation — Subtle incapacitation and honest human error look identical initially; use the Two-Challenge Rule and graded assertiveness early"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "What does the Two-Challenge Rule require when a Pilot Flying fails to respond to a flight-path deviation callout?",
+          "answer": "After two unacknowledged challenges (or one if an immediate safety boundary is threatened), the Pilot Monitoring must assume control immediately ('I have control') and stabilise the aircraft.",
+          "distractors": [
+            "Wait until crossing the next navigation fix before repeating the callout.",
+            "Ask ATC to contact the Captain on the secondary radio.",
+            "Only take control if the Pilot Flying is visibly unconscious."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "If the autopilot/FMS is not capturing the expected descent path below 5,000 ft, what is the golden rule of automation management?",
+          "answer": "Step down immediately to a simpler automation level (e.g., Heading Select / Vertical Speed or manual flight) to fly the desired path first, rather than troubleshooting heads-down in the FMC.",
+          "distractors": [
+            "Leave the aircraft in VNAV and spend 60 seconds reprogramming the STAR in the FMC.",
+            "Always disengage all flight directors and autothrust permanently for the rest of the flight.",
+            "Wait for an EGPWS alert before changing automation modes."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: Why did airlines rename 'Pilot Not Flying (PNF)' to 'Pilot Monitoring (PM)'? A: Because monitoring is an active, primary safety role — not passive seat-filling. The PM's job is to trap flight-path, energy, FMA, and checklist errors before they become undesired aircraft states.",
+            "Q: In an abnormal event, why is clear task allocation between PF and PM so critical? A: Without explicit role assignment ('You fly and talk to ATC, I will run the QRH'), both pilots either gravitate toward the fault (leaving nobody flying) or duplicate tasks while missing critical items."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Descending on a late ATC runway change at 4,000 ft, the FMS remains in an unexpected vertical mode and the aircraft levels off instead of descending onto the glideslope. PM calls 'Check FMA — ALT hold, we're high on profile.' PF immediately clicks into Vertical Speed / Heading Select to recapture the path smoothly, avoiding heads-down FMC tunnel vision."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASA CAAP SMS-3(1) / ICAO Doc 9995",
+          "section": "Multi-Crew Cooperation, Monitoring & Automation Management",
+          "note": "PF/PM duties, FMA callouts, automation hierarchy, and Two-Challenge incapacitation protocol. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "CRM-002",
+      "title": "TEM, DODAR / FORDEC & Graded Assertiveness (PACE)",
+      "categoryId": "crm-multicrew",
+      "level": "airline",
+      "estReadingMinutes": 8,
+      "tags": ["tem", "dodar", "fordec", "pace", "assertiveness", "decision-making"],
+      "summary": "Core airline non-technical competencies: Threat and Error Management (TEM), structured decision models (DODAR / FORDEC), and PACE graded assertiveness.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "TEM (Threat and Error Management) breaks operational safety into three elements: Threats (events outside crew influence that increase complexity — e.g., thunderstorms, tight turnaround, MEL item), Errors (crew actions/inactions leading to deviation — e.g., wrong QNH set), and Undesired Aircraft States (UAS — safety-compromised aircraft state such as unstable approach or altitude bust).",
+            "The goal of TEM is NOT zero errors (humans always err) — it is trapping threats early, catching and mitigating errors before they create a UAS, and recovering a UAS promptly before it becomes an incident.",
+            "DODAR structured decision-making: Diagnose (what actually failed?) → Options (continue, hold, divert, return?) → Decide (agree clear plan + contingency) → Assign / Act (delegate tasks: ATC, cabin, company, performance) → Review (re-evaluate as fuel/weather/time change).",
+            "FORDEC equivalent (common in European/Australian airlines): Facts → Options → Risks & Benefits → Decision → Execution → Check.",
+            "PACE Graded Assertiveness: Probe (ask an open question: 'Are we happy with our height here?') → Alert (state the discrepancy clearly: 'We are 400 ft above profile and fast') → Challenge (state required corrective action: 'We are unstable — we need to go around') → Emergency (take decisive action / assume control if ignored)."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "Threats → Errors → Undesired Aircraft State — The three sequential layers of Threat and Error Management (TEM)",
+            "DODAR — Diagnose, Options, Decide, Assign/Act, Review",
+            "FORDEC — Facts, Options, Risks & Benefits, Decision, Execution, Check",
+            "PACE — Probe, Alert, Challenge, Emergency (graded assertiveness ladder)"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Airline interview panels LOVE behavioral questions testing TEM and PACE ('Tell me about a time you disagreed with a Captain' or 'Walk me through how you manage an in-flight failure'). Frame every technical scenario with DODAR/FORDEC and explicitly mention cabin crew (NITS briefing: Nature, Intention, Time available, Special instructions), ATC, and company/dispatch.",
+            "In briefings, avoid reading generic platitudes ('weather is fine, standard departure'). Name the TOP 2–3 real threats for THIS sector (e.g., short wet runway, hot-spot taxiway, convective cells on STAR) and state your exact mitigation for each.",
+            "Beware confirmation bias and plan-continuation bias ('get-there-itis'): the Review / Check step of DODAR/FORDEC forces you to ask 'What would make us abandon this plan?'"
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Confusing a Threat with an Error — A thunderstorm or an MEL item is a Threat; forgetting to turn on anti-ice or misreading a clearance is an Error; busting an altitude is an Undesired Aircraft State",
+            "Skipping 'Diagnose' in DODAR and jumping straight to 'Decide' — Fixing the wrong problem under time pressure wastes fuel and creates new failures",
+            "Using hinting language instead of PACE — 'It's a bit bumpy' is a weak hint; escalate cleanly through Probe → Alert → Challenge → Emergency",
+            "Forgetting the Cabin Crew (NITS briefing) and Dispatch during a diversion — Multi-crew decision-making extends beyond the flight-deck door"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "In Threat and Error Management (TEM), how is an aircraft crossing 1,000 ft IMC unstabilised classified?",
+          "answer": "An Undesired Aircraft State (UAS) requiring immediate recovery (a go-around).",
+          "distractors": [
+            "An external operational Threat.",
+            "An acceptable normal operational variation.",
+            "A maintenance Configuration Deviation."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "What are the four ascending levels of the PACE graded assertiveness model?",
+          "answer": "Probe, Alert, Challenge, Emergency.",
+          "distractors": [
+            "Plan, Act, Check, Evaluate.",
+            "Prepare, Announce, Confirm, Execute.",
+            "Pause, Assess, Communicate, Escalate."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: Walk me through a NITS briefing to your Cabin Manager after an engine shutdown. A: Nature (we have shut down the right engine as a precaution), Intention (we are diverting to Adelaide for a normal single-engine landing, no evacuation expected), Time available (25 minutes to touchdown), Special instructions (secure cabin early, confirm cabin ready by 10 minutes prior, call flight deck immediately if anything unusual is seen/heard).",
+            "Q: How do you counter confirmation bias during a developing diversion? A: Explicitly invite the other pilot to play devil's advocate during the Options/Review step ('What am I missing here? What makes this plan fail?'), and verify raw objective data (fuel numbers, actual METARs, LDTA tables) instead of gut feel."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "You are FO on a late-night approach into a regional jet port. The Captain keeps pushing below 1,200 ft with speed 18 kt high and tailwind increasing. Using PACE: Probe ('How are you feeling about our speed/energy?'), Alert ('We're +18 kt and 1,200 fpm approaching 1,000 ft'), Challenge ('1,000 ft — unstable, go around!'), and Emergency (if unheeded below the gate, assertively intervene to initiate the go-around)."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "ICAO Doc 9868 / CASA Human Factors",
+          "section": "Threat and Error Management (TEM) & Non-Technical Skills",
+          "note": "TEM taxonomy (Threats, Errors, UAS), DODAR/FORDEC decision frameworks, PACE assertiveness, and NITS briefings. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "CRM-003",
+      "title": "Startle Effect, Workload & Fatigue (CAO 48.1 / FRMS)",
+      "categoryId": "crm-human-factors",
+      "level": "airline",
+      "estReadingMinutes": 7,
+      "tags": ["startle", "fatigue", "cao-48-1", "wocl", "frms", "human-factors"],
+      "summary": "Managing the startle reflex before touching switches, shedding workload under pressure, and understanding CASA CAO 48.1 fatigue limits and circadian lows.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "Startle vs Surprise: Startle is an involuntary physiological fight-or-flight reflex to a sudden intense stimulus (e.g., loud bang, stall warning, sudden roll) that temporarily impairs working memory and fine motor reasoning for several seconds; Surprise is a cognitive mismatch between expectation and reality.",
+            "Startle management rule: For non-time-critical faults (anything other than immediate memory items like EGPWS/Windshear/TCAS RA/RTO), fly the aircraft first, take a deliberate 2–5 second pause ('sit on your hands' / 'wind the clock'), breathe, and verify BEFORE touching switches or shutting down an engine.",
+            "CASA CAO 48.1 (Fatigue Management): Governs flight and duty time limits for Australian AOC holders via prescriptive Appendices (e.g., Appendix 1–6) or an approved Fatigue Risk Management System (FRMS).",
+            "Window of Circadian Low (WOCL): Typically 02:00–05:59 local acclimatised time — the period of lowest alertness, slowest reaction time, and highest error rate (maximum allowable Flight Duty Period is reduced when a duty encroaches on or starts during the WOCL).",
+            "Fitness for Duty is a shared legal obligation: An operator must not roster a fatigued crew member, AND a pilot MUST NOT operate if fatigued to a degree likely to impair safe performance — even when technically within legal CAO 48.1 duty hours."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "02:00–05:59 local acclimatised time — Window of Circadian Low (WOCL), period of peak fatigue risk",
+            "CAO 48.1 — CASA Civil Aviation Order governing flight/duty limits and Fatigue Risk Management Systems (FRMS)",
+            "Shared legal duty — Both the AOC operator AND the individual pilot hold legal responsibility not to fly fatigued"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Rushed switch-flipping during startle has caused multiple fatal wrong-engine shutdowns (e.g., Kegworth, TransAsia 235). Deliberate cross-verification ('Confirm thrust lever #1 idle' — physical touch + visual confirmation by both pilots before moving a fuel cutoff/fire handle) is non-negotiable in multi-crew airlines.",
+            "When workload spikes, actively shed non-essential tasks: tell ATC 'Standby', ask for holding or extended vectors, delay PA announcements, and keep autopilot engaged whenever serviceable to free mental bandwidth.",
+            "Back-of-the-clock regional/charter flying and early 04:00 sign-ons accumulate cumulative sleep debt quickly. Controlled rest (where approved by company FRMS), strategic caffeine timing, and honest fatigue reporting are professional airline habits — not weakness."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Assuming 'within legal CAO 48.1 hours' means 'fit to fly' — Legal FDP limits are an outer safety ceiling, never a guarantee of individual alertness; you are legally prohibited from flying if unfit due to fatigue",
+            "Reacting instantly to a non-memory fault while startled — Shutting down the wrong engine takes 2 seconds; taking 5 seconds to fly, breathe, and confirm saves the aircraft",
+            "Trying to talk to ATC immediately during an emergency — Aviate and Navigate always come before Communicate; 'Standby' buys priceless seconds",
+            "Ignoring cumulative sleep debt across consecutive early starts — Chronic partial sleep loss (e.g., 5 hours/night for 4 nights) degrades cognitive performance as severely as an all-nighter"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "What time window defines the Window of Circadian Low (WOCL) under fatigue management principles?",
+          "answer": "02:00 to 05:59 local acclimatised time.",
+          "distractors": [
+            "12:00 to 15:00 local acclimatised time.",
+            "20:00 to 23:00 local acclimatised time.",
+            "06:00 to 09:59 local acclimatised time."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "If you are legally within CAO 48.1 Flight Duty Period limits after a sleepless night, may you operate the flight?",
+          "answer": "No — CAO 48.1 duty limits are an outer boundary, and a pilot is legally and professionally required not to fly if fatigued to a degree likely to impair safe performance.",
+          "distractors": [
+            "Yes, provided the Flight Duty Period remains under 10 hours.",
+            "Yes, as long as the other pilot is well rested.",
+            "Yes, if the Chief Pilot authorises a discretionary extension."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: How do you prevent a wrong-engine shutdown when startled by a loud compressor stall after take-off? A: Fly the aircraft cleanly to a safe altitude (≥400 ft / company clean-up altitude), pause to let the startle spike pass, identify the failed engine via primary engine instruments (N1/EGT/FF/vibration), and use strict two-pilot touch-and-confirm verification before moving any thrust lever, fuel control switch, or fire handle.",
+            "Q: What would you do if you feel dangerously fatigued before the final sector of a 4-sector day? A: Assess objectively, communicate openly with the other pilot and operations/crewing, and call fatigued if safety is compromised — submitting an FRMS fatigue report so the company can improve the roster."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "On sector 4 of a 04:30 sign-on day (encroaching on WOCL), a loud hydraulic pump cavitation triggers an amber caution at 3,000 ft on departure. Both pilots are tired and momentarily startled. PF keeps autopilot engaged and climbs smoothly on the SID; PM says 'Aircraft is flying fine — let's level at 6,000, pause, and run the checklist calmly.' That 5-second composure reset prevents a rushed switch error."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASA CAO 48.1 Instrument 2019",
+          "section": "Fatigue Management & FRMS",
+          "note": "Australian flight/duty time limits, WOCL (02:00–05:59), shared fitness-for-duty obligation, and FRMS reporting. Accessed 2026-12-16."
+        },
+        {
+          "source": "CASA Human Factors / ICAO Doc 9966",
+          "section": "Startle Effect, Workload & Fatigue Risk Management",
+          "note": "Startle vs surprise management and circadian fatigue principles. Accessed 2026-12-16."
+        }
+      ]
+    }
+  ]
+}

@@ -49,7 +49,7 @@
         },
         {
           "type": "text",
-          "text": "In controlled airspace, you must advise ATC if GNSS integrity (RAIM) is unavailable for longer than 5 minutes while you are using GNSS as your primary navigation source. Brief, transient outages do not require immediate notification. The key is whether the outage is persistent enough to affect your navigation capability and ATC's separation planning."
+          "text": "During en-route operations in controlled airspace, you must advise ATC if GNSS integrity (RAIM) is unavailable for longer than 5 minutes while using GNSS as your primary navigation source. Brief, transient en-route outages do not require immediate notification. However, during terminal/approach operations (inside the IAF on an RNP approach), any RAIM warning or loss of integrity requires discontinuing the approach immediately — you never wait 5 minutes on approach."
         },
         {
           "type": "list",
@@ -82,7 +82,7 @@
         },
         {
           "type": "text",
-          "text": "Five minutes to fix, then tell ATC."
+          "text": "En route: five minutes to fix, then tell ATC. On approach: discontinue immediately."
         }
       ],
       "refs": [
@@ -218,7 +218,7 @@
         {
           "type": "qa",
           "question": "Your planned alternate has a TAF showing conditions exactly at alternate minima with a TEMPO for conditions slightly below. The aerodrome has only one approach type. Is this a good alternate?",
-          "answer": "It meets minimum legal requirements, but I would not call it a good alternate. The TEMPO introduces uncertainty, conditions are already at the floor, and a single-approach aerodrome offers no backup if that approach is unavailable. I would look for an alternate with better forecast margins, a second approach type, or both. Legal is the starting point, not the standard I should aim for."
+          "answer": "Without carrying 60 minutes of TEMPO holding fuel for the alternate, it does not even satisfy Australian alternate suitability under Part 91 MOS Chapter 8 (an alternate cannot itself require an alternate). Even if made legal with holding fuel, a single-approach aerodrome sitting on the weather floor with a TEMPO below alternate minima is operationally poor — I would look for an alternate with better forecast margins, a second approach type, or both."
         },
         {
           "type": "qa",
@@ -255,7 +255,7 @@
       "level": "core",
       "estReadingMinutes": 4,
       "tags": ["recency", "part-61", "ipc", "currency", "licensing"],
-      "summary": "IFR recency is not a simple rolling 90-day window. Understanding what resets recency versus what merely maintains it is essential for legal IFR operations.",
+      "summary": "General IFR recency (CASR 61.870) is a rolling 90-day approach-specific requirement, separate from the 6-month single-pilot rule (CASR 61.875) and 12-month IPC validity (CASR 61.880).",
       "content": [
         {
           "type": "heading",
@@ -264,7 +264,7 @@
         },
         {
           "type": "text",
-          "text": "Many pilots believe IFR recency works like a rolling 90-day window: fly any IFR flight within the period and you remain current. Some think any instrument approach resets the clock. This oversimplification can lead to operating without valid recency."
+          "text": "Many pilots believe flying any IFR leg keeps them current, or confuse lapsed 90-day approach recency with an expired 12-month IPC. Others mix in US FAA rules (like holding or general instrument time) that do not exist in CASR 61.870."
         },
         {
           "type": "heading",
@@ -273,17 +273,17 @@
         },
         {
           "type": "text",
-          "text": "Part 61 MOS specifies particular recency requirements for instrument rating privileges. These typically include specific tasks (approaches, holding, tracking) within defined periods. An IPC (Instrument Proficiency Check) resets your recency when it has lapsed. Flying a random IFR leg does not necessarily satisfy all recency elements."
+          "text": "Under CASR 61.870, general IFR recency is a rolling 90-day window requiring at least 3 instrument approaches (including at least 1 in the same category of aircraft or approved FSTD, plus 2D/3D and azimuth/CDI currency for the approach you intend to fly), unless satisfied by an OPC within 3 months or participation in an operator's training and checking system. Separately, CASR 61.875 requires a 1-hour single-pilot IFR flight with 1 approach within 6 months for single-pilot IFR, and CASR 61.880 sets the 12-month IPC validity."
         },
         {
           "type": "list",
           "style": "bullet",
           "items": [
-            "Recency requirements specify particular tasks: approaches, holding, instrument time",
-            "You must complete the specified tasks within the specified period to remain current",
-            "Once recency lapses, an IPC with an approved examiner is required to restore privileges",
-            "Flying IFR does not automatically reset recency; you must complete the specific required tasks",
-            "Single-pilot IFR operations may have additional recency requirements"
+            "CASR 61.870 (rolling 90 days): at least 3 IAPs, including 1 same category (aircraft or approved FSTD), plus 2D, 3D, azimuth, and CDI approach-type currency",
+            "CASR 61.875 (rolling 6 months): at least 1 hour single-pilot IFR flight or simulated flight including 1 IAP",
+            "Flying an IFR leg with zero approaches does not maintain 90-day approach recency",
+            "If 90-day recency lapses while your 12-month IPC is still valid, you can restore it by flying the required approaches in an approved FSTD or with a current PIC/instructor — an IPC is not mandatory until CASR 61.880 expires",
+            "If your 12-month IPC (CASR 61.880) expires, you must pass an IPC with an approved examiner (or enter an operator T&C system) before exercising IFR privileges"
           ]
         },
         {
@@ -294,12 +294,12 @@
         {
           "type": "qa",
           "question": "You flew an IFR sector last month but did not fly any approaches. Your last approach was 95 days ago. Are you IFR current?",
-          "answer": "I need to check the specific recency requirements in Part 61 MOS. If the requirement includes a certain number of approaches within a defined period and I have not met that requirement, I am not current for IFR operations, regardless of having flown an IFR sector recently. The recency requirement is task-specific, not just about flying under IFR generally."
+          "answer": "No. Under CASR 61.870 I must have conducted at least 3 instrument approaches within the previous 90 days (unless covered by an OPC within 3 months or an operator T&C system). Flying an IFR leg without approaches does not maintain approach recency."
         },
         {
           "type": "qa",
-          "question": "What is the difference between maintaining recency and resetting recency after it has lapsed?",
-          "answer": "Maintaining recency means completing the required tasks within the specified period before it expires. Resetting recency after it has lapsed requires an IPC with an approved examiner. You cannot simply fly the required tasks after your recency has lapsed; the IPC is the prescribed method to restore your instrument rating privileges."
+          "question": "Your 12-month IPC is still valid for 4 months, but your 90-day approach recency under CASR 61.870 has lapsed. Do you need a full IPC with an examiner to restore currency?",
+          "answer": "No. While my CASR 61.880 IPC remains valid, I can restore lapsed CASR 61.870 recency by completing the required 3 instrument approaches (including category and 2D/3D/azimuth/CDI types) in an approved FSTD or in an aircraft with a current PIC/instructor. An IPC with an examiner is required only when my 12-month IPC itself has expired."
         },
         {
           "type": "heading",
@@ -308,7 +308,7 @@
         },
         {
           "type": "text",
-          "text": "Recency resets at the IPC, not with any flight."
+          "text": "90 days for 3 approaches (61.870), 6 months for single-pilot (61.875), 12 months for IPC (61.880)."
         }
       ],
       "refs": [
@@ -431,7 +431,7 @@
           "type": "list",
           "style": "bullet",
           "items": [
-            "LSALT: calculated for specific routes or grid areas, typically 1000ft clearance (2000ft in mountainous terrain)",
+            "LSALT: calculated for specific routes or grid areas under AIP GEN 3.3 Para 4 — highest charted obstacle + 1,000 ft (if >360 ft above terrain) or highest terrain + 1,360 ft (360 ft uncharted-obstacle allowance + 1,000 ft), minimum 1,500 ft",
             "MSA: published for sectors around a navigation aid or aerodrome, provides 1000ft clearance within that sector",
             "MSA is for emergency use in the approach environment, not for enroute navigation",
             "MSA sectors may not align with your actual track",
@@ -465,8 +465,8 @@
       ],
       "refs": [
         {
-          "source": "AIP ENR 1.7",
-          "note": "Altimetry procedures including LSALT and MSA definitions",
+          "source": "AIP GEN 3.3 Para 4 & CASR 91.305",
+          "note": "LSALT calculation and IFR minimum height rules",
           "url": "https://www.airservicesaustralia.com/aip/aip.asp"
         },
         {
@@ -653,17 +653,16 @@
         },
         {
           "type": "text",
-          "text": "Part 91 applies to all flights in Australian territory. Part 121 and Part 135 add requirements on top of Part 91; they do not replace or relax Part 91. A company operations manual can be more restrictive than Part 91 but cannot permit something Part 91 prohibits."
+          "text": "Part 91 is the baseline for all flights in Australian territory, EXCEPT where CASR 91.035 explicitly disapplies specific Part 91 provisions (such as fuel CASR 91.455, performance, or equipment) because Part 121, 133, 135 or 138 provides its own self-contained rules for that topic. For every Part 91 rule that is NOT disapplied — and for all Part 121/135 requirements — a company operations manual may be more restrictive, but can never relax a regulatory limit."
         },
         {
           "type": "list",
           "style": "bullet",
           "items": [
-            "Part 91 is the regulatory floor for all operations",
-            "Part 121/135 layer additional requirements for air transport operations",
-            "If Part 91 requires something, Part 121/135 cannot waive it",
-            "Company procedures must meet or exceed Part 91 requirements",
-            "A company can prohibit circling at certain aerodromes but cannot authorise operations below Part 91 minima"
+            "Part 91 is the baseline for all operations unless explicitly disapplied by CASR 91.035",
+            "Under CASR 91.035, Part 121/135 replace (disapply) specified Part 91 rules like fuel (CASR 91.455) with their own dedicated chapters (e.g., Part 121/135 MOS Ch 7)",
+            "Part 91 rules not disapplied by CASR 91.035 (such as general flight rules, altimetry, and approach ban 91.310) continue to apply to Part 121/135 flights",
+            "Company operations manuals can add stricter limits (e.g. prohibiting circling) but can never relax CASR or MOS requirements"
           ]
         },
         {
@@ -673,8 +672,8 @@
         },
         {
           "type": "qa",
-          "question": "You operate under a Part 121 AOC. A colleague suggests that Part 91 fuel requirements do not apply because Part 121 has its own fuel rules. Is this correct?",
-          "answer": "No. Part 91 fuel requirements apply to all IFR flights. Part 121 typically adds additional fuel requirements, such as specific contingency percentages, but the Part 91 baseline always applies. Part 121 cannot reduce or waive Part 91 requirements; it can only add to them. I must comply with both Part 91 and Part 121 fuel requirements, using whichever is more restrictive."
+          "question": "You operate under a Part 121 AOC. A colleague suggests that Part 91 fuel rules (CASR 91.455) are replaced by Part 121 fuel rules, while Part 91 approach ban rules still apply. Is this correct?",
+          "answer": "Yes. Under CASR 91.035, specified Part 91 provisions — including fuel requirements (CASR 91.455) — are explicitly disapplied for Part 121 flights and replaced by Part 121's own fuel rules (Division 121.D.6 / Part 121 MOS Ch 7). However, Part 91 rules not disapplied by CASR 91.035 (such as general flight rules and approach ban rules) continue to apply in full."
         },
         {
           "type": "qa",
@@ -734,7 +733,7 @@
           "type": "list",
           "style": "bullet",
           "items": [
-            "Precision approach alternates typically require ceiling 600ft and visibility 3200m (or as published)",
+            "In Australia (Part 91 MOS Ch 8 / AIP ENR 1.5), alternate minima are the published ALT minima on the DAP chart (typically circling minima + 500 ft ceiling / + 2 km visibility, or lower published Special Alternate Minima '**' for dual ILS/VOR-capable aircraft — not the US FAA 600 ft / 3,200 m rule)",
             "Non-precision approach alternates typically require higher minima",
             "If the ILS is NOTAMed unserviceable, you cannot use ILS alternate minima",
             "Consider GNSS RAIM prediction for RNAV approaches at the alternate",

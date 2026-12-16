@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { sections } from "@/content/registry/sections";
-import { buildDrillQuestions } from "@/features/drill/model/buildDrillQuestions";
+import { sections, airlineTransitionSections } from "@/content/registry/sections";
+import { allPracticeSections, practiceSections } from "@/content/practice";
+import { buildDrillQuestions, filterDrillQuestions } from "@/features/drill/model/buildDrillQuestions";
+import { STUDY_PROGRAMS, normalizeProgramId } from "@/features/programs";
+import { getQuizEligibleQuestions } from "@/features/quiz";
 
 // ─── Data loading & integrity ─────────────────────────────────────────────────
 // These tests validate the actual JSON data files load correctly and
@@ -80,10 +83,42 @@ describe("buildDrillQuestions from real data", () => {
     expect(missing).toHaveLength(0);
   });
 
-  it("questions with distractors have exactly 3", () => {
+  it("questions with distractors have 1 (true/false) or 3 (MCQ)", () => {
     const withDistractors = questions.filter((q) => q.distractors !== undefined);
     for (const q of withDistractors) {
-      expect(q.distractors!.length, `Question ${q.id} has ${q.distractors!.length} distractors`).toBe(3);
+      expect([1, 3], `Question ${q.id} has ${q.distractors!.length} distractors`).toContain(q.distractors!.length);
     }
+  });
+});
+
+describe("Airline Transition progression pathway", () => {
+  const allQuestions = buildDrillQuestions(allPracticeSections);
+
+  it("keeps baseline programs strictly scoped to source baseline items", () => {
+    const baselineSectionIds = new Set(practiceSections.map((s) => s.sectionId));
+    const baselineQuestions = filterDrillQuestions(allQuestions, { programId: "cheat_sheet" });
+    expect(baselineQuestions.length).toBeGreaterThan(100);
+    expect(baselineQuestions.every((q) => baselineSectionIds.has(q.sectionId))).toBe(true);
+  });
+
+  it("exposes Airline Transition flashcards and authored MCQs in the airline pathway", () => {
+    const airlineIds = new Set(airlineTransitionSections.map((s) => s.sectionId));
+    expect(STUDY_PROGRAMS.some((p) => p.id === "airline")).toBe(true);
+
+    const airlineQuestions = filterDrillQuestions(allQuestions, { programId: "airline" });
+    expect(airlineQuestions.length).toBeGreaterThan(100);
+    expect(airlineQuestions.every((q) => airlineIds.has(q.sectionId))).toBe(true);
+
+    const quizEligible = getQuizEligibleQuestions(airlineQuestions);
+    expect(quizEligible.length).toBeGreaterThanOrEqual(20);
+  });
+
+  it("migrates legacy DrillProgramId values cleanly", () => {
+    expect(normalizeProgramId("ipc")).toBe("ipc_oral");
+    expect(normalizeProgramId("airline_transition")).toBe("airline");
+    expect(normalizeProgramId("airline")).toBe("airline");
+    expect(normalizeProgramId("godmode")).toBe("cheat_sheet");
+    expect(normalizeProgramId("custom")).toBe("cheat_sheet");
+    expect(normalizeProgramId("unknown")).toBeNull();
   });
 });

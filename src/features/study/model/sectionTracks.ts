@@ -42,8 +42,15 @@ export const SECTION_TRACKS: SectionTrack[] = [
   },
   {
     id: "advanced",
-    label: "Advanced",
-    sectionIds: ["advanced-ifr-regs-airline-ops", "airline-scenarios-panel"],
+    label: "Airline Transition",
+    sectionIds: [
+      "performance-class-a",
+      "part121-fuel-edto-mel",
+      "jet-high-altitude-ops",
+      "crm-tem-decision-making",
+      "advanced-ifr-regs-airline-ops",
+      "airline-scenarios-panel",
+    ],
   },
 ];
 

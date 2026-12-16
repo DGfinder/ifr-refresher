@@ -1,17 +1,18 @@
 import type { ProgramId, StudyProgram } from "@/features/programs/model/types";
 
 /**
- * Programs cut the source chapters into the groups you actually revise as a
- * block. Section ids are the chapter slugs minted by `content/practice`, so
- * these stay in step with the baseline contents rather than the retired
- * curriculum's section names.
+ * Programs slice the source IFR Cheat Sheet baseline into focused study
+ * blocks, plus the Airline Transition pathway built upward from that floor.
+ * Baseline pathways filter `levels: ["core"]` so they stay strictly scoped to
+ * the source cheat-sheet baseline, while Airline Transition filters the
+ * Part 121/135, Class A performance, Jet, and multi-crew CRM/TEM modules.
  */
 export const STUDY_PROGRAMS: StudyProgram[] = [
   {
     id: "cheat_sheet",
-    name: "All topics",
-    description: "Every practice item drawn from the source, across all chapters.",
-    recommendedUse: "Use for a general refresher, or when you want the spaced-repetition schedule to choose for you.",
+    name: "IFR Baseline",
+    description: "Every practice item drawn from the source IFR cheat sheet, across all baseline chapters.",
+    recommendedUse: "Minimum floor for a general refresher, or when you want spaced repetition to choose for you.",
     filter: {
       kinds: ["legacy_qa"],
       levels: ["core"],
@@ -59,6 +60,23 @@ export const STUDY_PROGRAMS: StudyProgram[] = [
       ],
       kinds: ["legacy_qa"],
       levels: ["core"],
+    },
+  },
+  {
+    id: "airline",
+    name: "Airline Transition",
+    description:
+      "Performance Class A, Part 121/135 fuel/EDTO/MEL, swept-wing jet high-altitude ops, RVSM/LVO, and multi-crew CRM/TEM — built upward from the IFR baseline.",
+    recommendedUse: "Step up after mastering the IFR Baseline for regional turboprop and Part 121 jet airline assessments.",
+    filter: {
+      sectionIds: [
+        "performance-class-a",
+        "part121-fuel-edto-mel",
+        "jet-high-altitude-ops",
+        "crm-tem-decision-making",
+      ],
+      kinds: ["airline", "legacy_qa", "trap", "numeric"],
+      levels: ["airline"],
     },
   },
 ];

@@ -50,6 +50,18 @@ describe("realiseRadioTemplate", () => {
     );
   });
 
+  it("briefs the intended runway when a visual-approach request expects runway in the call", () => {
+    const visual = radioCallTemplates.find((t) => t.templateId === "ctl-visual-approach-request")!;
+    const canberra = radioLocations.find((l) => l.icao === "YSCB")!;
+    const callsign = radioCallsigns.find((c) => c.short === "LMS")!;
+
+    const card = realiseRadioTemplate(visual, canberra, callsign, "Delta");
+
+    if (card.challenge.kind !== "spoken") throw new Error("expected spoken");
+    expect(card.briefing.summary).toContain(`runway ${canberra.runway}`);
+    expect(card.challenge.expectedText).toContain(`runway ${canberra.runway}`);
+  });
+
   it("produces a deterministic id for the same inputs", () => {
     const template = radioCallTemplates[0]!;
     const loc = radioLocations.find((l) => l.airspaceClass === "C")!;

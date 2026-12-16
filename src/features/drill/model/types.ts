@@ -65,21 +65,3 @@ export interface QuizStats {
 }
 
 export type QuizMode = "idle" | "in-progress" | "finished";
-
-// Drill program types
-export type DrillProgramId =
-  | "ipc"
-  | "instrument_rating"
-  | "airline"
-  | "airline_transition"
-  | "godmode"
-  | "custom"
-  | "cheat_sheet";
-
-export interface DrillProgram {
-  id: DrillProgramId;
-  label: string;
-  description: string;
-  sectionIds: string[];
-  defaultMode: "flashcards" | "quiz";
-}

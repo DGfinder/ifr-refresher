@@ -4,15 +4,21 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { BookmarkCheck } from "lucide-react";
 import type { Section } from "@/content/model/section";
-import { practiceSections as sections } from "@/content/practice";
+import { allPracticeSections as sections } from "@/content/practice";
+import { airlineStudySections } from "@/content/registry/sections";
 import { useProgress } from "@/features/progress/hooks/useProgress";
 import { useDrill } from "@/features/drill";
 import { ProgressBar } from "@/shared/ui/ProgressBar";
 import { Card } from "@/shared/ui/card";
 import { getRecentBookmarks, useStudyBookmarks } from "@/features/study";
 
-// A bookmarked module is a baseline topic, and the reader routes by topic id.
-function getModuleHref(_sectionId: string, moduleId: string): string {
+const AIRLINE_SECTION_IDS = new Set(airlineStudySections.map((s) => s.sectionId));
+
+// Baseline topics route to /study/[topic]; Airline Transition modules route to /airline.
+function getModuleHref(sectionId: string, moduleId: string): string {
+  if (AIRLINE_SECTION_IDS.has(sectionId)) {
+    return `/airline?section=${encodeURIComponent(sectionId)}&module=${encodeURIComponent(moduleId)}`;
+  }
   return `/study/${encodeURIComponent(moduleId)}`;
 }
 

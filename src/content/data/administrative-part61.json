@@ -755,8 +755,7 @@
         {
           "type": "numbers",
           "content": [
-            "1000 ft — typical LSALT clearance above terrain/obstacles",
-            "2000 ft — LSALT clearance in mountainous terrain",
+            "1,000 ft — Australian LSALT clearance above highest obstacle >360 ft (or +1,360 ft above terrain where no obstacle >360 ft; minimum 1,500 ft)",
             "25 NM — typical MSA coverage radius from a point"
           ]
         },

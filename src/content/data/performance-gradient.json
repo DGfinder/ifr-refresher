@@ -151,13 +151,13 @@
           "content": [
             "Purpose of the nomograph: the gradient-rate nomograph converts between a required climb gradient (expressed as a percentage) and a rate of climb (expressed in ft/min) for a given groundspeed.",
             "Use case: the nomograph is used to verify that aircraft performance meets published departure or missed-approach climb gradient requirements.",
-            "Approximation formula: rate of climb (ft/min) ≈ gradient (%) × groundspeed (kt) × 0.1013."
+            "Approximation formula: rate of climb (ft/min) ≈ gradient (%) × groundspeed (kt) × 1.013 (since 1 NM = 6,076 ft, 1% of 1 kt = 60.76 ft/hr ≈ 1.013 ft/min)."
           ]
         },
         {
           "type": "numbers",
           "content": [
-            "Gradient (%) × GS (kt) × 0.1013 ≈ ROC (ft/min)"
+            "Gradient (%) × GS (kt) × 1.013 — Approximation for required rate of climb in ft/min"
           ]
         },
         {

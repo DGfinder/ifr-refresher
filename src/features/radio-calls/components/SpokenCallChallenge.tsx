@@ -67,14 +67,25 @@ export function SpokenCallChallenge({
   );
 
   const handleSubmit = () => {
+    const liveSpeechTranscript = (
+      speech.finalTranscript +
+      " " +
+      speech.interimTranscript
+    ).trim();
     if (speech.isListening) speech.stop();
     const draftTranscript = (
-      speech.finalTranscript ||
-      speech.interimTranscript ||
-      textInput
+      speech.isListening
+        ? liveSpeechTranscript || textInput
+        : textInput || liveSpeechTranscript
     ).trim();
     onTranscriptChange(draftTranscript);
     onSubmit(draftTranscript);
+  };
+
+  const handleRetry = () => {
+    speech.reset();
+    setTextInput("");
+    onRetry?.();
   };
 
   const showMic = speech.isSupported && !isSubmitted;
@@ -166,7 +177,7 @@ export function SpokenCallChallenge({
           {onRetry && (
             <button
               type="button"
-              onClick={onRetry}
+              onClick={handleRetry}
               className={cn(
                 "mt-4 w-full rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] py-3 text-sm font-semibold text-[var(--ifr-text)] transition-colors hover:bg-[var(--ifr-surface-muted)]",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]",

@@ -1,7 +1,7 @@
 export { DrillScreen } from "./screens/DrillScreen";
 export { useDrill } from "./hooks/useDrill";
 export { useFSRS } from "./hooks/useFSRS";
-export { buildDrillQuestions, getModuleContext } from "./model/buildDrillQuestions";
+export { buildDrillQuestions, filterDrillQuestions, getModuleContext } from "./model/buildDrillQuestions";
 export {
   fnv1aHex,
   questionIdFor,

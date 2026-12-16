@@ -87,7 +87,7 @@
         {
           "type": "qa",
           "question": "An interviewer asks: What is final reserve fuel and why is it important?",
-          "answer": "Final reserve is the fuel required to fly for a specified time, typically 30 minutes at holding speed at 1500 feet, after landing. It exists to cover contingencies after a diversion and must never be planned to be used. Landing with less than final reserve means I misjudged my fuel situation and had no remaining safety margin."
+          "answer": "Final reserve is the fuel required to fly at holding speed at 1,500 ft above aerodrome elevation in ISA conditions for the prescribed period — 45 minutes for small IFR aeroplanes and piston >5,700 kg under Part 91 MOS Table 19.02(2), or 30 minutes for turbojets and >5,700 kg turboprops (and turbine aeroplanes under Part 121/135 MOS) — planned to remain on board at landing. It exists as an untouched safety margin and must never be planned to be consumed."
         }
       ],
       "refs": [
@@ -157,7 +157,7 @@
         {
           "type": "qa",
           "question": "Scenario: The TAF for your destination shows visibility 8000m with TEMPO 1500m fog during your ETA window. Your approach requires 2400m visibility. How does this affect your planning?",
-          "answer": "The TEMPO condition drops visibility below my required minima. Under typical alternate rules, a TEMPO below minima requires me to plan an alternate and carry alternate fuel. I cannot rely on the base condition of 8000m when there is a reasonable probability of 1500m fog during my arrival window."
+          "answer": "The TEMPO 1500m fog drops forecast visibility below alternate minima during my ETA ±30 minute window. Under Australian Part 91 MOS Chapter 8 and 19.04 (and equivalent Part 121/135 rules), a TEMPO deterioration below alternate minima requires me to either carry 60 minutes of holding fuel or nominate a suitable destination alternate and carry alternate fuel — and with fog forecast, nominating an alternate is often the soundest operational choice."
         },
         {
           "type": "qa",

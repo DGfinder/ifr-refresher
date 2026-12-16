@@ -262,7 +262,7 @@ describe("buildDrillQuestions", () => {
     expect(questions[1]!.kind).toBe("numeric");
   });
 
-  it("uses front as prompt and back as answer for numeric items", () => {
+  it("prompts with the operational description and answers with the aviation number", () => {
     const section = makeSection();
     section.modules[0]!.content = [
       {
@@ -271,8 +271,8 @@ describe("buildDrillQuestions", () => {
       },
     ];
     const questions = buildDrillQuestions([section]);
-    expect(questions[0]!.prompt).toBe("100FT");
-    expect(questions[0]!.answer).toBe("reduction in minima when actual QNH replaces TAF QNH");
+    expect(questions[0]!.prompt).toBe("Reduction in minima when actual QNH replaces TAF QNH");
+    expect(questions[0]!.answer).toBe("100FT");
   });
 
   it("skips numeric items without em dash separator", () => {

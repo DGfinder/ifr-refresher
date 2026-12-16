@@ -218,11 +218,10 @@ export function useSpeechRecognition({
       clearSilenceTimer();
       clearInitialListenTimer();
       setIsListening(false);
-      // Some browser/Web Speech implementations end a short utterance with
-      // only interim text. Preserve that as the committed transcript so the
-      // drill can still assess what was heard instead of silently submitting
-      // an empty call.
-      if (!finalAccumulatorRef.current && latestTranscriptRef.current) {
+      // Preserve any trailing interim words that had not finalised before the
+      // recogniser ended (both short utterances and the final clause of a
+      // multi-clause radio call).
+      if (latestTranscriptRef.current.length > finalAccumulatorRef.current.length) {
         finalAccumulatorRef.current = latestTranscriptRef.current;
         setFinalTranscript(latestTranscriptRef.current);
       }

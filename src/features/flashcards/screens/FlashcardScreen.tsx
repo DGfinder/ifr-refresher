@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, Suspense } from "react";
+import { useState, useRef, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { FlashcardDashboard, buildSessionQueue, type StudyMode } from "@/features/flashcards/components/FlashcardDashboard";
 import { FlashcardSession, type SessionResults } from "@/features/flashcards/components/FlashcardSession";
@@ -8,16 +8,23 @@ import { FlashcardResults } from "@/features/flashcards/components/FlashcardResu
 import { ToastContainer } from "@/shared/ui/Toast";
 import { useToast } from "@/shared/ui/toast/useToast";
 import { useDrill } from "@/features/drill";
-import { practiceSections as sections } from "@/content/practice";
+import { allPracticeSections as sections } from "@/content/practice";
 import type { ProgramId } from "@/features/programs";
-import { STUDY_PROGRAMS } from "@/features/programs";
+import { normalizeProgramId, useProgram } from "@/features/programs";
 import type { DrillQuestion } from "@/features/drill";
 
 type FlashcardPhase = "dashboard" | "session" | "results";
 
-function FlashcardPageContent({ initialProgramId, pinned = false }: { initialProgramId: ProgramId; pinned?: boolean }) {
+function FlashcardPageContent({
+  programId,
+  onChangeProgramId,
+  pinned = false,
+}: {
+  programId: ProgramId;
+  onChangeProgramId: (id: ProgramId) => void;
+  pinned?: boolean;
+}) {
   const [phase, setPhase] = useState<FlashcardPhase>("dashboard");
-  const [programId, setProgramId] = useState<ProgramId>(initialProgramId);
   const [studyMode, setStudyMode] = useState<StudyMode>("all");
   const [sessionQueue, setSessionQueue] = useState<DrillQuestion[]>([]);
   const [lastResults, setLastResults] = useState<SessionResults | null>(null);
@@ -87,7 +94,7 @@ function FlashcardPageContent({ initialProgramId, pinned = false }: { initialPro
       {phase === "dashboard" && (
         <FlashcardDashboard
           programId={programId}
-          onChangeProgramId={setProgramId}
+          onChangeProgramId={onChangeProgramId}
           studyMode={studyMode}
           onChangeStudyMode={setStudyMode}
           onStart={handleStart}
@@ -118,23 +125,44 @@ function FlashcardPageContent({ initialProgramId, pinned = false }: { initialPro
 
 function FlashcardPageWithUrlProgram() {
   const searchParams = useSearchParams();
-  const requestedProgram = searchParams.get("program");
-  const initialProgramId: ProgramId = requestedProgram && STUDY_PROGRAMS.some((program) => program.id === requestedProgram)
-    ? requestedProgram as ProgramId
-    : "cheat_sheet";
+  const { programId, setProgramId } = useProgram();
+  const requestedProgram = normalizeProgramId(searchParams.get("program"));
+  const appliedParamRef = useRef<ProgramId | null>(null);
+
+  useEffect(() => {
+    if (requestedProgram && appliedParamRef.current !== requestedProgram) {
+      appliedParamRef.current = requestedProgram;
+      setProgramId(requestedProgram);
+    }
+  }, [requestedProgram, setProgramId]);
 
   // Remount when the URL-selected pathway changes so an in-progress session
   // cannot retain cards from the previous program.
-  return <FlashcardPageContent key={initialProgramId} initialProgramId={initialProgramId} />;
+  return (
+    <FlashcardPageContent
+      key={requestedProgram ?? "shared"}
+      programId={programId}
+      onChangeProgramId={setProgramId}
+    />
+  );
 }
 
 /**
  * `program` pins the pathway, for routes that are a fixed slice of practice —
- * /radio is the phraseology chapter. Without it the pathway comes from the
- * `?program=` query string, which needs the Suspense boundary below.
+ * /radio is the phraseology chapter. Without it the pathway comes from shared
+ * ProgramContext (overridable by `?program=`), which needs the Suspense boundary below.
  */
 export function FlashcardScreen({ program }: { program?: ProgramId } = {}) {
-  if (program) return <FlashcardPageContent key={program} initialProgramId={program} pinned />;
+  if (program) {
+    return (
+      <FlashcardPageContent
+        key={program}
+        programId={program}
+        onChangeProgramId={() => {}}
+        pinned
+      />
+    );
+  }
 
   return (
     <Suspense
