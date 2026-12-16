@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { BookOpen, ChevronRight } from "lucide-react";
 
 interface FlipCardProps {
   front: React.ReactNode;
@@ -10,7 +11,7 @@ interface FlipCardProps {
   dragX?: number;
   dragRotate?: number;
   isDragging?: boolean;
-  /** Law block items from the module — shown as collapsible "📋 Regulation" on front side */
+  /** Law block items from the module — shown as collapsible Regulation drawer on front side */
   moduleContext?: string[];
 }
 
@@ -31,7 +32,7 @@ export function FlipCard({
     : `translateX(${dragX}px) rotate(${dragRotate}deg)`;
   const cardTransition = isDragging
     ? "none"
-    : "transform 0.45s cubic-bezier(0.4, 0, 0.2, 1)";
+    : "transform 0.48s cubic-bezier(0.22, 1, 0.36, 1)";
 
   useEffect(() => {
     cardRef.current?.style.setProperty("--card-transform", cardTransform);
@@ -39,32 +40,40 @@ export function FlipCard({
   }, [cardTransform, cardTransition]);
 
   return (
-    <div
-      className="w-full cursor-pointer select-none [perspective:1200px]"
-      onClick={!isFlipped ? onFlip : undefined}
-    >
+    <div className="w-full select-none [perspective:1400px]">
       <div
         ref={cardRef}
-        className="relative min-h-[260px] w-full [transform-style:preserve-3d] [transform:var(--card-transform)] [transition:var(--card-transition)] md:min-h-[320px]"
+        className="relative min-h-[320px] w-full [transform-style:preserve-3d] [transform:var(--card-transform)] [transition:var(--card-transition)] md:min-h-[380px]"
       >
         {/* Front face */}
-        <div
-          className="absolute inset-0 flex flex-col rounded-2xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] shadow-lg [backface-visibility:hidden]"
-        >
-          {front}
+        <div className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] shadow-[var(--ifr-shadow-elevated)] [backface-visibility:hidden]">
+          <button
+            type="button"
+            onClick={!isFlipped ? onFlip : undefined}
+            aria-label="Reveal answer"
+            className="flex min-h-0 flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ifr-focus-ring)]"
+          >
+            {front}
+          </button>
+
           {hasContext && (
-            <div
-              className="px-4 pb-3"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div className="border-t border-[var(--ifr-border)] bg-[var(--ifr-surface-muted)]/60 px-5 py-3">
               <details className="group">
-                <summary className="cursor-pointer list-none text-xs font-medium text-[var(--ifr-text-muted)] hover:text-[var(--ifr-accent)] flex items-center gap-1 select-none">
-                  <span className="transition-transform group-open:rotate-90">▶</span>
-                  📋 Regulation
+                <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-semibold text-[var(--ifr-text-muted)] transition-colors hover:text-[var(--ifr-accent)]">
+                  <ChevronRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform group-open:rotate-90"
+                  />
+                  <BookOpen size={13} aria-hidden="true" />
+                  <span>Regulatory context</span>
                 </summary>
-                <ul className="mt-2 space-y-1 border-t border-[var(--ifr-border)] pt-2">
+                <ul className="mt-2.5 max-h-32 space-y-1.5 overflow-y-auto border-t border-[var(--ifr-border)]/70 pt-2.5">
                   {moduleContext.map((item, i) => (
-                    <li key={i} className="text-xs text-[var(--ifr-text-muted)] leading-relaxed">
+                    <li
+                      key={i}
+                      className="text-xs leading-relaxed text-[var(--ifr-text-muted)]"
+                    >
                       {item}
                     </li>
                   ))}
@@ -75,9 +84,7 @@ export function FlipCard({
         </div>
 
         {/* Back face */}
-        <div
-          className="absolute inset-0 flex flex-col rounded-2xl border border-[var(--ifr-accent)]/30 bg-[var(--ifr-surface)] shadow-lg [backface-visibility:hidden] [transform:rotateY(180deg)]"
-        >
+        <div className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-[var(--ifr-accent)]/40 border-t-4 border-t-[var(--ifr-accent)] bg-[var(--ifr-surface)] shadow-[var(--ifr-shadow-elevated)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
           {back}
         </div>
       </div>

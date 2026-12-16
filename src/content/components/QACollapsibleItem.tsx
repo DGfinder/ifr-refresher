@@ -52,25 +52,35 @@ interface QACardProps {
  */
 export function QACard({ question, answer }: QACardProps) {
   return (
-    <Collapsible className="group mb-3 rounded-lg border border-[var(--ifr-border)]/60 bg-[var(--ifr-surface)] transition-colors data-[state=open]:border-[var(--ifr-accent)]/30 data-[state=open]:bg-[var(--ifr-accent)]/5">
+    <Collapsible className="group mb-3 overflow-hidden rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] shadow-[var(--ifr-shadow-card)] transition-all data-[state=open]:border-[var(--ifr-accent)]/45 data-[state=open]:shadow-[var(--ifr-shadow-card-hover)]">
       <CollapsibleTrigger
         className={cn(
-          "flex w-full items-start justify-between gap-3 rounded-lg px-3 py-2.5 text-left",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)] focus-visible:ring-inset",
+          "flex w-full items-start justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[var(--ifr-surface-muted)]/50",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ifr-focus-ring)]",
         )}
       >
-        <span className="text-sm font-medium leading-relaxed text-[var(--ifr-text)]">
-          {question}
+        <span className="flex items-start gap-2.5">
+          <span
+            aria-hidden="true"
+            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[var(--ifr-accent-soft)] font-mono text-[11px] font-bold text-[var(--ifr-accent)]"
+          >
+            Q
+          </span>
+          <span className="text-sm font-semibold leading-relaxed text-[var(--ifr-text)]">
+            {question}
+          </span>
         </span>
         <ChevronDown
           size={16}
-          className="mt-0.5 shrink-0 text-[var(--ifr-text-muted)] transition-transform group-data-[state=open]:rotate-180"
+          className="mt-1 shrink-0 text-[var(--ifr-text-muted)] transition-transform duration-150 group-data-[state=open]:rotate-180 group-data-[state=open]:text-[var(--ifr-accent)]"
           aria-hidden="true"
         />
       </CollapsibleTrigger>
-      <CollapsibleContent className="px-3 pb-3">
-        <p className="border-t border-[var(--ifr-border)]/50 pt-2.5 text-sm leading-relaxed text-[var(--ifr-text)]">
-          <span className="eyebrow-accent mr-2">Answer</span>
+      <CollapsibleContent className="border-t border-[var(--ifr-border)]/60 bg-[var(--ifr-accent-soft)]/35 px-4 py-3.5">
+        <p className="text-sm leading-relaxed text-[var(--ifr-text)]">
+          <span className="eyebrow-accent mr-2 inline-block rounded bg-[var(--ifr-surface)] px-1.5 py-0.5 text-[10px]">
+            Answer
+          </span>
           {answer}
         </p>
       </CollapsibleContent>

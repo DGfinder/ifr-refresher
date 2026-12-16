@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { ArrowLeft, Check, CheckCircle2, Clock, Flame, Trophy, X } from "lucide-react";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { ProgressRing } from "./ui/ProgressRing";
 import { Confetti } from "./ui/Confetti";
 import { getScoreFeedback, formatDuration } from "@/features/quiz/model/scoring";
-import { practiceSections as sections } from "@/content/practice";
+import { allPracticeSections as sections } from "@/content/practice";
 import { ProgressBar } from "@/shared/ui/ProgressBar";
 import type { QuizAnswer, QuizResult } from "@/features/quiz/model/types";
 import type { QuizQuestion } from "@/features/drill";
@@ -61,67 +62,93 @@ export function QuizResults({
           variant="ghost"
           size="sm"
           onClick={() => setShowMistakes(false)}
-          className="mb-4 -ml-2 h-auto gap-2 px-2 py-1 text-sm font-normal"
+          className="mb-4 -ml-2 h-auto gap-1.5 px-2.5 py-1.5 text-sm font-medium text-[var(--ifr-text-muted)] hover:text-[var(--ifr-text)]"
         >
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-          Back to Results
+          <ArrowLeft size={15} aria-hidden="true" />
+          <span>Back to Results</span>
         </Button>
 
-        <h2 className="mb-4 text-lg font-semibold text-[var(--ifr-text)]">
-          Review Mistakes ({mistakes.length})
-        </h2>
+        <div className="mb-4 flex items-baseline justify-between gap-2">
+          <h2 className="text-lg font-bold text-[var(--ifr-text)]">
+            Review Mistakes
+          </h2>
+          <span className="font-mono text-xs font-semibold tabular-nums text-[var(--ifr-danger)]">
+            {mistakes.length} missed
+          </span>
+        </div>
 
         <div className="space-y-4">
           {mistakes.map(({ answer, question }, index) => (
-            <Card key={question.id} className="p-4">
-              <div className="mb-3 text-sm text-[var(--ifr-text-muted)]">
-                Question {index + 1}
+            <Card key={question.id} className="overflow-hidden">
+              <div className="border-b border-[var(--ifr-border)]/70 bg-[var(--ifr-surface-muted)]/50 px-5 py-2.5">
+                <span className="eyebrow font-mono">Question {index + 1}</span>
               </div>
-              <p className="mb-4 font-medium text-[var(--ifr-text)]">
-                {question.prompt}
-              </p>
+              <div className="p-5">
+                <p className="mb-4 text-base font-semibold leading-relaxed text-[var(--ifr-text)]">
+                  {question.prompt}
+                </p>
 
-              <div className="space-y-2">
-                {question.options.map((option) => {
-                  const isCorrect = option.id === question.correctOptionId;
-                  const wasSelected = option.id === answer.selectedOptionId;
+                <div className="space-y-2">
+                  {question.options.map((option) => {
+                    const isCorrect = option.id === question.correctOptionId;
+                    const wasSelected = option.id === answer.selectedOptionId;
 
-                  return (
-                    <div
-                      key={option.id}
-                      className={cn(
-                        "flex items-start gap-3 rounded-lg border px-3 py-2 text-sm",
-                        isCorrect && "border-[var(--ifr-success)] bg-[var(--ifr-success)]/5",
-                        wasSelected && !isCorrect && "border-[var(--ifr-danger)] bg-[var(--ifr-danger)]/5",
-                        !isCorrect && !wasSelected && "border-transparent"
-                      )}
-                    >
-                      <span
+                    return (
+                      <div
+                        key={option.id}
                         className={cn(
-                          "font-semibold",
-                          isCorrect && "text-[var(--ifr-success)]",
-                          wasSelected && !isCorrect && "text-[var(--ifr-danger)]"
+                          "flex items-start gap-3 rounded-xl border px-3.5 py-2.5 text-sm",
+                          isCorrect &&
+                            "border-[var(--ifr-success)]/50 bg-[var(--ifr-success-soft)]",
+                          wasSelected &&
+                            !isCorrect &&
+                            "border-[var(--ifr-danger)]/50 bg-[var(--ifr-danger-soft)]",
+                          !isCorrect &&
+                            !wasSelected &&
+                            "border-transparent text-[var(--ifr-text-muted)]"
                         )}
                       >
-                        {option.id}.
-                      </span>
-                      <span className={cn(
-                        isCorrect && "text-[var(--ifr-success)]",
-                        wasSelected && !isCorrect && "text-[var(--ifr-danger)] line-through"
-                      )}>
-                        {option.text}
-                      </span>
-                      {isCorrect && (
-                        <span className="ml-auto text-xs text-[var(--ifr-success)]">Correct</span>
-                      )}
-                      {wasSelected && !isCorrect && (
-                        <span className="ml-auto text-xs text-[var(--ifr-danger)]">Your answer</span>
-                      )}
-                    </div>
-                  );
-                })}
+                        <span
+                          className={cn(
+                            "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold",
+                            isCorrect && "bg-[var(--ifr-success)] text-white",
+                            wasSelected && !isCorrect && "bg-[var(--ifr-danger)] text-white",
+                            !isCorrect &&
+                              !wasSelected &&
+                              "bg-[var(--ifr-surface-muted)] text-[var(--ifr-text-muted)]"
+                          )}
+                        >
+                          {isCorrect ? (
+                            <Check size={12} strokeWidth={3} aria-hidden="true" />
+                          ) : wasSelected ? (
+                            <X size={12} strokeWidth={3} aria-hidden="true" />
+                          ) : (
+                            option.id
+                          )}
+                        </span>
+                        <span
+                          className={cn(
+                            "flex-1 leading-relaxed",
+                            isCorrect && "font-semibold text-[var(--ifr-success)]",
+                            wasSelected && !isCorrect && "text-[var(--ifr-danger)] line-through"
+                          )}
+                        >
+                          {option.text}
+                        </span>
+                        {isCorrect && (
+                          <span className="shrink-0 rounded-full bg-[var(--ifr-surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ifr-success)]">
+                            Correct
+                          </span>
+                        )}
+                        {wasSelected && !isCorrect && (
+                          <span className="shrink-0 rounded-full bg-[var(--ifr-surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ifr-danger)]">
+                            Yours
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </Card>
           ))}
@@ -131,68 +158,72 @@ export function QuizResults({
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-2xl space-y-5">
       <Confetti trigger={shouldCelebrate} intensity={percentage >= 90 ? "high" : "medium"} />
 
-      {/* Main score display */}
-      <div className="mb-8 text-center">
-        <ProgressRing progress={percentage} size={140} strokeWidth={10}>
+      {/* Main score card */}
+      <Card className="p-6 text-center sm:p-8">
+        <ProgressRing progress={percentage} size={144} strokeWidth={10}>
           <div className="text-center">
-            <div className="text-3xl font-bold text-[var(--ifr-text)]">{percentage}%</div>
+            <div className="font-mono text-3xl font-bold tabular-nums text-[var(--ifr-text)]">
+              {percentage}%
+            </div>
           </div>
         </ProgressRing>
-        <h2 className="mt-4 text-xl font-semibold text-[var(--ifr-text)]">
+        <h2 className="mt-4 text-xl font-bold tracking-tight text-[var(--ifr-text)]">
           {feedback.message}
         </h2>
-      </div>
+        <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ifr-text-muted)]">
+          <Clock size={13} aria-hidden="true" />
+          <span className="font-mono tabular-nums">{formatDuration(result.timeSpent)}</span>
+        </p>
+      </Card>
 
       {/* Stats row */}
-      <div className="mb-6 grid grid-cols-3 gap-3">
-        <div className="rounded-lg border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4 text-center">
-          <div className="text-2xl font-bold text-[var(--ifr-text)]">
+      <div className="grid grid-cols-3 gap-3">
+        <Card className="p-4 text-center">
+          <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-success-soft)] text-[var(--ifr-success)]">
+            <CheckCircle2 size={14} aria-hidden="true" />
+          </div>
+          <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-text)]">
             {result.correctAnswers}/{result.totalQuestions}
           </div>
-          <div className="mt-1 text-xs text-[var(--ifr-text-muted)]">Correct</div>
-        </div>
-        <div className="rounded-lg border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4 text-center">
-          <div className="text-2xl font-bold text-[var(--ifr-text)]">
+          <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">Correct</div>
+        </Card>
+        <Card className="p-4 text-center">
+          <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-accent-soft)] text-[var(--ifr-accent)]">
+            <Trophy size={14} aria-hidden="true" />
+          </div>
+          <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-text)]">
             {result.score.toLocaleString()}
           </div>
-          <div className="mt-1 text-xs text-[var(--ifr-text-muted)]">Points</div>
-        </div>
-        <div className="rounded-lg border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4 text-center">
-          <div className="text-2xl font-bold text-[var(--ifr-text)]">
+          <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">Points</div>
+        </Card>
+        <Card className="p-4 text-center">
+          <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-warning-soft)] text-[var(--ifr-warning)]">
+            <Flame size={14} aria-hidden="true" />
+          </div>
+          <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-text)]">
             {result.maxStreak}
           </div>
-          <div className="mt-1 text-xs text-[var(--ifr-text-muted)]">Max Streak</div>
-        </div>
-      </div>
-
-      {/* Time */}
-      <div className="mb-6 rounded-lg border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4">
-        <div className="flex items-center justify-between">
-          <span className="text-sm text-[var(--ifr-text-muted)]">Time</span>
-          <span className="font-medium text-[var(--ifr-text)]">
-            {formatDuration(result.timeSpent)}
-          </span>
-        </div>
+          <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">Max Streak</div>
+        </Card>
       </div>
 
       {/* Section breakdown */}
       {sectionBreakdown.length > 1 && (
-        <Card className="mb-6 p-4">
-          <h3 className="mb-3 text-sm font-medium text-[var(--ifr-text-muted)]">
-            By Topic
-          </h3>
-          <div className="space-y-3">
+        <Card className="p-5">
+          <h3 className="eyebrow mb-4">Performance by Topic</h3>
+          <div className="space-y-3.5">
             {sectionBreakdown.map((section) => (
               <div key={section.sectionId}>
-                <div className="mb-1 flex items-center justify-between text-sm">
-                  <span className="truncate text-[var(--ifr-text)]">
-                    {sections.find((s) => s.sectionId === section.sectionId)?.sectionTitle ?? section.sectionId.replace(/-/g, " ")}
+                <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
+                  <span className="truncate font-medium text-[var(--ifr-text)]">
+                    {sections.find((s) => s.sectionId === section.sectionId)?.sectionTitle ??
+                      section.sectionId.replace(/-/g, " ")}
                   </span>
-                  <span className="text-[var(--ifr-text-muted)]">
-                    {section.percentage}%
+                  <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[var(--ifr-text-muted)]">
+                    {section.correct}/{section.total} · {section.percentage}%
                   </span>
                 </div>
                 <ProgressBar
@@ -212,16 +243,24 @@ export function QuizResults({
       )}
 
       {/* Action buttons */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {mistakes.length > 0 && (
-          <Button variant="secondary" size="lg" onClick={() => setShowMistakes(true)}>
-            Review Mistakes
+          <Button
+            variant="secondary"
+            size="lg"
+            onClick={() => setShowMistakes(true)}
+            className="rounded-xl py-6 text-sm font-semibold"
+          >
+            Review Mistakes ({mistakes.length})
           </Button>
         )}
         <Button
           size="lg"
           onClick={onPlayAgain}
-          className={cn(mistakes.length === 0 && "col-span-2")}
+          className={cn(
+            "rounded-xl py-6 text-sm font-semibold",
+            mistakes.length === 0 && "sm:col-span-2"
+          )}
         >
           Quiz Me Again
         </Button>
@@ -230,16 +269,10 @@ export function QuizResults({
       <Button
         variant="ghost"
         onClick={onBackToMenu}
-        className="mt-3 w-full text-sm font-normal text-[var(--ifr-text-muted)]"
+        className="w-full text-sm font-medium text-[var(--ifr-text-muted)] hover:text-[var(--ifr-text)]"
       >
         Back to Dashboard
       </Button>
-
-      <p className="mt-4 rounded-lg border border-[var(--ifr-border)] bg-[var(--ifr-surface-muted)] px-3 py-2 text-xs leading-relaxed text-[var(--ifr-text-muted)]">
-        <span className="font-semibold uppercase tracking-wider">Reminder · </span>
-        Study aid only. Verify against current CASA, AIP, ERSA, aircraft manuals, and operator
-        procedures before flight.
-      </p>
     </div>
   );
 }

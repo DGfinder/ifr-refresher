@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, RotateCcw } from "lucide-react";
 import type { DrillRating } from "@/features/drill";
 
 interface RatingButtonsProps {
@@ -9,25 +10,31 @@ interface RatingButtonsProps {
 
 export function RatingButtons({ onRate, disabled }: RatingButtonsProps) {
   return (
-    <div className="flex w-full gap-3 animate-in slide-in-from-bottom-4 duration-300">
+    <div className="flex w-full gap-3 animate-in slide-in-from-bottom-3 duration-200">
       <button
+        type="button"
         onClick={() => onRate("unsure")}
         disabled={disabled}
-        className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[var(--ifr-warning)]/40 bg-[var(--ifr-warning-soft)] px-4 py-4 text-sm font-semibold text-[var(--ifr-warning)] transition-all hover:border-[var(--ifr-warning)]/70 hover:bg-[var(--ifr-warning)]/20 active:scale-95 disabled:opacity-50"
+        className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[var(--ifr-warning)]/45 bg-[var(--ifr-warning-soft)] px-4 py-4 text-sm font-semibold text-[var(--ifr-warning)] shadow-[var(--ifr-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--ifr-warning)]/80 active:translate-y-0 active:scale-[0.98] disabled:opacity-50"
       >
-        <span className="text-lg">↩</span>
+        <RotateCcw size={17} aria-hidden="true" />
         <span>Unsure</span>
-        <kbd className="hidden rounded bg-[var(--ifr-warning)]/20 px-1.5 py-0.5 text-xs font-mono sm:block">←</kbd>
+        <kbd className="hidden rounded border border-[var(--ifr-warning)]/30 bg-[var(--ifr-surface)]/80 px-1.5 py-0.5 font-mono text-[11px] sm:inline-block">
+          ←
+        </kbd>
       </button>
 
       <button
+        type="button"
         onClick={() => onRate("got-it")}
         disabled={disabled}
-        className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[var(--ifr-success)]/40 bg-[var(--ifr-success-soft)] px-4 py-4 text-sm font-semibold text-[var(--ifr-success)] transition-all hover:border-[var(--ifr-success)]/70 hover:bg-[var(--ifr-success)]/20 active:scale-95 disabled:opacity-50"
+        className="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[var(--ifr-success)]/45 bg-[var(--ifr-success-soft)] px-4 py-4 text-sm font-semibold text-[var(--ifr-success)] shadow-[var(--ifr-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--ifr-success)]/80 active:translate-y-0 active:scale-[0.98] disabled:opacity-50"
       >
+        <Check size={17} strokeWidth={2.5} aria-hidden="true" />
         <span>Got it</span>
-        <span className="text-lg">✓</span>
-        <kbd className="hidden rounded bg-[var(--ifr-success)]/20 px-1.5 py-0.5 text-xs font-mono sm:block">→</kbd>
+        <kbd className="hidden rounded border border-[var(--ifr-success)]/30 bg-[var(--ifr-surface)]/80 px-1.5 py-0.5 font-mono text-[11px] sm:inline-block">
+          →
+        </kbd>
       </button>
     </div>
   );

@@ -42,27 +42,36 @@ export function AppHeader() {
   };
 
   return (
-    <header className="border-b border-[var(--ifr-border)] bg-[var(--ifr-surface)]">
+    <header className="border-b border-[var(--ifr-border)]/80 bg-[var(--ifr-surface)]">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:block focus:p-3">Skip to content</a>
-      <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-3 px-5 py-5 md:px-8">
-        <Link href="/" className="flex items-center gap-3 rounded-lg" aria-label="IFR Quick Study home">
-          <span className="flex size-11 items-center justify-center rounded-xl bg-[var(--ifr-navy)] text-[var(--ifr-on-navy)]"><Navigation2 size={23} strokeWidth={1.7} aria-hidden="true" /></span>
-          <span><span className="block text-xl font-semibold tracking-tight">IFR Quick Study</span><span className="block text-sm text-[var(--ifr-text-muted)]">The Australian IFR workbook</span></span>
+      <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-3 px-5 py-3 md:px-6">
+        <Link href="/" className="group flex items-center gap-3 rounded-xl" aria-label="IFR Quick Study home">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-[var(--ifr-navy)] text-[var(--ifr-on-navy)] shadow-[var(--ifr-shadow-card)] transition-transform duration-150 group-hover:scale-[1.03]">
+            <Navigation2 size={19} strokeWidth={1.8} aria-hidden="true" />
+          </span>
+          <span>
+            <span className="block text-base font-bold leading-tight tracking-tight text-[var(--ifr-text)] sm:text-lg">
+              IFR Quick Study
+            </span>
+            <span className="block text-xs text-[var(--ifr-text-muted)]">
+              Australian IFR &amp; Airline Transition
+            </span>
+          </span>
         </Link>
         <button
           onClick={toggleTheme}
           type="button"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--ifr-border)] transition-colors hover:bg-[var(--ifr-surface-muted)]"
+          className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] transition-colors hover:border-[var(--ifr-accent)]/50 hover:bg-[var(--ifr-surface-muted)]"
           aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         >
           {isHydrated ? (
             isDark ? (
-              <Sun className="h-5 w-5 text-[var(--ifr-text-muted)]" />
+              <Sun className="h-4 w-4 text-[var(--ifr-text-muted)]" />
             ) : (
-              <Moon className="h-5 w-5 text-[var(--ifr-text-muted)]" />
+              <Moon className="h-4 w-4 text-[var(--ifr-text-muted)]" />
             )
           ) : (
-            <div className="h-5 w-5" />
+            <div className="h-4 w-4" />
           )}
         </button>
       </div>

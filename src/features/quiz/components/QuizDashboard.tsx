@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { Award, CheckCircle2, Flame, History } from "lucide-react";
 import { cn } from "@/shared/lib/cn";
 import { ModeSelector } from "./ModeSelector";
 import { SessionConfig } from "./SessionConfig";
@@ -72,17 +73,17 @@ export function QuizDashboard({
   const isFirstTime = !loading && stats.totalQuizzes === 0;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      {/* First-run encouraging banner */}
+    <div className="mx-auto max-w-2xl space-y-5">
+      {/* First-run banner */}
       {isFirstTime && (
-        <div className="rounded-xl border border-[var(--ifr-accent)]/30 bg-[var(--ifr-accent)]/5 px-5 py-4">
+        <Card className="border-[var(--ifr-accent)]/35 bg-[var(--ifr-accent-soft)]/70 px-5 py-4">
           <p className="text-sm font-semibold text-[var(--ifr-text)]">
-            ✈️ Ready to check your IFR knowledge?
+            Ready to test your IFR knowledge?
           </p>
-          <p className="mt-1 text-xs text-[var(--ifr-text-muted)]">
-            Pick a mode below and hit Quiz Me — your progress is saved offline.
+          <p className="mt-1 text-xs leading-relaxed text-[var(--ifr-text-muted)]">
+            Every quiz question uses authored answer options — no recycled filler. Your results save offline.
           </p>
-        </div>
+        </Card>
       )}
 
       {/* Stats row — skeleton while loading */}
@@ -90,22 +91,31 @@ export function QuizDashboard({
         <QuizStatsSkeleton />
       ) : (
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-lg border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4 text-center">
-            <div className="text-2xl font-bold text-[var(--ifr-text)]">
+          <Card className="p-4 text-center">
+            <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-accent-soft)] text-[var(--ifr-accent)]">
+              <CheckCircle2 size={14} aria-hidden="true" />
+            </div>
+            <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-text)]">
               {stats.lastScore !== null ? `${stats.lastScore}%` : "—"}
             </div>
-            <div className="mt-1 text-xs text-[var(--ifr-text-muted)]">Last Score</div>
-          </div>
-          <div className="rounded-lg border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4 text-center">
-            <div className="text-2xl font-bold text-[var(--ifr-text)]">
+            <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">Last Score</div>
+          </Card>
+          <Card className="p-4 text-center">
+            <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-success-soft)] text-[var(--ifr-success)]">
+              <Award size={14} aria-hidden="true" />
+            </div>
+            <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-text)]">
               {stats.bestScore > 0 ? `${stats.bestScore}%` : "—"}
             </div>
-            <div className="mt-1 text-xs text-[var(--ifr-text-muted)]">Best Score</div>
-          </div>
-          <div className="rounded-lg border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4 text-center">
+            <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">Best Score</div>
+          </Card>
+          <Card className="p-4 text-center">
+            <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-warning-soft)] text-[var(--ifr-warning)]">
+              <Flame size={14} aria-hidden="true" />
+            </div>
             <div
               className={cn(
-                "text-2xl font-bold",
+                "font-mono text-2xl font-bold tabular-nums",
                 stats.dailyStreak >= 7 && "text-[var(--ifr-warning)]",
                 stats.dailyStreak >= 3 && stats.dailyStreak < 7 && "text-[var(--ifr-success)]",
                 stats.dailyStreak < 3 && "text-[var(--ifr-text)]"
@@ -113,21 +123,21 @@ export function QuizDashboard({
             >
               {stats.dailyStreak > 0 ? `${stats.dailyStreak}d` : "—"}
             </div>
-            <div className="mt-1 text-xs text-[var(--ifr-text-muted)]">Daily Streak</div>
-          </div>
+            <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">Daily Streak</div>
+          </Card>
         </div>
       )}
 
       {/* Mode selector */}
-      <div className="rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-6">
+      <Card className="p-5 sm:p-6">
         <ModeSelector
           selectedMode={config.mode}
           onSelectMode={handleModeChange}
         />
-      </div>
+      </Card>
 
       {/* Session config */}
-      <div className="rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-6">
+      <Card className="p-5 sm:p-6">
         <SessionConfig
           mode={config.mode}
           questionCount={config.questionCount}
@@ -136,16 +146,17 @@ export function QuizDashboard({
           onChangeTimePerQuestion={handleTimeChange}
           availableQuestions={availableQuestions}
         />
-      </div>
+      </Card>
 
       {availableQuestions === 0 && (
-        <Card className="border-[var(--ifr-warning)]/30 bg-[var(--ifr-warning-soft)] p-5">
+        <Card className="border-[var(--ifr-warning)]/35 bg-[var(--ifr-warning-soft)] p-5">
           <p className="text-sm font-semibold text-[var(--ifr-text)]">
             No scored questions with authored answer options are available for this program.
           </p>
           <p className="mt-1 text-sm text-[var(--ifr-text-muted)]">
-            Quizzes use only questions with an authored answer and three distinct authored distractors.
-            {studyQuestions > 0 && ` ${studyQuestions} study card${studyQuestions === 1 ? " is" : "s are"} still available in Flashcards.`}
+            Quizzes use only questions with authored options.
+            {studyQuestions > 0 &&
+              ` ${studyQuestions} study card${studyQuestions === 1 ? " is" : "s are"} available in Flashcards.`}
           </p>
           <Button asChild variant="outline" className="mt-4">
             <Link href={`/flashcard?program=${programId}`}>Study Flashcards</Link>
@@ -154,10 +165,15 @@ export function QuizDashboard({
       )}
 
       {availableQuestions > 0 && (
-        <p className="rounded-lg bg-[var(--ifr-surface-muted)] px-4 py-3 text-sm text-[var(--ifr-text-muted)]">
-          {availableQuestions} scored question{availableQuestions === 1 ? " has" : "s have"} authored answer options.
-          {availableQuestions < 10 && " Choose All to use the current assessment bank."}
-        </p>
+        <div className="flex items-center justify-between rounded-xl border border-[var(--ifr-border)]/70 bg-[var(--ifr-surface)] px-4 py-3 text-xs text-[var(--ifr-text-muted)]">
+          <span>
+            <strong className="font-mono font-semibold text-[var(--ifr-text)]">
+              {availableQuestions}
+            </strong>{" "}
+            authored scored question{availableQuestions === 1 ? "" : "s"} in this pathway
+          </span>
+          {availableQuestions < 10 && <span>Choose All for full bank</span>}
+        </div>
       )}
 
       {/* Start button */}
@@ -165,7 +181,7 @@ export function QuizDashboard({
         onClick={onStart}
         disabled={!canStart}
         size="lg"
-        className="w-full text-lg active:scale-[0.98]"
+        className="w-full rounded-xl py-6 text-base font-semibold shadow-[var(--ifr-shadow-card)] active:scale-[0.985]"
       >
         {canStart
           ? `Quiz Me — ${availableQuestions} question${availableQuestions !== 1 ? "s" : ""}`
@@ -175,19 +191,20 @@ export function QuizDashboard({
       {/* Recent history or empty state */}
       {loading ? null : hasHistory ? (
         <Card className="p-4">
-          <h4 className="mb-3 text-sm font-medium text-[var(--ifr-text-muted)]">
-            Recent Sessions
+          <h4 className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ifr-text-muted)]">
+            <History size={13} aria-hidden="true" />
+            <span>Recent Sessions</span>
           </h4>
           <div className="flex flex-wrap gap-2">
             {recentHistory.map((session, index) => (
               <div
                 key={index}
-                className="rounded-full bg-[var(--ifr-surface-muted)] px-3 py-1 text-sm"
+                className="flex items-center gap-2 rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface-muted)]/70 px-3 py-1.5 text-xs"
               >
-                <span className="capitalize text-[var(--ifr-text-muted)]">
+                <span className="font-medium capitalize text-[var(--ifr-text-muted)]">
                   {session.mode}
-                </span>{" "}
-                <span className="font-medium text-[var(--ifr-text)]">
+                </span>
+                <span className="font-mono font-semibold tabular-nums text-[var(--ifr-text)]">
                   {session.correct}/{session.total}
                 </span>
               </div>

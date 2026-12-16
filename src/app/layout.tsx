@@ -7,6 +7,7 @@ import { AppHeader } from "@/app-shell/components/AppHeader";
 import { ErrorBoundary } from "@/app-shell/error/ErrorBoundary";
 import { ContentDisclaimer } from "@/app-shell/components/ContentDisclaimer";
 import { IFR_THEME } from "@/app-shell/theme/theme";
+import { ProgramProvider } from "@/features/programs";
 
 const interfaceFont = Source_Sans_3({
   variable: "--font-interface",
@@ -54,12 +55,14 @@ export default function RootLayout({
         className={`${interfaceFont.variable} ${numericFont.variable} font-sans antialiased bg-[var(--ifr-bg)] text-[var(--ifr-text)]`}
       >
         <ErrorBoundary>
-          <div className="min-h-screen">
-            <AppHeader />
-            <MainNav />
-            <main id="main-content" tabIndex={-1}>{children}</main>
-            <ContentDisclaimer />
-          </div>
+          <ProgramProvider>
+            <div className="min-h-screen">
+              <AppHeader />
+              <MainNav />
+              <main id="main-content" tabIndex={-1}>{children}</main>
+              <ContentDisclaimer />
+            </div>
+          </ProgramProvider>
         </ErrorBoundary>
       </body>
     </html>

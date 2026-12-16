@@ -10,7 +10,7 @@ import type { ProgramId, StudyProgram } from "@/features/programs/model/types";
 export const STUDY_PROGRAMS: StudyProgram[] = [
   {
     id: "cheat_sheet",
-    name: "IFR Baseline",
+    name: "All topics",
     description: "Every practice item drawn from the source IFR cheat sheet, across all baseline chapters.",
     recommendedUse: "Minimum floor for a general refresher, or when you want spaced repetition to choose for you.",
     filter: {

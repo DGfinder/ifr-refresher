@@ -1,14 +1,17 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { X } from "lucide-react";
-import type { DrillQuestion, DrillRating } from "@/features/drill";
+import Link from "next/link";
+import { Check, ExternalLink, Flame, RotateCcw, RotateCw, X } from "lucide-react";
+import type { DrillQuestion, DrillRating, QuestionSourceKind } from "@/features/drill";
 import type { ProgramId } from "@/features/programs";
 import { FlipCard } from "./ui/FlipCard";
 import { RatingButtons } from "./ui/RatingButtons";
 import { CardProgress } from "./ui/CardProgress";
 import { useDrill, getModuleContext } from "@/features/drill";
-import { practiceSections as sections } from "@/content/practice";
+import { allPracticeSections as sections } from "@/content/practice";
+import { airlineStudySections } from "@/content/registry/sections";
+import { cn } from "@/shared/lib/cn";
 
 export interface SessionResults {
   total: number;
@@ -23,7 +26,25 @@ interface FlashcardSessionProps {
 }
 
 const SWIPE_THRESHOLD = 50;
-const TILT_MAX = 12; // degrees
+const TILT_MAX = 10; // degrees
+
+const AIRLINE_SECTION_IDS = new Set(airlineStudySections.map((s) => s.sectionId));
+
+const KIND_LABELS: Record<QuestionSourceKind, string> = {
+  legacy_qa: "Recall",
+  ipc: "IPC Oral",
+  airline: "Airline Panel",
+  trap: "Examiner Trap",
+  numeric: "Key Number",
+  scenario: "Scenario",
+};
+
+function getLessonHref(sectionId: string, moduleId: string): string {
+  if (AIRLINE_SECTION_IDS.has(sectionId)) {
+    return `/airline?section=${encodeURIComponent(sectionId)}&module=${encodeURIComponent(moduleId)}`;
+  }
+  return `/study/${encodeURIComponent(moduleId)}`;
+}
 
 export function FlashcardSession({ queue, programId, onEnd }: FlashcardSessionProps) {
   const { updateRating } = useDrill(sections, { programId, mode: "adaptive" });
@@ -105,6 +126,7 @@ export function FlashcardSession({ queue, programId, onEnd }: FlashcardSessionPr
   // Pointer/swipe handlers (only active after flip)
   const handlePointerDown = (e: React.PointerEvent) => {
     if (!isFlipped) return;
+    if ((e.target as HTMLElement).closest("a, button")) return;
     dragStartX.current = e.clientX;
     setIsDragging(true);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -129,53 +151,66 @@ export function FlashcardSession({ queue, programId, onEnd }: FlashcardSessionPr
 
   if (!currentCard) return null;
 
+  const isNumericAnswer = currentCard.kind === "numeric";
+  const isTrapCard = currentCard.kind === "trap";
+  const lessonHref = getLessonHref(currentCard.sectionId, currentCard.moduleId);
+
   return (
-    <div className="flex flex-col gap-4">
+    <div className="mx-auto flex max-w-2xl flex-col gap-5">
       {/* Top bar */}
       <div className="flex items-center gap-4">
         <button
+          type="button"
           onClick={handleEnd}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--ifr-border)] text-[var(--ifr-text-muted)] transition-colors hover:border-[var(--ifr-text-muted)] hover:text-[var(--ifr-text)]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text-muted)] shadow-[var(--ifr-shadow-card)] transition-colors hover:border-[var(--ifr-accent)]/50 hover:text-[var(--ifr-text)]"
           aria-label="End session"
         >
-          <X size={16} />
+          <X size={17} />
         </button>
         <div className="flex-1">
           <CardProgress current={currentIndex + 1} total={total} />
         </div>
         {streak >= 3 && (
-          <div className="flex shrink-0 items-center gap-1 rounded-full border border-[var(--ifr-warning)]/30 bg-[var(--ifr-warning-soft)] px-3 py-1 text-xs font-semibold text-[var(--ifr-warning)]">
-            <span>🔥</span>
-            <span>{streak}</span>
+          <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--ifr-warning)]/35 bg-[var(--ifr-warning-soft)] px-3 py-1 text-xs font-semibold text-[var(--ifr-warning)]">
+            <Flame size={13} aria-hidden="true" />
+            <span className="font-mono tabular-nums">{streak}</span>
           </div>
         )}
       </div>
 
       {/* Card stack */}
       <div
-        className="relative"
+        className="relative pb-2"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        {/* Stack shadow layers */}
+        {/* Subtle depth stack layers */}
         {currentIndex + 2 < total && (
-          <div className="absolute inset-x-4 bottom-0 top-2 rounded-2xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] opacity-40" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-5 bottom-0 top-3 rounded-2xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] opacity-45"
+          />
         )}
         {currentIndex + 1 < total && (
-          <div className="absolute inset-x-2 bottom-0 top-1 rounded-2xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] opacity-70" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-2.5 bottom-1 top-1.5 rounded-2xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] opacity-75"
+          />
         )}
 
         {/* Swipe direction hints */}
         {isDragging && dragX > 20 && (
-          <div className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-xl border-2 border-[var(--ifr-success)]/60 bg-[var(--ifr-success)]/20 px-3 py-2 text-sm font-bold text-[var(--ifr-success)]">
-            Got it ✓
+          <div className="pointer-events-none absolute left-4 top-1/2 z-20 flex -translate-y-1/2 items-center gap-1.5 rounded-xl border-2 border-[var(--ifr-success)] bg-[var(--ifr-success-soft)] px-3.5 py-2 text-sm font-bold text-[var(--ifr-success)] shadow-[var(--ifr-shadow-elevated)]">
+            <Check size={16} aria-hidden="true" />
+            <span>Got it</span>
           </div>
         )}
         {isDragging && dragX < -20 && (
-          <div className="pointer-events-none absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-xl border-2 border-[var(--ifr-warning)]/60 bg-[var(--ifr-warning)]/20 px-3 py-2 text-sm font-bold text-[var(--ifr-warning)]">
-            ↩ Unsure
+          <div className="pointer-events-none absolute right-4 top-1/2 z-20 flex -translate-y-1/2 items-center gap-1.5 rounded-xl border-2 border-[var(--ifr-warning)] bg-[var(--ifr-warning-soft)] px-3.5 py-2 text-sm font-bold text-[var(--ifr-warning)] shadow-[var(--ifr-shadow-elevated)]">
+            <RotateCcw size={15} aria-hidden="true" />
+            <span>Unsure</span>
           </div>
         )}
 
@@ -188,31 +223,79 @@ export function FlashcardSession({ queue, programId, onEnd }: FlashcardSessionPr
             isDragging={isDragging}
             moduleContext={getModuleContext(sections, currentCard.sectionId, currentCard.moduleId)}
             front={
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex flex-1 items-center justify-center">
-                  <p className="text-center text-lg font-medium leading-relaxed text-[var(--ifr-text)] md:text-xl">
+              <div className="flex h-full min-h-0 flex-1 flex-col">
+                {/* Front header */}
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--ifr-border)]/70 px-6 py-3.5">
+                  <span className="eyebrow">Question</span>
+                  <span
+                    className={cn(
+                      "rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+                      isTrapCard
+                        ? "border-[var(--ifr-warning)]/35 bg-[var(--ifr-warning-soft)] text-[var(--ifr-warning)]"
+                        : "border-[var(--ifr-accent)]/30 bg-[var(--ifr-accent-soft)] text-[var(--ifr-accent)]",
+                    )}
+                  >
+                    {KIND_LABELS[currentCard.kind]}
+                  </span>
+                </div>
+
+                {/* Front prompt */}
+                <div className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-6 py-6 md:px-8">
+                  <p className="text-center text-lg font-semibold leading-relaxed text-[var(--ifr-text)] md:text-xl">
                     {currentCard.prompt}
                   </p>
                 </div>
-                <div className="border-t border-[var(--ifr-border)] pt-3 text-xs text-[var(--ifr-text-muted)]">
-                  {currentCard.sectionTitle} › {currentCard.moduleTitle}
+
+                {/* Front footer */}
+                <div className="flex items-center justify-between gap-3 border-t border-[var(--ifr-border)]/70 px-6 py-3 text-xs text-[var(--ifr-text-muted)]">
+                  <span className="truncate">
+                    {currentCard.sectionTitle} › {currentCard.moduleTitle}
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--ifr-accent)]">
+                    <RotateCw size={12} aria-hidden="true" />
+                    <span>Flip</span>
+                  </span>
                 </div>
               </div>
             }
             back={
-              <div className="flex flex-1 flex-col p-6">
-                <div className="flex flex-1 items-start">
-                  {/* Radio call answers are scripts; keep them line by line. */}
-                  <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--ifr-text)] md:text-base">
+              <div className="flex h-full min-h-0 flex-1 flex-col">
+                {/* Back header */}
+                <div className="flex items-center justify-between gap-2 border-b border-[var(--ifr-border)]/70 bg-[var(--ifr-accent-soft)]/50 px-6 py-3">
+                  <span className="eyebrow-accent">Answer</span>
+                  <span className="truncate text-xs font-medium text-[var(--ifr-text-muted)]">
+                    {currentCard.moduleTitle}
+                  </span>
+                </div>
+
+                {/* Back answer */}
+                <div className="flex min-h-0 flex-1 items-center overflow-y-auto px-6 py-5 md:px-8">
+                  <p
+                    className={cn(
+                      "w-full whitespace-pre-line leading-relaxed text-[var(--ifr-text)]",
+                      isNumericAnswer
+                        ? "text-center font-mono text-2xl font-bold tracking-tight text-[var(--ifr-accent)] md:text-3xl"
+                        : "text-base md:text-[17px]",
+                    )}
+                  >
                     {currentCard.answer}
                   </p>
                 </div>
-                <div className="border-t border-[var(--ifr-accent)]/20 pt-3">
-                  {/* The source topic, so a revealed answer can be traced back
-                      to the chapter it came from. */}
-                  <span className="rounded-full border border-[var(--ifr-accent)]/30 bg-[var(--ifr-accent)]/10 px-2.5 py-1 text-xs font-medium text-[var(--ifr-accent)]">
-                    {currentCard.moduleTitle}
+
+                {/* Back footer */}
+                <div className="flex items-center justify-between gap-3 border-t border-[var(--ifr-border)]/70 px-6 py-3">
+                  <span className="truncate rounded-full border border-[var(--ifr-accent)]/25 bg-[var(--ifr-accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--ifr-accent)]">
+                    {currentCard.sectionTitle}
                   </span>
+                  <Link
+                    href={lessonHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--ifr-accent)] underline-offset-4 hover:underline"
+                  >
+                    <span>Open lesson</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             }
@@ -222,17 +305,19 @@ export function FlashcardSession({ queue, programId, onEnd }: FlashcardSessionPr
 
       {/* Flip hint / Rating buttons */}
       {!isFlipped ? (
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-2.5">
           <button
+            type="button"
             onClick={handleFlip}
-            className="w-full rounded-xl border-2 border-[var(--ifr-accent)]/40 bg-[var(--ifr-accent)]/10 py-4 text-sm font-semibold text-[var(--ifr-accent)] transition-all hover:border-[var(--ifr-accent)]/70 hover:bg-[var(--ifr-accent)]/15 active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--ifr-cta-bg)] py-4 text-sm font-semibold text-[var(--ifr-cta-fg)] shadow-[var(--ifr-shadow-card)] transition-all hover:bg-[var(--ifr-cta-bg-hover)] active:scale-[0.985]"
           >
-            Reveal Answer
+            <RotateCw size={16} aria-hidden="true" />
+            <span>Reveal Answer</span>
           </button>
           {!hasFlippedOnce && (
             <p className="text-xs text-[var(--ifr-text-muted)]">
               Tap card or press{" "}
-              <kbd className="rounded border border-[var(--ifr-border)] px-1 font-mono text-[10px]">
+              <kbd className="rounded border border-[var(--ifr-border)] bg-[var(--ifr-surface)] px-1.5 py-0.5 font-mono text-[11px]">
                 Space
               </kbd>{" "}
               to flip

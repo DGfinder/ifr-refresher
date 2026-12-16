@@ -207,6 +207,9 @@ function StudyPageContent({ sectionsOverride, basePath = "/study" }: StudyScreen
           onMarkCompleted={handleMarkCompleted}
           nextModule={nextSuggestion}
           onSelectNextModule={handleSelectModule}
+          getTagHref={(tag) =>
+            `${basePath}?section=${encodeURIComponent(currentSection.sectionId)}&tag=${encodeURIComponent(tag)}`
+          }
         />
       </div>
     );
@@ -237,7 +240,7 @@ function StudyPageContent({ sectionsOverride, basePath = "/study" }: StudyScreen
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbPage className="text-[var(--ifr-text-muted)] font-normal">
-              Study
+              {basePath === "/airline" ? "Airline Transition" : "Study"}
             </BreadcrumbPage>
           </BreadcrumbItem>
           {currentSection && (
