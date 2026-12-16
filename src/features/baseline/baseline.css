@@ -1,38 +1,53 @@
 /* Baseline reader: source order and source wording, without lesson enrichment. */
-.baseline-main-nav { border-bottom: 1px solid var(--ifr-border); background: var(--ifr-surface); }
-.baseline-main-nav > div { max-width: 1100px; margin: auto; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 24px; }
-.baseline-main-nav a { display: inline-flex; align-items: center; min-height: 48px; border-bottom: 2px solid transparent; font-size: 16px; }
-.baseline-main-nav a[aria-current] { color: var(--ifr-accent); border-color: var(--ifr-accent); }
+.baseline-main-nav { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--ifr-border); background: color-mix(in srgb, var(--ifr-surface) 92%, transparent); backdrop-filter: blur(10px); }
+.baseline-main-nav > div { max-width: 1100px; margin: auto; padding: 0 20px; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 20px; scrollbar-width: none; }
+.baseline-main-nav > div::-webkit-scrollbar { display: none; }
+.baseline-main-nav a { display: inline-flex; flex-shrink: 0; white-space: nowrap; align-items: center; min-height: 44px; border-bottom: 2px solid transparent; font-size: 14px; font-weight: 500; color: var(--ifr-text-muted); transition: color 150ms ease, border-color 150ms ease; }
+.baseline-main-nav a:hover { color: var(--ifr-text); }
+.baseline-main-nav a[aria-current] { color: var(--ifr-accent); border-color: var(--ifr-accent); font-weight: 600; }
 .baseline-main-nav a:last-child { margin-left: auto; }
-.baseline-contents { max-width: 820px; margin: auto; padding: 36px 24px 56px; }
-.baseline-heading h1 { margin: 8px 0 12px; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.16; overflow-wrap: anywhere; }
-.baseline-kicker { font-size: 14px; color: var(--ifr-text-muted); }
+.baseline-contents { max-width: 840px; margin: auto; padding: 32px 24px 56px; }
+.baseline-heading h1 { margin: 8px 0 10px; font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.16; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.baseline-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ifr-accent); }
 .baseline-byline { font-size: 15px; color: var(--ifr-text-muted); }
-.baseline-search { margin: 28px 0 32px; }
-.baseline-search label { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; }
-.baseline-search-field { display: flex; align-items: center; gap: 10px; padding: 0 14px; background: var(--ifr-surface); border: 1px solid var(--ifr-border); border-radius: 6px; }
-.baseline-search-field input { width: 100%; min-width: 0; min-height: 48px; background: transparent; font-size: 18px; }
-.baseline-search-field input:focus-visible { outline-offset: 1px; }
+.baseline-search { margin: 24px 0 28px; }
+.baseline-search label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--ifr-text-muted); }
+.baseline-search-field { display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--ifr-surface); border: 1px solid var(--ifr-border); border-radius: 12px; box-shadow: var(--ifr-shadow-card); transition: border-color 150ms ease, box-shadow 150ms ease; }
+.baseline-search-field:focus-within { border-color: var(--ifr-accent); box-shadow: var(--ifr-shadow-card-hover); }
+.baseline-search-field input { width: 100%; min-width: 0; min-height: 48px; background: transparent; font-size: 16px; }
+.baseline-search-field input:focus-visible { outline: none; }
 .baseline-search [role=status] { margin-top: 10px; }
-.baseline-chapters { display: grid; gap: 4px; }
+.baseline-chapters { display: grid; gap: 12px; }
 .baseline-chapters ul, .baseline-outline ul { list-style: none; padding: 0; margin: 0; }
-/* Each chapter expands and contracts; the chevron rotates to show which state it is in. */
-.baseline-chapter { border-bottom: 1px solid var(--ifr-border); }
-.baseline-chapter > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 14px 2px; min-height: 48px; list-style: none; }
+/* Each chapter sits on its own elevated card surface; chevron rotates on open. */
+.baseline-chapter { border: 1px solid var(--ifr-border); border-radius: 14px; background: var(--ifr-surface); box-shadow: var(--ifr-shadow-card); transition: border-color 150ms ease, box-shadow 150ms ease; overflow: hidden; }
+.baseline-chapter:hover { border-color: color-mix(in srgb, var(--ifr-accent) 40%, var(--ifr-border)); }
+.baseline-chapter[open] { border-color: color-mix(in srgb, var(--ifr-accent) 45%, var(--ifr-border)); box-shadow: var(--ifr-shadow-card-hover); }
+.baseline-chapter > summary { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 15px 18px; min-height: 54px; list-style: none; transition: background-color 150ms ease; }
 .baseline-chapter > summary::-webkit-details-marker { display: none; }
+.baseline-chapter > summary:hover { background: var(--ifr-surface-muted); }
 .baseline-chapter > summary:hover h2 { color: var(--ifr-accent); }
-.baseline-chapter > summary > svg { flex-shrink: 0; color: var(--ifr-text-muted); transition: transform 150ms ease; }
-.baseline-chapter[open] > summary > svg { transform: rotate(90deg); }
-.baseline-chapter h2 { font-size: 22px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
-.baseline-chapter-count { margin-left: auto; flex-shrink: 0; font-size: 13px; color: var(--ifr-text-muted); }
-/* Topics sit indented under their chapter heading; the rule carries the nesting down the group.
-   Scoped past `.baseline-chapters ul` above, which would otherwise reset the indent to zero. */
-.baseline-chapters .baseline-topic-list { margin: 2px 0 18px 11px; padding: 6px 0 6px 22px; border-left: 1px solid var(--ifr-border); }
-.baseline-topic-link { display: flex; align-items: baseline; padding: 11px 0; min-height: 44px; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
-.baseline-topic-link:hover { color: var(--ifr-accent); }
-.baseline-subgroup > h3 { margin: 14px 0 2px; font-size: 16px; font-weight: 600; color: var(--ifr-text-muted); }
-.baseline-subgroup > .baseline-topic-list { margin-bottom: 4px; }
-.baseline-source-note { border-top: 1px solid var(--ifr-border); margin-top: 36px; padding-top: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 14px; color: var(--ifr-text-muted); }
+.baseline-chapter > summary > svg { flex-shrink: 0; color: var(--ifr-text-muted); transition: transform 180ms ease, color 150ms ease; }
+.baseline-chapter[open] > summary { border-bottom: 1px solid var(--ifr-border); background: var(--ifr-accent-soft); }
+.baseline-chapter[open] > summary > svg { transform: rotate(90deg); color: var(--ifr-accent); }
+.baseline-chapter h2 { font-size: 19px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.baseline-chapter-count { margin-left: auto; flex-shrink: 0; font-size: 12px; font-weight: 600; font-family: var(--font-numeric), monospace; font-variant-numeric: tabular-nums; padding: 3px 10px; border-radius: 999px; background: var(--ifr-surface-muted); color: var(--ifr-text-muted); border: 1px solid var(--ifr-border); }
+.baseline-chapter[open] .baseline-chapter-count { background: var(--ifr-surface); color: var(--ifr-accent); }
+/* Topics sit cleanly inside the chapter card with subtle hover rows. */
+.baseline-chapters .baseline-topic-list { margin: 8px 14px 14px 24px; padding: 4px 0 4px 16px; border-left: 2px solid var(--ifr-border); }
+.baseline-topic-link { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; min-height: 44px; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; transition: background-color 140ms ease, color 140ms ease; }
+.baseline-topic-link:hover { background: var(--ifr-surface-muted); color: var(--ifr-accent); }
+.baseline-subgroup > h3 { margin: 12px 0 4px 12px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ifr-text-muted); }
+.baseline-subgroup > .baseline-topic-list { margin-left: 12px; margin-bottom: 6px; }
+.baseline-progression-card { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--ifr-accent) 35%, var(--ifr-border)); background: var(--ifr-surface); box-shadow: var(--ifr-shadow-card); }
+.baseline-progression-card h2 { font-size: 17px; font-weight: 600; margin: 4px 0 2px; }
+.baseline-progression-card p { font-size: 14px; color: var(--ifr-text-muted); margin: 0; max-width: 48ch; }
+.baseline-progression-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.baseline-progression-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--ifr-cta-bg); color: var(--ifr-cta-fg); transition: background-color 150ms ease; }
+.baseline-progression-cta:hover { background: var(--ifr-cta-bg-hover); }
+.baseline-progression-secondary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid var(--ifr-border); background: var(--ifr-surface-muted); color: var(--ifr-text); transition: border-color 150ms ease; }
+.baseline-progression-secondary:hover { border-color: var(--ifr-accent); color: var(--ifr-accent); }
+.baseline-source-note { border-top: 1px solid var(--ifr-border); margin-top: 28px; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 14px; color: var(--ifr-text-muted); }
 .baseline-source-note a, .baseline-source-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ifr-accent); text-decoration: underline; text-underline-offset: 4px; }
 .baseline-empty button { color: var(--ifr-accent); min-height: 44px; text-decoration: underline; }
 .baseline-reader { max-width: 1100px; margin: auto; padding: 32px 24px 56px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -117,7 +132,7 @@
   .baseline-reader { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px 20px 40px; }
   .baseline-outline { position: static; border-bottom: 1px solid var(--ifr-border); padding-bottom: 12px; }
   .baseline-outline details { margin-top: 4px; }
-  .baseline-contents { padding: 28px 20px 40px; }
-  .baseline-main-nav > div { gap: 18px; }
+  .baseline-contents { padding: 24px 16px 40px; }
+  .baseline-main-nav > div { gap: 16px; padding: 0 16px; }
   .baseline-main-nav a { font-size: 14px; }
 }

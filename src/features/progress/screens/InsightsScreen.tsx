@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { BookmarkCheck } from "lucide-react";
+import { AlertTriangle, BookOpenCheck, BookmarkCheck, Eye } from "lucide-react";
 import type { Section } from "@/content/model/section";
 import { allPracticeSections as sections } from "@/content/practice";
 import { airlineStudySections } from "@/content/registry/sections";
@@ -89,27 +89,50 @@ export function InsightsScreen() {
 
       {/* Overall stats */}
       <section className="mb-8 grid gap-4 sm:grid-cols-3">
-        <Card className="rounded-lg p-4">
-          <p className="text-sm text-[var(--ifr-text-muted)]">Modules completed</p>
-          <p className="mt-1 text-2xl font-bold text-foreground">
+        <Card className="p-5">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ifr-text-muted)]">
+              Modules completed
+            </p>
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-success-soft)] text-[var(--ifr-success)]">
+              <BookOpenCheck size={14} aria-hidden="true" />
+            </span>
+          </div>
+          <p className="font-mono text-2xl font-bold tabular-nums text-foreground">
             {totalStats.completed}
             <span className="text-base font-normal text-[var(--ifr-text-muted)]">
               /{totalStats.total}
             </span>
           </p>
         </Card>
-        <Card className="rounded-lg p-4">
-          <p className="text-sm text-[var(--ifr-text-muted)]">Questions seen</p>
-          <p className="mt-1 text-2xl font-bold text-foreground">
+        <Card className="p-5">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ifr-text-muted)]">
+              Questions seen
+            </p>
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-accent-soft)] text-[var(--ifr-accent)]">
+              <Eye size={14} aria-hidden="true" />
+            </span>
+          </div>
+          <p className="font-mono text-2xl font-bold tabular-nums text-foreground">
             {seenCount}
             <span className="text-base font-normal text-[var(--ifr-text-muted)]">
               /{totalQuestions}
             </span>
           </p>
         </Card>
-        <Card className="rounded-lg p-4">
-          <p className="text-sm text-[var(--ifr-text-muted)]">Weak questions</p>
-          <p className="mt-1 text-2xl font-bold text-[var(--ifr-warning)]">{weakCount}</p>
+        <Card className="border-[var(--ifr-warning)]/35 bg-[var(--ifr-warning-soft)]/50 p-5">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ifr-text-muted)]">
+              Weak questions
+            </p>
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-surface)] text-[var(--ifr-warning)]">
+              <AlertTriangle size={14} aria-hidden="true" />
+            </span>
+          </div>
+          <p className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-warning)]">
+            {weakCount}
+          </p>
         </Card>
       </section>
 

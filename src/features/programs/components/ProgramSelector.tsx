@@ -13,11 +13,12 @@ export function ProgramSelector({ value, onChange }: ProgramSelectorProps) {
   const currentProgram = STUDY_PROGRAMS.find((p) => p.id === value);
 
   return (
-    <div className="mb-6">
-      {/* Horizontal scrollable pills */}
-      <div className="flex gap-2 overflow-x-auto py-1">
+    <div className="mb-6 space-y-2.5">
+      {/* Horizontal scrollable pathway pills */}
+      <div className="flex gap-2 overflow-x-auto pb-1">
         {STUDY_PROGRAMS.map((program) => {
           const isSelected = program.id === value;
+          const isAirline = program.id === "airline";
           return (
             <button
               key={program.id}
@@ -25,11 +26,13 @@ export function ProgramSelector({ value, onChange }: ProgramSelectorProps) {
               aria-pressed={isSelected}
               onClick={() => onChange(program.id)}
               className={cn(
-                "min-h-[36px] whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-                "flex-shrink-0 border",
+                "min-h-[38px] flex-shrink-0 whitespace-nowrap rounded-xl border px-4 py-1.5 text-sm font-semibold transition-all duration-150",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]",
                 isSelected
-                  ? "border-[var(--ifr-accent)] bg-[var(--ifr-surface-muted)] text-[var(--ifr-accent)]"
-                  : "border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text-muted)] hover:text-[var(--ifr-text)]"
+                  ? "border-[var(--ifr-cta-bg)] bg-[var(--ifr-cta-bg)] text-[var(--ifr-cta-fg)] shadow-[var(--ifr-shadow-card)]"
+                  : isAirline
+                    ? "border-[var(--ifr-accent)]/40 bg-[var(--ifr-accent-soft)] text-[var(--ifr-accent)] hover:border-[var(--ifr-accent)]"
+                    : "border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text-muted)] hover:border-[var(--ifr-accent)]/50 hover:text-[var(--ifr-text)]"
               )}
             >
               {program.name}
@@ -38,10 +41,12 @@ export function ProgramSelector({ value, onChange }: ProgramSelectorProps) {
         })}
       </div>
 
-      {/* Program description */}
-      <p className="mt-2 text-sm text-[var(--ifr-text-muted)]">
-        {currentProgram?.description}
-      </p>
+      {/* Program description strip */}
+      {currentProgram && (
+        <p className="rounded-xl border border-[var(--ifr-border)]/70 bg-[var(--ifr-surface)] px-4 py-2.5 text-sm text-[var(--ifr-text-muted)] shadow-[var(--ifr-shadow-card)]">
+          {currentProgram.description}
+        </p>
+      )}
     </div>
   );
 }

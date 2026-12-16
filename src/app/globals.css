@@ -51,17 +51,20 @@
 
 :root {
   /* IFR Brand Tokens - Light Theme */
-  --ifr-bg: #ffffff;
-  --ifr-surface: #FFFFFF;
-  --ifr-surface-muted: #edf3fc;
-  --ifr-border: #cbd6e3;
-  --ifr-text: #12263e;
-  --ifr-text-muted: #52637a;
+  --ifr-bg: #f5f8fc;
+  --ifr-surface: #ffffff;
+  --ifr-surface-muted: #ebf2fb;
+  --ifr-border: #d0dce9;
+  --ifr-text: #10243b;
+  --ifr-text-muted: #4b5f78;
   --ifr-accent: #1457c5;
-  --ifr-accent-soft: #edf3fc;
+  --ifr-accent-soft: #e8f0fc;
   --ifr-navy: #12263e;
   --ifr-on-navy: #F7FAFF;
   --ifr-diagram-grid: #DCE5F0;
+  --ifr-shadow-card: 0 1px 2px rgba(16, 36, 59, 0.05), 0 4px 12px -4px rgba(16, 36, 59, 0.06);
+  --ifr-shadow-card-hover: 0 4px 10px -2px rgba(20, 87, 197, 0.10), 0 10px 24px -8px rgba(16, 36, 59, 0.10);
+  --ifr-shadow-elevated: 0 8px 24px -6px rgba(16, 36, 59, 0.12), 0 2px 6px rgba(16, 36, 59, 0.05);
   --ifr-radius-control: 0.5rem;
   --ifr-radius-panel: 1rem;
   --ifr-success: #15803D;
@@ -119,15 +122,18 @@
 
 .dark {
   /* IFR Brand Tokens - Dark Theme (Night reading) */
-  --ifr-bg: #101c2b;
-  --ifr-surface: #101c2b;
-  --ifr-surface-muted: #1e3348;
-  --ifr-border: #35485f;
-  --ifr-text: #e8edf4;
-  --ifr-text-muted: #a8b9ce;
+  --ifr-bg: #0b1522;
+  --ifr-surface: #132234;
+  --ifr-surface-muted: #1b3047;
+  --ifr-border: #2c435c;
+  --ifr-text: #eaf0f7;
+  --ifr-text-muted: #9eb3ca;
   --ifr-accent: #7ed5e4;
-  --ifr-accent-soft: #1e3348;
+  --ifr-accent-soft: #1a3249;
   --ifr-diagram-grid: #263C58;
+  --ifr-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+  --ifr-shadow-card-hover: 0 6px 18px -4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(126, 213, 228, 0.22);
+  --ifr-shadow-elevated: 0 12px 32px -8px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
   --ifr-success: #22C55E;
   --ifr-warning: #FBBF24;
   --ifr-danger: #F97373;

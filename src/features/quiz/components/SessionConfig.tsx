@@ -28,10 +28,8 @@ export function SessionConfig({
   return (
     <div className="space-y-4">
       {/* Question Count */}
-      <div className="space-y-2">
-        <label className="text-sm font-medium text-[var(--ifr-text-muted)]">
-          Questions
-        </label>
+      <div className="space-y-2.5">
+        <p className="eyebrow">Question Count</p>
         <div className="flex flex-wrap gap-2">
           {QUESTION_OPTIONS.map((option) => {
             const isDisabled = typeof option === "number" && option > availableQuestions;
@@ -43,17 +41,24 @@ export function SessionConfig({
             return (
               <button
                 key={String(option)}
+                type="button"
+                aria-pressed={isSelected}
                 onClick={() => !isDisabled && onChangeQuestionCount(option)}
                 disabled={isDisabled}
                 title={disabledReason}
-                aria-label={disabledReason ? `${option} questions unavailable. ${disabledReason}` : `${option} questions`}
+                aria-label={
+                  disabledReason
+                    ? `${option} questions unavailable. ${disabledReason}`
+                    : `${option} questions`
+                }
                 className={cn(
-                  "rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+                  "min-h-[38px] rounded-xl border px-4 py-1.5 font-mono text-sm font-semibold tabular-nums transition-all duration-150",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]",
                   isSelected
-                    ? "bg-[var(--ifr-cta-bg)] text-white"
-                    : "bg-[var(--ifr-surface)] border border-[var(--ifr-border)] text-[var(--ifr-text)]",
-                  !isSelected && !isDisabled && "hover:border-[var(--ifr-accent)]/50",
-                  isDisabled && "cursor-not-allowed opacity-50"
+                    ? "border-[var(--ifr-cta-bg)] bg-[var(--ifr-cta-bg)] text-[var(--ifr-cta-fg)] shadow-[var(--ifr-shadow-card)]"
+                    : "border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text)]",
+                  !isSelected && !isDisabled && "hover:border-[var(--ifr-accent)]/60 hover:bg-[var(--ifr-accent-soft)]/50",
+                  isDisabled && "cursor-not-allowed opacity-45"
                 )}
               >
                 {option === "all" ? `All (${availableQuestions})` : option}
@@ -66,10 +71,8 @@ export function SessionConfig({
 
       {/* Time per Question (only for timed mode) */}
       {showTimeConfig && (
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-[var(--ifr-text-muted)]">
-            Time per Question
-          </label>
+        <div className="space-y-2.5">
+          <p className="eyebrow">Time per Question</p>
           <div className="flex flex-wrap gap-2">
             {TIME_OPTIONS.map((seconds) => {
               const isSelected = timePerQuestion === seconds;
@@ -77,13 +80,15 @@ export function SessionConfig({
               return (
                 <button
                   key={seconds}
+                  type="button"
+                  aria-pressed={isSelected}
                   onClick={() => onChangeTimePerQuestion(seconds)}
                   className={cn(
-                    "rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+                    "min-h-[38px] rounded-xl border px-4 py-1.5 font-mono text-sm font-semibold tabular-nums transition-all duration-150",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]",
                     isSelected
-                      ? "bg-[var(--ifr-cta-bg)] text-white"
-                      : "bg-[var(--ifr-surface)] border border-[var(--ifr-border)] text-[var(--ifr-text)]",
-                    !isSelected && "hover:border-[var(--ifr-accent)]/50"
+                      ? "border-[var(--ifr-cta-bg)] bg-[var(--ifr-cta-bg)] text-[var(--ifr-cta-fg)] shadow-[var(--ifr-shadow-card)]"
+                      : "border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text)] hover:border-[var(--ifr-accent)]/60 hover:bg-[var(--ifr-accent-soft)]/50"
                   )}
                 >
                   {seconds}s
@@ -95,20 +100,21 @@ export function SessionConfig({
       )}
 
       {/* Mode info summary */}
-      <div className="rounded-lg bg-[var(--ifr-surface-muted)] px-4 py-3 text-sm text-[var(--ifr-text-muted)]">
+      <div className="rounded-xl border border-[var(--ifr-border)]/70 bg-[var(--ifr-surface-muted)]/60 px-4 py-3 text-xs leading-relaxed text-[var(--ifr-text-muted)]">
         {mode === "classic" && (
-          <p>Answer at your own pace. Build streaks for bonus multipliers.</p>
+          <p>Answer at your own pace. Build consecutive streaks for bonus multipliers.</p>
         )}
         {mode === "timed" && (
           <p>
-            {timePerQuestion} seconds per question. Fast answers earn bonus points.
+            <strong className="font-mono font-semibold text-[var(--ifr-text)]">{timePerQuestion}s</strong>{" "}
+            per question. Faster accurate answers earn time-bonus points.
           </p>
         )}
         {mode === "learn" && (
-          <p>No scoring pressure. Skip questions or reveal answers to study.</p>
+          <p>No scoring pressure. Skip questions freely and open source lessons as you go.</p>
         )}
         {mode === "challenge" && (
-          <p>3 lives. Wrong answers cost a life. 2x point multiplier.</p>
+          <p>3 lives. Every wrong answer costs a life, with a 2× score multiplier.</p>
         )}
       </div>
     </div>

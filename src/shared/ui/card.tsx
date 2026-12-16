@@ -24,12 +24,12 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        "rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text)] shadow-sm",
+        "rounded-2xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text)] shadow-[var(--ifr-shadow-card)]",
         interactive && [
-          "transition-[colors,transform,shadow] cursor-pointer",
-          "hover:border-[var(--ifr-accent)]/50 hover:bg-[var(--ifr-accent)]/5",
+          "cursor-pointer transition-[border-color,background-color,transform,box-shadow] duration-150",
+          "hover:-translate-y-0.5 hover:border-[var(--ifr-accent)]/50 hover:shadow-[var(--ifr-shadow-card-hover)]",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]",
-          "active:scale-[0.99]",
+          "active:translate-y-0 active:scale-[0.99]",
         ],
         className,
       )}

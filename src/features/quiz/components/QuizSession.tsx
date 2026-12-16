@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Check, CheckCircle2, ExternalLink, Flag, X, XCircle } from "lucide-react";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
 import { Timer } from "./ui/Timer";
@@ -10,8 +11,18 @@ import { LivesDisplay } from "./ui/LivesDisplay";
 import { useKeyboardNav } from "@/features/quiz/hooks/useKeyboardNav";
 import { useQuizTimer } from "@/features/quiz/hooks/useQuizTimer";
 import { ProgressBar } from "@/shared/ui/ProgressBar";
+import { airlineStudySections } from "@/content/registry/sections";
 import type { QuizQuestion, QuizOptionId } from "@/features/drill";
 import type { QuizGameMode } from "@/features/quiz/model/types";
+
+const AIRLINE_SECTION_IDS = new Set(airlineStudySections.map((s) => s.sectionId));
+
+function getReviewHref(sectionId: string, moduleId: string): string {
+  if (AIRLINE_SECTION_IDS.has(sectionId)) {
+    return `/airline?section=${encodeURIComponent(sectionId)}&module=${encodeURIComponent(moduleId)}`;
+  }
+  return `/study/${encodeURIComponent(moduleId)}`;
+}
 
 interface QuizSessionProps {
   mode: QuizGameMode;
@@ -77,7 +88,7 @@ export function QuizSession({
         startTimer();
       }
     }
-  }, [currentIndex, isPaused, showTimer, timeRemaining, resetTimer, startTimer]); // Reset timer on question change
+  }, [currentIndex, isPaused, showTimer, timeRemaining, resetTimer, startTimer]);
 
   // Pause/resume timer
   useEffect(() => {
@@ -106,22 +117,20 @@ export function QuizSession({
   });
 
   const progressPercent = ((currentIndex + 1) / totalQuestions) * 100;
+  const reviewHref = getReviewHref(currentQuestion.sectionId, currentQuestion.moduleId);
 
   return (
     <div className="mx-auto max-w-2xl">
       {/* Top bar */}
-      <div className="mb-4 flex items-center justify-between">
-        <Button
-          variant="ghost"
-          size="icon"
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <button
+          type="button"
           onClick={onPause}
           aria-label="Pause"
-          className="text-[var(--ifr-text-muted)]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text-muted)] shadow-[var(--ifr-shadow-card)] transition-colors hover:border-[var(--ifr-accent)]/50 hover:text-[var(--ifr-text)]"
         >
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </Button>
+          <X size={17} aria-hidden="true" />
+        </button>
 
         <div className="flex items-center gap-3">
           {showLives && <LivesDisplay lives={lives} />}
@@ -130,9 +139,9 @@ export function QuizSession({
       </div>
 
       {/* Progress bar */}
-      <div className="mb-2 flex items-center justify-between text-sm text-[var(--ifr-text-muted)]">
-        <span>
-          Question {currentIndex + 1} of {totalQuestions}
+      <div className="mb-2 flex items-center justify-between text-xs font-medium text-[var(--ifr-text-muted)]">
+        <span className="font-mono tabular-nums">
+          Question {currentIndex + 1} / {totalQuestions}
         </span>
         <div className="flex items-center gap-3">
           <StreakCounter streak={streak} />
@@ -145,67 +154,112 @@ export function QuizSession({
           )}
         </div>
       </div>
-      <ProgressBar value={progressPercent} className="mb-6 h-2 bg-[var(--ifr-surface-muted)]" aria-label="Quiz progress" />
+      <ProgressBar
+        value={progressPercent}
+        className="mb-6 h-2 bg-[var(--ifr-surface-muted)]"
+        aria-label="Quiz progress"
+      />
 
-      {/* Question card — flash border on answer */}
+      {/* Question card — semantic accent border on answer */}
       <div
         className={cn(
-          "rounded-xl border-2 bg-[var(--ifr-surface)] shadow-lg transition-colors duration-300",
+          "overflow-hidden rounded-2xl border-2 bg-[var(--ifr-surface)] shadow-[var(--ifr-shadow-elevated)] transition-colors duration-200",
           flashState === "correct" && "border-[var(--ifr-success)]",
           flashState === "incorrect" && "border-[var(--ifr-danger)]",
           !flashState && "border-[var(--ifr-border)]"
         )}
       >
-        {/* Question */}
-        <div className="p-6">
-          <p className="text-lg font-medium leading-relaxed text-[var(--ifr-text)]">
+        {/* Card header */}
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--ifr-border)]/70 bg-[var(--ifr-surface-muted)]/45 px-6 py-3">
+          <span className="eyebrow">
+            {currentQuestion.options.length === 2 ? "True or False" : "Multiple Choice"}
+          </span>
+          <button
+            type="button"
+            onClick={onFlag}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors",
+              isFlagged
+                ? "bg-[var(--ifr-warning-soft)] text-[var(--ifr-warning)]"
+                : "text-[var(--ifr-text-muted)] hover:bg-[var(--ifr-surface)] hover:text-[var(--ifr-warning)]"
+            )}
+          >
+            <Flag
+              size={13}
+              aria-hidden="true"
+              className={isFlagged ? "fill-current" : undefined}
+            />
+            <span>{isFlagged ? "Flagged" : "Flag"}</span>
+          </button>
+        </div>
+
+        {/* Question prompt */}
+        <div className="px-6 py-6">
+          <p className="text-lg font-semibold leading-relaxed text-[var(--ifr-text)] md:text-[19px]">
             {currentQuestion.prompt}
           </p>
         </div>
 
         {/* Options */}
-        <div className="border-t border-[var(--ifr-border)] p-4 space-y-3">
+        <div className="space-y-2.5 border-t border-[var(--ifr-border)]/70 bg-[var(--ifr-bg)]/40 p-4 sm:p-5">
           {currentQuestion.options.map((option) => {
             const isSelected = option.id === selectedOptionId;
             const isCorrectOption = option.id === currentQuestion.correctOptionId;
             const showCorrect = isAnswered && isCorrectOption;
             const showIncorrect = isAnswered && isSelected && !isCorrectOption;
+            const isMutedOption = isAnswered && !showCorrect && !showIncorrect;
 
             return (
               <button
                 key={option.id}
+                type="button"
                 onClick={() => !isAnswered && onSelectOption(option.id)}
                 disabled={isAnswered}
                 className={cn(
-                  "flex w-full items-start gap-3 rounded-lg border-2 px-4 py-3 text-left",
-                  "transition-all duration-200",
-                  // hover + click micro-interaction (not answered)
+                  "flex w-full items-start gap-3.5 rounded-xl border-2 bg-[var(--ifr-surface)] px-4 py-3.5 text-left",
+                  "transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]",
                   !isAnswered && [
-                    "hover:border-[var(--ifr-accent)]/50 hover:bg-[var(--ifr-surface-muted)]",
-                    "active:scale-[0.985]",
+                    "border-[var(--ifr-border)] shadow-[var(--ifr-shadow-card)]",
+                    "hover:-translate-y-0.5 hover:border-[var(--ifr-accent)]/60 hover:bg-[var(--ifr-accent-soft)]/50 hover:shadow-[var(--ifr-shadow-card-hover)]",
+                    "active:translate-y-0 active:scale-[0.99]",
                   ],
                   isAnswered && "cursor-default",
-                  showCorrect && "border-[var(--ifr-success)] bg-[var(--ifr-success)]/10 scale-[1.005]",
-                  showIncorrect && "border-[var(--ifr-danger)] bg-[var(--ifr-danger)]/10",
-                  !showCorrect && !showIncorrect && isSelected && "border-[var(--ifr-accent)]/60 bg-[var(--ifr-surface-muted)]",
-                  !showCorrect && !showIncorrect && !isSelected && "border-[var(--ifr-border)]"
+                  showCorrect &&
+                    "border-[var(--ifr-success)] bg-[var(--ifr-success-soft)] shadow-[var(--ifr-shadow-card)]",
+                  showIncorrect &&
+                    "border-[var(--ifr-danger)] bg-[var(--ifr-danger-soft)]",
+                  isMutedOption && "border-[var(--ifr-border)]/60 opacity-60",
+                  !showCorrect &&
+                    !showIncorrect &&
+                    isSelected &&
+                    "border-[var(--ifr-accent)] bg-[var(--ifr-accent-soft)]"
                 )}
               >
                 <span
                   className={cn(
-                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold transition-all duration-200",
-                    showCorrect && "border-[var(--ifr-success)] bg-[var(--ifr-success)] text-white",
-                    showIncorrect && "border-[var(--ifr-danger)] bg-[var(--ifr-danger)] text-white",
-                    !showCorrect && !showIncorrect && "border-[var(--ifr-border)] text-[var(--ifr-text-muted)]"
+                    "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold transition-colors",
+                    showCorrect &&
+                      "border-[var(--ifr-success)] bg-[var(--ifr-success)] text-white",
+                    showIncorrect &&
+                      "border-[var(--ifr-danger)] bg-[var(--ifr-danger)] text-white",
+                    !showCorrect &&
+                      !showIncorrect &&
+                      "border-[var(--ifr-border)] bg-[var(--ifr-surface-muted)] text-[var(--ifr-text-muted)]"
                   )}
                 >
-                  {option.id}
+                  {showCorrect ? (
+                    <Check size={14} strokeWidth={3} aria-hidden="true" />
+                  ) : showIncorrect ? (
+                    <X size={14} strokeWidth={3} aria-hidden="true" />
+                  ) : (
+                    option.id
+                  )}
                 </span>
                 <span
                   className={cn(
-                    "flex-1 pt-0.5 text-sm leading-relaxed",
-                    showCorrect && "font-medium text-[var(--ifr-success)]",
-                    showIncorrect && "text-[var(--ifr-danger)]",
+                    "flex-1 pt-0.5 text-sm leading-relaxed md:text-[15px]",
+                    showCorrect && "font-semibold text-[var(--ifr-success)]",
+                    showIncorrect && "font-medium text-[var(--ifr-danger)]",
                     !showCorrect && !showIncorrect && "text-[var(--ifr-text)]"
                   )}
                 >
@@ -218,74 +272,81 @@ export function QuizSession({
 
         {/* Feedback and actions */}
         {isAnswered && (
-          <div className="border-t border-[var(--ifr-border)] p-4">
+          <div className="space-y-3 border-t border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-5">
             <div
               className={cn(
-                "mb-4 rounded-lg px-4 py-3 text-center font-medium",
+                "flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold",
                 isCorrect
-                  ? "bg-[var(--ifr-success)]/10 text-[var(--ifr-success)]"
-                  : "bg-[var(--ifr-danger)]/10 text-[var(--ifr-danger)]"
+                  ? "border-[var(--ifr-success)]/35 bg-[var(--ifr-success-soft)] text-[var(--ifr-success)]"
+                  : "border-[var(--ifr-danger)]/35 bg-[var(--ifr-danger-soft)] text-[var(--ifr-danger)]"
               )}
             >
-              {isCorrect
-                ? streak >= 3
-                  ? `Nailed it! ${streak}-answer streak 🔥`
-                  : "Correct — well done."
-                : "Not quite — check the correct answer above."}
+              {isCorrect ? (
+                <CheckCircle2 size={17} aria-hidden="true" />
+              ) : (
+                <XCircle size={17} aria-hidden="true" />
+              )}
+              <span>
+                {isCorrect
+                  ? streak >= 3
+                    ? `Nailed it — ${streak} in a row`
+                    : "Correct — well done."
+                  : "Not quite — review the highlighted answer above."}
+              </span>
             </div>
-            <a
-              href={`/study?section=${encodeURIComponent(currentQuestion.sectionId)}&module=${encodeURIComponent(currentQuestion.moduleId)}`}
-              target="_blank"
-              rel="noreferrer"
-              className="mb-4 inline-flex text-sm font-medium text-[var(--ifr-accent)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]"
-            >
-              Review lesson and sources
-            </a>
+            <div className="flex items-center justify-between gap-3">
+              <a
+                href={reviewHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ifr-accent)] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]"
+              >
+                <span>Review lesson and sources</span>
+                <ExternalLink size={13} aria-hidden="true" />
+              </a>
+            </div>
             <p className="sr-only" role="status" aria-label="Answer review announcement">
               Answer recorded. Review lesson and sources opens in a new tab.
             </p>
-            <Button onClick={onNext} size="lg" className="w-full">
+            <Button onClick={onNext} size="lg" className="w-full rounded-xl py-6 text-base font-semibold">
               {currentIndex + 1 >= totalQuestions ? "See Results" : "Next Question"}
             </Button>
           </div>
         )}
 
         {/* Pre-answer actions */}
-        {!isAnswered && (
-          <div className="flex items-center justify-between border-t border-[var(--ifr-border)] p-4">
-            {mode === "learn" ? (
-              <Button
-                variant="link"
-                size="sm"
-                onClick={onSkip}
-                className="h-auto px-0 py-0 text-sm font-normal text-[var(--ifr-text-muted)] no-underline hover:text-[var(--ifr-text)] hover:underline"
-              >
-                Skip
-              </Button>
-            ) : (
-              <div />
-            )}
-            <button
-              onClick={onFlag}
-              className={cn(
-                "flex items-center gap-1.5 text-sm transition-colors",
-                isFlagged
-                  ? "text-[var(--ifr-warning)]"
-                  : "text-[var(--ifr-text-muted)] hover:text-[var(--ifr-warning)]"
-              )}
+        {!isAnswered && mode === "learn" && (
+          <div className="flex items-center justify-between border-t border-[var(--ifr-border)]/70 px-5 py-3">
+            <Button
+              variant="link"
+              size="sm"
+              onClick={onSkip}
+              className="h-auto px-0 py-0 text-sm font-medium text-[var(--ifr-text-muted)] no-underline hover:text-[var(--ifr-text)] hover:underline"
             >
-              <svg className="h-4 w-4" fill={isFlagged ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
-              </svg>
-              {isFlagged ? "Flagged" : "Flag"}
-            </button>
+              Skip question
+            </Button>
           </div>
         )}
       </div>
 
       {/* Keyboard hints */}
-      <div className="mt-4 text-center text-xs text-[var(--ifr-text-muted)]">
-        Press 1-{currentQuestion.options.length} to answer {isAnswered && "• Enter for next"}
+      <div className="mt-4 flex items-center justify-center gap-2 text-xs text-[var(--ifr-text-muted)]">
+        <span>
+          Press{" "}
+          <kbd className="rounded border border-[var(--ifr-border)] bg-[var(--ifr-surface)] px-1.5 py-0.5 font-mono text-[11px]">
+            1–{currentQuestion.options.length}
+          </kbd>{" "}
+          to answer
+        </span>
+        {isAnswered && (
+          <span>
+            ·{" "}
+            <kbd className="rounded border border-[var(--ifr-border)] bg-[var(--ifr-surface)] px-1.5 py-0.5 font-mono text-[11px]">
+              Enter
+            </kbd>{" "}
+            for next
+          </span>
+        )}
       </div>
     </div>
   );

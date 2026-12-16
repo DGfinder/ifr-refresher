@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, ArrowUpRight, ChevronRight } from "lucide-react";
+import { Search, ArrowUpRight, ArrowRight, ChevronRight } from "lucide-react";
 import type { BaselineCatalogItem } from "../model/baseline";
 
 type ChapterNode =
@@ -45,7 +45,11 @@ export function BaselineContents({ topics }: { topics: BaselineCatalogItem[] }) 
   return (
     <div className="baseline-contents">
       <header className="baseline-heading">
+        <p className="baseline-kicker">Stage 1 · IFR Baseline</p>
         <h1>Contents</h1>
+        <p className="baseline-byline">
+          51 core CASA IFR cheat-sheet topics. Hold this baseline cold before stepping up into Airline Transition.
+        </p>
       </header>
       <div className="baseline-search">
         <label htmlFor="topic-search">Find a topic</label>
@@ -75,10 +79,26 @@ export function BaselineContents({ topics }: { topics: BaselineCatalogItem[] }) 
           </details>
         ))}</div>
       )}
+      <section className="baseline-progression-card" aria-label="Airline Transition progression">
+        <div>
+          <p className="baseline-kicker">Next Step · Part 121/135 &amp; Jet</p>
+          <h2>Airline Transition</h2>
+          <p>
+            Build upward from the IFR baseline into Performance Class A, Part 121 fuel/EDTO/MEL, swept-wing jet operations, and multi-crew CRM/TEM.
+          </p>
+        </div>
+        <div className="baseline-progression-actions">
+          <Link href="/airline" className="baseline-progression-cta">
+            Open Airline Track <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+          <Link href="/flashcard?program=airline" className="baseline-progression-secondary">
+            Practice Cards
+          </Link>
+        </div>
+      </section>
       <footer className="baseline-source-note">
         <a href="/source/reference-v7-1/original.pdf" target="_blank" rel="noreferrer">Open source PDF <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (new tab)</span></a>
         <span>58 source pages · front matter included in PDF</span>
-        <Link href="/airline">Next step: Airline Transition →</Link>
       </footer>
     </div>
   );

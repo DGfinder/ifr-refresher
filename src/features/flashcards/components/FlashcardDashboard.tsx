@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { AlertTriangle, Check, Layers, Sparkles } from "lucide-react";
 import type { DrillQuestion, DrillState } from "@/features/drill";
 import type { ProgramId } from "@/features/programs";
 import { ProgramSelector } from "@/features/programs";
@@ -68,7 +69,7 @@ export function buildSessionQueue(
 
 const MODES: { id: StudyMode; label: string; description: string }[] = [
   { id: "all", label: "All Cards", description: "Unseen first, then revisit reviewed cards" },
-  { id: "weak", label: "Weak Spots", description: "Only cards you marked Unsure — drill until solid" },
+  { id: "weak", label: "Weak Spots", description: "Only cards marked Unsure — drill until solid" },
   { id: "new", label: "Fresh Cards", description: "Cards you've never seen — zero distractions" },
 ];
 
@@ -104,74 +105,114 @@ export function FlashcardDashboard({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-2xl space-y-6">
       {/* Program selector */}
       {showProgramSelector && <ProgramSelector value={programId} onChange={onChangeProgramId} />}
 
       {/* Stats strip */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4 text-center">
-          <div className="text-2xl font-bold tabular-nums text-[var(--ifr-text)]">{newCount}</div>
-          <div className="mt-1 text-xs font-medium text-[var(--ifr-text-muted)]">New</div>
-        </div>
-        <div className="rounded-xl border border-[var(--ifr-warning)]/30 bg-[var(--ifr-warning-soft)] p-4 text-center">
-          <div className="text-2xl font-bold tabular-nums text-[var(--ifr-warning)]">
+        <Card className="p-4 text-center">
+          <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-accent-soft)] text-[var(--ifr-accent)]">
+            <Sparkles size={14} aria-hidden="true" />
+          </div>
+          <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-text)]">
+            {newCount}
+          </div>
+          <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">New</div>
+        </Card>
+        <Card className="border-[var(--ifr-warning)]/35 bg-[var(--ifr-warning-soft)] p-4 text-center">
+          <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-surface)]/80 text-[var(--ifr-warning)]">
+            <AlertTriangle size={14} aria-hidden="true" />
+          </div>
+          <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-warning)]">
             {weakCount}
           </div>
-          <div className="mt-1 text-xs font-medium text-[var(--ifr-text-muted)]">Weak</div>
-        </div>
-        <div className="rounded-xl border border-[var(--ifr-border)] bg-[var(--ifr-surface)] p-4 text-center">
-          <div className="text-2xl font-bold tabular-nums text-[var(--ifr-text)]">{totalCount}</div>
-          <div className="mt-1 text-xs font-medium text-[var(--ifr-text-muted)]">Total</div>
-        </div>
+          <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">Weak</div>
+        </Card>
+        <Card className="p-4 text-center">
+          <div className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ifr-surface-muted)] text-[var(--ifr-text-muted)]">
+            <Layers size={14} aria-hidden="true" />
+          </div>
+          <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ifr-text)]">
+            {totalCount}
+          </div>
+          <div className="mt-0.5 text-xs font-medium text-[var(--ifr-text-muted)]">Total</div>
+        </Card>
       </div>
 
       {/* Progress bar */}
       {seenCount > 0 && totalCount > 0 && (
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-xs text-[var(--ifr-text-muted)]">
-            <span>Progress</span>
-            <span>
-              {seenCount} / {totalCount} seen
+        <Card className="p-4">
+          <div className="mb-2 flex justify-between text-xs font-medium text-[var(--ifr-text-muted)]">
+            <span>Deck progress</span>
+            <span className="font-mono tabular-nums text-[var(--ifr-text)]">
+              {seenCount} / {totalCount} seen ({Math.round((seenCount / totalCount) * 100)}%)
             </span>
           </div>
           <ProgressBar
             value={(seenCount / totalCount) * 100}
-            className="h-1.5 w-full"
+            className="h-2 w-full"
             aria-label="Flashcard seen progress"
           />
-        </div>
+        </Card>
       )}
 
-      {/* Study mode pills */}
+      {/* Study mode selector */}
       <div>
-        <p className="mb-3 text-sm font-medium text-[var(--ifr-text)]">Study mode</p>
-        <div className="grid grid-cols-3 gap-2">
-          {MODES.map((mode) => (
-            <button
-              key={mode.id}
-              onClick={() => onChangeStudyMode(mode.id)}
-              className={cn(
-                "rounded-xl border p-3 text-left transition-all",
-                studyMode === mode.id
-                  ? "border-[var(--ifr-accent)] bg-[var(--ifr-accent)]/10 text-[var(--ifr-accent)]"
-                  : "border-[var(--ifr-border)] bg-[var(--ifr-surface)] text-[var(--ifr-text-muted)] hover:border-[var(--ifr-text-muted)] hover:text-[var(--ifr-text)]"
-              )}
-            >
-              <div className="text-sm font-semibold">{mode.label}</div>
-              <div className="mt-0.5 text-xs leading-tight opacity-70">{mode.description}</div>
-            </button>
-          ))}
+        <p className="eyebrow mb-3">Study mode</p>
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {MODES.map((mode) => {
+            const isSelected = studyMode === mode.id;
+            const count = mode.id === "new" ? newCount : mode.id === "weak" ? weakCount : totalCount;
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => onChangeStudyMode(mode.id)}
+                className={cn(
+                  "relative flex flex-col justify-between rounded-2xl border p-4 text-left transition-all duration-150",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ifr-focus-ring)]",
+                  isSelected
+                    ? "border-[var(--ifr-accent)] bg-[var(--ifr-accent-soft)] shadow-[var(--ifr-shadow-card-hover)]"
+                    : "border-[var(--ifr-border)] bg-[var(--ifr-surface)] shadow-[var(--ifr-shadow-card)] hover:-translate-y-0.5 hover:border-[var(--ifr-accent)]/50"
+                )}
+              >
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span
+                    className={cn(
+                      "text-sm font-semibold",
+                      isSelected ? "text-[var(--ifr-accent)]" : "text-[var(--ifr-text)]"
+                    )}
+                  >
+                    {mode.label}
+                  </span>
+                  {isSelected ? (
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--ifr-accent)] text-white">
+                      <Check size={12} strokeWidth={3} aria-hidden="true" />
+                    </span>
+                  ) : (
+                    <span className="font-mono text-xs tabular-nums text-[var(--ifr-text-muted)]">
+                      {count}
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs leading-snug text-[var(--ifr-text-muted)]">
+                  {mode.description}
+                </p>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* CTA */}
-      <div className="pt-2">
+      <div className="pt-1">
         {queueSize === 0 ? (
-          <Card className="bg-[var(--ifr-surface-muted)] p-5 text-center shadow-none">
-            <p className="text-sm font-medium text-[var(--ifr-text)]">
+          <Card className="bg-[var(--ifr-surface-muted)]/60 p-6 text-center shadow-none">
+            <p className="text-sm font-semibold text-[var(--ifr-text)]">
               {studyMode === "weak"
-                ? "No weak cards — you've nailed this set. 🎯"
+                ? "No weak cards — you've nailed this set."
                 : studyMode === "new"
                 ? "No new cards left in this program."
                 : "No cards available for this mode."}
@@ -188,7 +229,7 @@ export function FlashcardDashboard({
           <Button
             onClick={handleStart}
             size="lg"
-            className="w-full text-base active:scale-[0.98]"
+            className="w-full rounded-xl py-6 text-base font-semibold shadow-[var(--ifr-shadow-card)] active:scale-[0.985]"
           >
             Study Now — {queueSize} card{queueSize !== 1 ? "s" : ""}
           </Button>
