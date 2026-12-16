@@ -1,40 +1,62 @@
 "use client";
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import type { DrillProgramId } from "@/features/drill";
+import { createContext, useContext, useState, useEffect, useRef, useCallback, type ReactNode } from "react";
+import type { ProgramId } from "@/features/programs/model/types";
 import { storage } from "@/platform/storage/idbStorage";
 
 interface ProgramContextValue {
-  programId: DrillProgramId;
-  setProgramId: (id: DrillProgramId) => void;
+  programId: ProgramId;
+  setProgramId: (id: ProgramId) => void;
 }
 
 const ProgramContext = createContext<ProgramContextValue | undefined>(undefined);
 const STORAGE_KEY = "ifrProgramId";
 
-const VALID_PROGRAM_IDS: DrillProgramId[] = ["ipc", "instrument_rating", "airline", "airline_transition", "godmode", "custom", "cheat_sheet"];
+const LEGACY_PROGRAM_MAP: Record<string, ProgramId> = {
+  cheat_sheet: "cheat_sheet",
+  instrument_rating: "instrument_rating",
+  ipc_oral: "ipc_oral",
+  phraseology: "phraseology",
+  airline: "airline",
+  // Seamless migration from retired DrillProgramId values
+  ipc: "ipc_oral",
+  airline_transition: "airline",
+  godmode: "cheat_sheet",
+  god_mode: "cheat_sheet",
+  custom: "cheat_sheet",
+};
+
+export function normalizeProgramId(raw: string | null | undefined): ProgramId | null {
+  if (!raw) return null;
+  return LEGACY_PROGRAM_MAP[raw] ?? null;
+}
 
 export function ProgramProvider({ children }: { children: ReactNode }) {
-  const [programId, setProgramIdState] = useState<DrillProgramId>("custom");
-  const [isHydrated, setIsHydrated] = useState(false);
+  const [programId, setProgramIdState] = useState<ProgramId>("cheat_sheet");
+  const hasUserMutationRef = useRef(false);
 
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       const stored = await storage.get<string>(STORAGE_KEY);
-      if (stored && VALID_PROGRAM_IDS.includes(stored as DrillProgramId)) {
-        setProgramIdState(stored as DrillProgramId);
+      if (cancelled) return;
+      const normalized = normalizeProgramId(stored);
+      if (normalized && !hasUserMutationRef.current) {
+        setProgramIdState(normalized);
       }
-      setIsHydrated(true);
     })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  useEffect(() => {
-    if (isHydrated) {
-      storage.set(STORAGE_KEY, programId).catch(console.error);
-    }
-  }, [programId, isHydrated]);
+  const setProgramId = useCallback((id: ProgramId) => {
+    hasUserMutationRef.current = true;
+    setProgramIdState(id);
+    storage.set(STORAGE_KEY, id).catch(console.error);
+  }, []);
 
   return (
-    <ProgramContext.Provider value={{ programId, setProgramId: setProgramIdState }}>
+    <ProgramContext.Provider value={{ programId, setProgramId }}>
       {children}
     </ProgramContext.Provider>
   );

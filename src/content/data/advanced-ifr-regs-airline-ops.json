@@ -55,7 +55,7 @@
         {
           "type": "qa",
           "question": "In a non-radar Class G/low-level environment, what does ATC not provide you that you might subconsciously expect from radar environments?",
-          "answer": "They are not providing radar-based separation or constant monitoring of your exact position. I cannot assume they will see a conflict developing and step in. What they do provide is information, flight following where available, and sometimes procedural separation between IFR flights, but the granularity and responsiveness are very different from radar environments."
+          "answer": "They are not providing separation (neither radar nor procedural) or constant surveillance of your exact position. I cannot assume they will see a conflict developing and step in. In Class G airspace, ATC provides a Flight Information Service — including directed traffic information to IFR flights on other IFR and known VFR flights — and SAR alerting, while separation from all traffic remains the pilot's responsibility."
         },
         {
           "type": "heading",

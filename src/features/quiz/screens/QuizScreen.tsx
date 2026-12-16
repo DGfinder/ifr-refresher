@@ -1,17 +1,17 @@
 "use client";
 
 import { Suspense, useState, useRef, useCallback, useEffect, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/shared/ui/button";
 import { QuizDashboard } from "@/features/quiz/components/QuizDashboard";
 import { QuizSession } from "@/features/quiz/components/QuizSession";
 import { QuizResults } from "@/features/quiz/components/QuizResults";
-import { ProgramSelector } from "@/features/programs";
+import { ProgramSelector, normalizeProgramId, useProgram, type ProgramId } from "@/features/programs";
 import { ToastContainer } from "@/shared/ui/Toast";
 import { useQuizSession } from "@/features/quiz/hooks/useQuizSession";
 import { useToast } from "@/shared/ui/toast/useToast";
-import { useDrill } from "@/features/drill";
-import { practiceSections as sections } from "@/content/practice";
-import type { ProgramId } from "@/features/programs";
+import { buildDrillQuestions, filterDrillQuestions } from "@/features/drill";
+import { allPracticeSections as sections } from "@/content/practice";
 import type { QuizOptionId } from "@/features/drill";
 import { getQuizEligibleQuestions } from "@/features/quiz/model/buildQuizQuestions";
 
@@ -19,14 +19,28 @@ import { getQuizEligibleQuestions } from "@/features/quiz/model/buildQuizQuestio
 const STREAK_MILESTONES = new Set([3, 5, 10, 15, 20]);
 
 function QuizPageContent() {
-  const [programId, setProgramId] = useState<ProgramId>("cheat_sheet");
+  const searchParams = useSearchParams();
+  const { programId, setProgramId } = useProgram();
   const { toasts, show: showToast, dismiss } = useToast();
+
+  const requestedProgram = normalizeProgramId(searchParams.get("program"));
+  const appliedParamRef = useRef<ProgramId | null>(null);
+  useEffect(() => {
+    if (requestedProgram && appliedParamRef.current !== requestedProgram) {
+      appliedParamRef.current = requestedProgram;
+      setProgramId(requestedProgram);
+    }
+  }, [requestedProgram, setProgramId]);
 
   // Track last streak milestone fired so we don't repeat it
   const lastMilestoneRef = useRef<number>(0);
 
-  // Get available questions count
-  const { filteredQuestions } = useDrill(sections, { programId });
+  // Pure question pool filtering (no IndexedDB drill hook needed)
+  const allQuestions = useMemo(() => buildDrillQuestions(sections), []);
+  const filteredQuestions = useMemo(
+    () => filterDrillQuestions(allQuestions, { programId }),
+    [allQuestions, programId],
+  );
   const quizEligibleQuestions = useMemo(
     () => getQuizEligibleQuestions(filteredQuestions),
     [filteredQuestions],

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import type { Card } from "ts-fsrs";
 import type { DrillQuestion } from "@/features/drill/model/types";
 import { storage } from "@/platform/storage/idbStorage";
@@ -108,12 +108,18 @@ export function useFSRS() {
    */
   const getDueCards = useCallback((allQuestions: DrillQuestion[]): DrillQuestion[] => {
     const store = moduleCache ?? {};
-    const now = new Date();
-    return allQuestions.filter((q) => {
-      const entry = store[q.id];
-      if (!entry) return false;
-      return new Date(entry.card.due) <= now;
-    });
+    const nowMs = Date.now();
+    return allQuestions
+      .map((q) => {
+        const entry = store[q.id];
+        if (!entry) return null;
+        const dueMs = new Date(entry.card.due).getTime();
+        if (dueMs > nowMs) return null;
+        return { question: q, dueMs };
+      })
+      .filter((item): item is { question: DrillQuestion; dueMs: number } => item !== null)
+      .sort((a, b) => a.dueMs - b.dueMs)
+      .map((item) => item.question);
   }, []);
 
   const getNewCards = useCallback((allQuestions: DrillQuestion[]): DrillQuestion[] => {
@@ -140,5 +146,8 @@ export function useFSRS() {
     }
   }, []);
 
-  return { getCard, rateCard, getDueCards, getNewCards, getDueCount, migrateAgainst };
+  return useMemo(
+    () => ({ getCard, rateCard, getDueCards, getNewCards, getDueCount, migrateAgainst }),
+    [getCard, rateCard, getDueCards, getNewCards, getDueCount, migrateAgainst],
+  );
 }

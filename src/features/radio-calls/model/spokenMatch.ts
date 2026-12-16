@@ -64,6 +64,13 @@ export function normalisePhrase(text: string): string {
   // waypoint and position time separately.
   out = out.replace(/\b(?:marle|marley|marly|marlee|mile)\s*(\d{2})\b/g, "marle at $1");
 
+  // Web Speech often welds "in sight" into "insight(s)" or mistakes
+  // "sight" for "site(s)" in the exact visual-approach prerequisite phrase.
+  // Recover only when preceded by an aerodrome synonym to avoid broad English
+  // rewrites elsewhere in RT calls.
+  out = out.replace(/\b(airfield|field|airport)\s+in\s+sites?\b/g, "$1 in sight");
+  out = out.replace(/\b(airfield|field|airport)\s+insights?\b/g, "$1 in sight");
+
   // Strip punctuation EXCEPT decimal point (handled below). Keep hyphens
   // for now so CASA hyphenated forms ("fow-er", "nin-er") survive — we
   // collapse hyphens at the end.
@@ -77,9 +84,11 @@ export function normalisePhrase(text: string): string {
   }
 
   // "decimal" / "point" / "dot" → a single "decimal" token so 121.7 reads
-  // consistently whether spoken or written.
+  // consistently whether spoken or written. Only convert '.' to "decimal"
+  // between digits so sentence full stops are stripped as punctuation.
   out = out.replace(/\b(?:decimal|point|dot)\b/g, " decimal ");
-  out = out.replace(/\./g, " decimal ");
+  out = out.replace(/(?<=\d)\.(?=\d)/g, " decimal ");
+  out = out.replace(/\./g, " ");
 
   // "FL220" → "flight level two two zero".
   out = out.replace(/\bfl\s*(\d{2,3})\b/g, (_match, digits: string) => {
@@ -158,30 +167,43 @@ function tokensMatch(actual: string, expected: string): boolean {
 }
 
 function includesNormalisedPhrase(haystack: string, phrase: string): boolean {
-  const expected = normalisePhrase(phrase);
-  if (!expected) return false;
-  if (haystack.includes(expected)) return true;
-
   const haystackTokens = haystack.split(" ").filter(Boolean);
   const phraseTokens = tokenisePhrase(phrase);
   if (phraseTokens.length === 0 || haystackTokens.length === 0) return false;
 
-  const hasTrailingZero = phraseTokens[phraseTokens.length - 1] === "zero";
-  const windowLengths = hasTrailingZero
-    ? [phraseTokens.length, phraseTokens.length - 1]
-    : [phraseTokens.length];
+  // Match strictly on token boundaries (never raw substring `.includes()`)
+  // so "one" cannot match "done"/"none" and "four" cannot match "fourteen".
+  for (let start = 0; start <= haystackTokens.length - phraseTokens.length; start += 1) {
+    const window = haystackTokens.slice(start, start + phraseTokens.length);
+    if (phraseTokens.every((token, index) => tokensMatch(window[index] ?? "", token))) {
+      return true;
+    }
+  }
 
-  return windowLengths.some((windowLength) => {
-    if (windowLength <= 0 || windowLength > haystackTokens.length) return false;
-    for (let start = 0; start <= haystackTokens.length - windowLength; start += 1) {
-      const window = haystackTokens.slice(start, start + windowLength);
-      const comparable = phraseTokens.slice(0, windowLength);
-      if (comparable.every((token, index) => tokensMatch(window[index] ?? "", token))) {
+  // Observed iOS Web Speech quirk: clips the final "zero" syllable of a
+  // flight level at the very end of the utterance ("flight level 22" for
+  // FL220). Restrict this fallback strictly to flight levels ending in "zero"
+  // at the end of the transcript so headings (270), runways (30), and
+  // squawks (4120) still require every digit.
+  const isFlightLevelTrailingZero =
+    phraseTokens.length >= 4 &&
+    phraseTokens[0] === "flight" &&
+    phraseTokens[1] === "level" &&
+    phraseTokens[phraseTokens.length - 1] === "zero";
+
+  if (isFlightLevelTrailingZero) {
+    const clippedLength = phraseTokens.length - 1;
+    if (haystackTokens.length >= clippedLength) {
+      const start = haystackTokens.length - clippedLength;
+      const tailWindow = haystackTokens.slice(start);
+      const comparable = phraseTokens.slice(0, clippedLength);
+      if (comparable.every((token, index) => tokensMatch(tailWindow[index] ?? "", token))) {
         return true;
       }
     }
-    return false;
-  });
+  }
+
+  return false;
 }
 
 export interface SpokenCallEvaluation {

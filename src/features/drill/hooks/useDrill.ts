@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import type { Section } from "@/content/model/section";
 import type { DrillQuestion, DrillRating, DrillState, DrillStats, DrillFilter } from "@/features/drill/model/types";
 import type { ProgramId } from "@/features/programs";
-import { getProgramById } from "@/features/programs";
-import { buildDrillQuestions } from "@/features/drill/model/buildDrillQuestions";
+import { buildDrillQuestions, filterDrillQuestions } from "@/features/drill/model/buildDrillQuestions";
 import { migrateQuestionIdMap } from "@/features/drill/model/questionIds";
 import { storage } from "@/platform/storage/idbStorage";
 import { useFSRS } from "./useFSRS";
@@ -60,6 +59,8 @@ export function useDrill(
 
   const [stats, setStats] = useState<DrillState>({});
   const [isHydrated, setIsHydrated] = useState(false);
+  const hasUserMutationRef = useRef(false);
+  const lastServedIdRef = useRef<string | null>(null);
 
   const { migrateAgainst, rateCard, getDueCards, getNewCards } = useFSRS();
 
@@ -102,9 +103,10 @@ export function useDrill(
     })();
   }, [allQuestions, migrateAgainst]);
 
-  // Persist stats to IndexedDB
+  // Persist stats to IndexedDB only after an explicit user rating mutation
+  // (avoids overwriting persisted stats from concurrent mounts/tabs on hydration).
   useEffect(() => {
-    if (!isHydrated) return;
+    if (!isHydrated || !hasUserMutationRef.current) return;
     storage.set(STORAGE_KEY, stats).catch(() => {
       // Ignore storage errors
     });
@@ -112,67 +114,17 @@ export function useDrill(
 
   // Filter questions by section, module, program, and DrillFilter
   const filteredQuestions = useMemo(() => {
-    let questions = allQuestions;
-
-    // Look up program if programId is provided
-    const program = programId ? getProgramById(programId) : undefined;
-
-    // Filter by section (explicit sectionId overrides)
-    if (sectionId) {
-      questions = questions.filter((q) => q.sectionId === sectionId);
-    }
-
-    // Filter by module
-    if (moduleId) {
-      questions = questions.filter((q) => q.moduleId === moduleId);
-    }
-
-    // Merge program filter with explicit filter (explicit overrides)
-    const mergedFilter: DrillFilter = {
-      ...program?.filter,
-      ...filter,
-    };
-
-    // Apply merged DrillFilter
-    if (mergedFilter.sectionIds && mergedFilter.sectionIds.length > 0) {
-      questions = questions.filter((q) => mergedFilter.sectionIds!.includes(q.sectionId));
-    }
-
-    if (mergedFilter.kinds && mergedFilter.kinds.length > 0) {
-      questions = questions.filter((q) => mergedFilter.kinds!.includes(q.kind));
-    }
-
-    if (mergedFilter.tags && mergedFilter.tags.length > 0) {
-      questions = questions.filter((q) =>
-        q.tags?.some((tag) => mergedFilter.tags!.includes(tag))
-      );
-    }
-
-    if (mergedFilter.levels && mergedFilter.levels.length > 0) {
-      questions = questions.filter((q) =>
-        q.level && mergedFilter.levels!.includes(q.level)
-      );
-    }
-
-    // Dev console logging
-    if (process.env.NODE_ENV === "development" && programId) {
-      console.debug("[IFR] Program sizes", {
-        programId,
-        total: allQuestions.length,
-        filtered: questions.length,
-        byKind: {
-          ipc: allQuestions.filter((q) => q.kind === "ipc").length,
-          airline: allQuestions.filter((q) => q.kind === "airline").length,
-          legacy_qa: allQuestions.filter((q) => q.kind === "legacy_qa").length,
-        },
-      });
-    }
-
-    return questions;
+    return filterDrillQuestions(allQuestions, {
+      sectionId,
+      moduleId,
+      filter,
+      programId,
+    });
   }, [allQuestions, sectionId, moduleId, filter, programId]);
 
   // Update rating for a question
   const updateRating = useCallback((questionId: string, rating: DrillRating) => {
+    hasUserMutationRef.current = true;
     setStats((prev) => {
       const existing = prev[questionId] || {
         questionId,
@@ -208,19 +160,34 @@ export function useDrill(
     const candidates = filteredQuestions;
     if (candidates.length === 0) return null;
 
-    // FSRS mode: use due cards
-    if (mode === 'fsrs') {
+    const pickAvoidingRepeat = (pool: DrillQuestion[]): DrillQuestion | null => {
+      if (pool.length === 0) return null;
+      const nonRepeat =
+        pool.length > 1 && lastServedIdRef.current
+          ? pool.filter((q) => q.id !== lastServedIdRef.current)
+          : pool;
+      const source = nonRepeat.length > 0 ? nonRepeat : pool;
+      const chosen = source[Math.floor(Math.random() * source.length)] ?? null;
+      if (chosen) lastServedIdRef.current = chosen.id;
+      return chosen;
+    };
+
+    // FSRS mode: serve most-overdue due card first (avoiding immediate repeat)
+    if (mode === "fsrs") {
       const dueCards = getDueCards(candidates);
       if (dueCards.length > 0) {
-        return dueCards[Math.floor(Math.random() * dueCards.length)] ?? null;
+        const chosen =
+          dueCards.find((q) => q.id !== lastServedIdRef.current) ?? dueCards[0] ?? null;
+        if (chosen) lastServedIdRef.current = chosen.id;
+        return chosen;
       }
       // Fall back to new cards if nothing due
       const newCards = getNewCards(candidates);
       if (newCards.length > 0) {
-        return newCards[Math.floor(Math.random() * newCards.length)] ?? null;
+        return pickAvoidingRepeat(newCards);
       }
       // Fall back to any card
-      return candidates[Math.floor(Math.random() * candidates.length)] ?? null;
+      return pickAvoidingRepeat(candidates);
     }
 
     // Adaptive mode (default)
@@ -230,7 +197,7 @@ export function useDrill(
       return !s || s.seenCount === 0;
     });
     if (unseen.length > 0) {
-      return unseen[Math.floor(Math.random() * unseen.length)] ?? null;
+      return pickAvoidingRepeat(unseen);
     }
 
     // 2. Weak questions (unsure > gotIt)
@@ -240,10 +207,12 @@ export function useDrill(
     });
 
     const maxWeakness = Math.max(...withScores.map((x) => x.weakness));
-    const weakest = withScores.filter((x) => x.weakness === maxWeakness);
+    const weakest = withScores
+      .filter((x) => x.weakness === maxWeakness)
+      .map((x) => x.question);
 
-    // 3. Random among ties
-    return weakest[Math.floor(Math.random() * weakest.length)]?.question ?? null;
+    // 3. Random among ties, avoiding back-to-back repeats
+    return pickAvoidingRepeat(weakest);
   }, [filteredQuestions, stats, mode, getDueCards, getNewCards]);
 
   // Get count of weak questions (unsure > gotIt)

@@ -1,0 +1,383 @@
+{
+  "version": "1.0",
+  "sectionId": "performance-class-a",
+  "sectionTitle": "Performance Class A & Transport Aeroplanes",
+  "sectionDescription": "Multi-engine transport-category take-off, climb, thrust management, and landing performance under CASR Part 121 MOS Chapter 9 and ICAO GRF.",
+  "categories": [
+    {
+      "id": "class-a-takeoff",
+      "title": "Take-Off & Climb Performance",
+      "description": "Balanced field length, V-speeds, declared distances, OEI climb segments, and flex vs derated thrust.",
+      "moduleIds": ["PCA-001", "PCA-002", "PCA-003"]
+    },
+    {
+      "id": "class-a-landing",
+      "title": "Landing Performance & GRF",
+      "description": "Dispatch factoring (60%/70%/115%), in-flight TALPA assessments, and ICAO Global Reporting Format (RCAM).",
+      "moduleIds": ["PCA-004"]
+    }
+  ],
+  "modules": [
+    {
+      "id": "PCA-001",
+      "title": "Balanced Field Length, V-Speeds & Declared Distances",
+      "categoryId": "class-a-takeoff",
+      "level": "airline",
+      "estReadingMinutes": 8,
+      "tags": ["performance", "class-a", "v1", "balanced-field", "declared-distances", "part-121"],
+      "summary": "How TORA, TODA, ASDA, V1, VR, V2, and VMCG/VMCA fit together to guarantee a safe stop or continued take-off after engine failure.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "TORA (Take-Off Run Available) is the length of runway declared available and suitable for the ground run of an aeroplane taking off.",
+            "TODA (Take-Off Distance Available) is TORA plus any Clearway (CWY) — an obstacle-free area at the departure end under airport authority control (max usable clearway for TODA calculations is 50% of TORA).",
+            "ASDA (Accelerate-Stop Distance Available) is TORA plus any Stopway (SWY) — a paved surface capable of supporting the aircraft during a rejected take-off without causing structural damage.",
+            "V1 (Take-Off Decision Speed) is the maximum speed at which the crew must initiate the first action to stop the aeroplane within ASDA, and the minimum speed from which a continued take-off after engine failure at VEF achieves screen height within TODA.",
+            "V1 must always satisfy VEF + reaction/acceleration increment ≥ VMCG, and V1 ≤ VR and V1 ≤ VMBE (maximum brake energy speed).",
+            "Balanced Field Length occurs when Accelerate-Stop Distance Required (ASDR) equals Take-Off Distance Required (TODR) — typically on a runway with no stopway or clearway."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "35 ft — Dry-runway Class A take-off screen height at the end of TODR",
+            "15 ft — Wet-runway Class A take-off screen height at the end of TODR",
+            "1.15 × AEO TOD — All-engines-operating take-off distance factor (15% margin) that must also fit within TODA",
+            "VMCG ≤ V1 ≤ VR / VMBE — Mandatory speed-bracket relationship for V1",
+            "50% of TORA — Maximum clearway length that may be credited toward TODA"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "On a wet runway, Class A certification lowers screen height from 35 ft to 15 ft and permits credit for reverse thrust in ASDR, reducing the severe payload penalty of stopping on a wet surface while accepting reduced clearance at the runway end.",
+            "With a clearway (TODA > ASDA), selecting a lower V1 shifts more distance to the go-case (using the clearway) and eases the stop-case; with a stopway (ASDA > TODA), a higher V1 uses the stopway for stopping while preserving climb margin.",
+            "Airline SOPs generally divide the take-off roll into a low-speed regime (below 80 or 100 kt — reject for any significant malfunction) and a high-speed regime (above 80/100 kt up to V1 — reject only for fire, engine failure, predictive windshear, or aircraft unsafe/unable to fly)."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Treating V1 as the speed at which you begin deciding — The decision must already be made and the first stopping action (thrust levers idle / braking) initiated AT OR BEFORE V1",
+            "Confusing VMCG with VMCA — VMCG is on the ground using aerodynamic rudder only (no nosewheel steering) with 30 ft max lateral deviation; VMCA is airborne with up to 5° bank into the live engine",
+            "Assuming stopway can be used for a normal take-off roll — Stopway is only for rejected take-off deceleration (ASDA), never for TORA",
+            "Forgetting the 1.15× all-engine distance check — Even with both engines running, 1.15 × all-engines TOD must still fit inside TODA"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "In Performance Class A, what is the required screen height at the end of Take-Off Distance Required (TODR) on a dry runway vs a wet runway?",
+          "answer": "35 ft on a dry runway and 15 ft on a wet runway.",
+          "distractors": [
+            "50 ft on a dry runway and 35 ft on a wet runway.",
+            "50 ft on both dry and wet runways.",
+            "35 ft on both dry and wet runways."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "What happens to the optimum V1 on a runway that has a long clearway (TODA > ASDA) compared to a balanced field?",
+          "answer": "V1 can be reduced (unbalanced low-V1 solution), shortening the accelerate-stop distance while using the clearway for the continued engine-out take-off.",
+          "distractors": [
+            "V1 must be increased above VR to clear the clearway early.",
+            "V1 is unaffected because clearways only change landing distance available.",
+            "V1 must equal VMBE regardless of runway surface or weight."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: Why does a rejected take-off initiated at V1 + 5 kt carry such high overrun risk? A: Kinetic energy rises with the square of speed, brakes are near VMBE, and certification assumes the first stopping action starts AT V1 — even a 1–2 second delay at 140 kt consumes ~450–600 ft of runway before deceleration begins.",
+            "Q: What is the difference between VEF and V1? A: VEF is the assumed engine-failure speed used in certification calculations; V1 is VEF plus the speed gained during the 1-second pilot recognition interval before the first stopping action is applied."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "You are departing Perth RWY 21 in a B737/A320 at near-MTOW on a wet runway. At 115 kt (V1 is 138 kt), a single bleed-air caution chimes. Under airline high-speed RTO policy (>80/100 kt to V1), you do NOT reject for a non-critical amber caution — you continue the take-off, stabilise safely above acceleration altitude, and run the ECAM/QRH cleanly."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASR Part 121 MOS",
+          "chapter": "Chapter 9",
+          "note": "Performance — Class A aeroplanes take-off distances, declared distances, and wet/dry screen heights. Accessed 2026-12-16."
+        },
+        {
+          "source": "CS-25 / FAR Part 25",
+          "section": "25.107–25.113",
+          "note": "Transport-category take-off V-speeds, VMCG, VMCA, and accelerate-stop/take-off distance definitions. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "PCA-002",
+      "title": "Take-Off Climb Segments, Net Flight Path & Driftdown",
+      "categoryId": "class-a-takeoff",
+      "level": "airline",
+      "estReadingMinutes": 9,
+      "tags": ["climb-segments", "second-segment", "net-gradient", "driftdown", "class-a", "part-121"],
+      "summary": "The four Class A OEI take-off climb segments, gross-to-net gradient margins, obstacle clearance corridors, and en-route driftdown.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "Class A OEI take-off climb is divided into four segments: 1st Segment (liftoff/35 ft to gear up at V2), 2nd Segment (gear up to acceleration height ≥400 ft AGL at V2, take-off flaps, TOGA thrust), 3rd Segment (level acceleration & flap retraction from ≥400 ft AGL), and Final Segment (clean configuration at VFS/VFTO to ≥1,500 ft AGL at MCT).",
+            "Minimum OEI gross climb gradients in the 2nd Segment are 2.4% (2 engines), 2.7% (3 engines), and 3.0% (4 engines).",
+            "Minimum OEI gross climb gradients in the Final Segment (clean, MCT) are 1.2% (2 engines), 1.5% (3 engines), and 1.7% (4 engines).",
+            "To compute the Net Take-Off Flight Path for obstacle clearance, gross gradients are reduced by 0.8% (2 engines), 0.9% (3 engines), or 1.0% (4 engines) — giving minimum 2nd-segment net gradients of 1.6% / 1.8% / 2.0%.",
+            "The Net Take-Off Flight Path must clear all obstacles vertically by at least 35 ft (or 50 ft if a bank angle exceeding 15° is required) within the obstacle accountability corridor.",
+            "En-route OEI driftdown requires a positive net flight path clearing all terrain within 5 NM either side of track by at least 1,000 ft (or 2,000 ft during driftdown descent to the single-engine ceiling / alternate, per Part 121 MOS Ch 9)."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "2.4% / 2.7% / 3.0% — Minimum Class A 2nd-segment OEI gross climb gradients (2 / 3 / 4 engines)",
+            "0.8% / 0.9% / 1.0% — Gross-to-net gradient reduction for Class A take-off obstacle clearance (2 / 3 / 4 engines)",
+            "1.2% / 1.5% / 1.7% — Minimum Class A final-segment OEI gross climb gradients (2 / 3 / 4 engines)",
+            "400 ft AGL — Minimum Class A acceleration / flap-retraction height",
+            "35 ft — Minimum vertical clearance of the Class A Net Take-Off Flight Path above obstacles (wings level / ≤15° bank)"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "The 2nd Segment is usually the most weight-limiting segment on hot/high airfields because flaps are still extended and drag is high. Lower flap settings improve 2nd-segment climb at the expense of longer runway length required.",
+            "Remember the critical difference between SID obstacle design (which assumes all engines operating at ≥3.3% gross) and an engine-out special departure procedure (EOSID): if an engine fails after V1, you fly the company EOSID rather than assuming you can meet a steep SID gradient.",
+            "During en-route OEI driftdown over high terrain, pilots immediately select MCT, set green-dot/best L/D driftdown speed, turn toward lower terrain or an escape route if required, and monitor actual vs planned driftdown profile."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Confusing gross gradient with net gradient — Gross is what the aircraft actually achieves; Net is gross minus 0.8%/0.9%/1.0% used strictly to guarantee obstacle clearance margin",
+            "Assuming standard SID clearances cover an OEI failure — SIDs are designed around all-engine 3.3% gradients; OEI obstacle clearance relies on Part 121 Net Flight Path / company EOSID",
+            "Starting flap retraction below 400 ft AGL — 400 ft AGL is the minimum regulatory acceleration height (and company SOPs often set 800–1,500 ft AGL or higher for terrain)"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "For a twin-engine Performance Class A aeroplane, what are the minimum 2nd-segment gross climb gradient and the gross-to-net reduction?",
+          "answer": "2.4% minimum gross gradient, minus 0.8% reduction (giving 1.6% minimum net gradient).",
+          "distractors": [
+            "3.3% minimum gross gradient, minus 0.8% reduction (giving 2.5% minimum net gradient).",
+            "2.7% minimum gross gradient, minus 0.9% reduction (giving 1.8% minimum net gradient).",
+            "1.2% minimum gross gradient, minus 0.5% reduction (giving 0.7% minimum net gradient)."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: Why does a pilot sometimes select Flap 1 instead of Flap 5/15 for take-off on a long, hot-and-high runway? A: Less flap lowers aerodynamic drag in the 2nd Segment, increasing climb-limited take-off weight at the cost of a higher VR/V2 and longer ground roll — a winning trade when runway length is plentiful.",
+            "Q: What is an EOSID and when do you fly it? A: An Engine-Out Standard Instrument Departure is an operator-engineered escape track designed to guarantee 35 ft net obstacle clearance on one engine when the published ATC SID cannot be met OEI. You brief it before take-off and fly it if an engine fails after V1, advising ATC as soon as workload permits."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Departing Queenstown or Cairns with rising terrain straight ahead, your pre-departure briefing covers both the ATC SID and the company EOSID turning point. An engine fails at V1+5 kt: PF flies V2 pitch attitude and follows the EOSID turn point, PM confirms positive rate, retracts gear, and notifies ATC of the engine failure and EOSID track."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASR Part 121 MOS",
+          "chapter": "Chapter 9",
+          "note": "Performance Class A take-off climb segments, net flight path, obstacle clearance, and en-route OEI driftdown. Accessed 2026-12-16."
+        },
+        {
+          "source": "CS-25 / FAR Part 25",
+          "section": "25.111, 25.115, 25.121",
+          "note": "Take-off path, net flight path reductions (0.8%/0.9%/1.0%), and climb gradients (2.4%/2.7%/3.0%). Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "PCA-003",
+      "title": "Assumed Temperature (Flex) vs Derated Take-Off Thrust",
+      "categoryId": "class-a-takeoff",
+      "level": "airline",
+      "estReadingMinutes": 7,
+      "tags": ["flex", "assumed-temperature", "derate", "vmcg", "thrust", "class-a"],
+      "summary": "Why airlines reduce take-off thrust, the critical VMCG difference between Assumed Temp (Flex) and Fixed Derate, and when reduced thrust is prohibited.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "Assumed Temperature (Flex) take-off thrust tricks the FADEC/engine computers into setting thrust for a higher-than-actual ambient temperature (TFLEX > OAT), up to a maximum reduction of 25% below maximum rated take-off thrust (or AFM limit).",
+            "Fixed Derate (e.g. TO-1 / TO-2) uses a lower certified maximum take-off thrust rating in the AFM, which genuinely lowers VMCG and VMCA because the maximum thrust available on the live engine is treated as lower.",
+            "With Assumed Temperature (Flex) alone, VMCG and VMCA remain based on FULL rated TOGA thrust — so the crew may freely advance thrust levers to TOGA at any point without invalidating directional control speeds.",
+            "With a Fixed Derate, advancing thrust above the selected derate rating below the full-thrust VMCG/VMCA can cause immediate loss of directional control if an engine has failed.",
+            "Assumed Temperature (Flex) thrust is prohibited on contaminated runways (standing water, slush, snow, ice) and when windshear is reported or suspected, or when restricted by specific MEL/CDL items (e.g., inoperative anti-skid or thrust reverser rules per AFM)."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "25% — Maximum permitted take-off thrust reduction using Assumed Temperature (Flex) below maximum certified rating",
+            "Full TOGA VMCG — Directional control speed basis retained during an Assumed Temperature (Flex) take-off",
+            "Lower derated VMCG — Directional control speed basis during a Fixed Derate (TO-1 / TO-2) take-off"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Airlines use reduced thrust on most routine departures because lower EGT dramatically extends hot-section engine life, lowers maintenance costs, and reduces inflight shutdown rates.",
+            "On a short or slippery wet runway where VMCG limits V1, a Fixed Derate (TO-1/TO-2) can actually allow a HIGHER take-off weight than full thrust because reducing VMCG lets V1 drop and shortens Accelerate-Stop Distance Required.",
+            "If windshear is encountered after liftoff on a Flex take-off, advance immediately to TOGA — Flex always preserves full TOGA authority."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Thinking Flex reduces VMCG — Only a Fixed Derate reduces VMCG; Flex keeps full-thrust VMCG so TOGA remains legally available",
+            "Advancing to TOGA immediately after an engine failure on a Fixed Derate below full-thrust VMCG — Doing so can overpower rudder authority and veer off the runway",
+            "Using Assumed Temperature (Flex) on a contaminated runway — Flex is prohibited on contaminated runways (wet runways may permit Flex only if AFM wet performance data is specifically approved)"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Why can a Fixed Derate (e.g., TO-1/TO-2) sometimes permit a higher take-off weight on a slippery runway than full TOGA thrust?",
+          "answer": "Fixed Derate reduces the certified thrust basis for VMCG, allowing a lower V1 and therefore a shorter Accelerate-Stop Distance Required.",
+          "distractors": [
+            "Fixed Derate increases wing lift coefficient during the ground roll.",
+            "Fixed Derate eliminates the 15% all-engine take-off distance margin.",
+            "Fixed Derate lowers screen height from 35 ft to 0 ft."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Which condition strictly prohibits using an Assumed Temperature (Flex) reduced-thrust take-off?",
+          "answer": "A contaminated runway (e.g., standing water >3 mm, slush, snow, or ice) or reported/suspected windshear.",
+          "distractors": [
+            "A dry runway longer than 3,000 metres.",
+            "A lightly loaded flight with OAT below 15°C.",
+            "A night departure in VMC with light headwind."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: In an interview, how do you contrast Flex (Assumed Temp) and Fixed Derate in 30 seconds? A: Flex is an operational thrust reduction up to 25% based on excess runway/climb performance while keeping full-thrust VMCG so TOGA is always available. Fixed Derate is a lower certified thrust rating that genuinely lowers VMCG/VMCA — useful on slippery/VMCG-limited runways — but means you must not push past the derated thrust below full-thrust VMCG/VMCA during an engine failure."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Departing Sydney RWY 34L on a dry morning at 65 tonnes (well below MTOW), your EFB computes a Flex temperature of 52°C (OAT 18°C). Just prior to lineup, the tower reports microburst / windshear alerts on departure. You immediately delete Flex and revert to full TOGA take-off thrust, re-verifying V-speeds before departure."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASR Part 121 MOS",
+          "chapter": "Chapter 9",
+          "note": "Reduced and derated take-off thrust compliance with AFM limits. Accessed 2026-12-16."
+        },
+        {
+          "source": "CASA AC 121-01 / Manufacturer FCOM",
+          "section": "Reduced & Derated Take-Off Thrust",
+          "note": "25% Flex cap, VMCG differences between Assumed Temp and Fixed Derate, contaminated runway prohibition. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "PCA-004",
+      "title": "Landing Performance, Wet/Contaminated Runways & GRF / RCAM",
+      "categoryId": "class-a-landing",
+      "level": "airline",
+      "estReadingMinutes": 9,
+      "tags": ["landing-distance", "grf", "rcam", "rwycc", "hydroplaning", "part-121"],
+      "summary": "Part 121 dispatch landing factors (60%/70%/115%), in-flight Landing Distance at Time of Arrival (LDTA), and ICAO Global Reporting Format (RWYCC 6 to 0).",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "Under CASR Part 121 MOS Chapter 9 pre-flight dispatch rules (dry runway), unfactored AFM landing distance from 50 ft over the threshold must not exceed 60% of LDA for turbojet aeroplanes (1.67× factor) or 70% of LDA for turboprop/piston Class A aeroplanes (1.43× factor).",
+            "If the destination or alternate runway is forecast to be wet at ETA, LDA must be at least 115% of the factored dry landing distance (i.e. 1.15 × 1.67 = 1.92× unfactored dry for jets), unless approved AFM wet-runway data is used.",
+            "In flight, crews perform a Landing Distance at Time of Arrival (LDTA) check using actual conditions (weight, wind, autobrake, configuration, runway condition code) plus a mandatory 15% safety margin (ICAO TALPA / Part 121 MOS Ch 9).",
+            "Under the ICAO Global Reporting Format (GRF) and Runway Condition Assessment Matrix (RCAM), each runway third (TDZ / MID / ROLLOUT) is assigned a Runway Condition Code (RWYCC) from 6 (Dry) down to 0 (Nil braking action — takeoff/landing prohibited).",
+            "A runway is considered contaminated when more than 25% of the required runway surface area is covered by standing water (>3 mm), slush, wet/dry snow, compacted snow, or ice."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "60% of LDA (1.67×) — Part 121 MOS Ch 9 dry-runway dispatch landing limit for turbojet aeroplanes",
+            "70% of LDA (1.43×) — Part 121 MOS Ch 9 dry-runway dispatch landing limit for turboprop Class A aeroplanes",
+            "115% of dry factored LD — Part 121 MOS Ch 9 wet-runway dispatch landing distance multiplier",
+            "15% safety margin — Minimum factor added to actual unfactored landing distance for in-flight LDTA checks",
+            "RWYCC 6 to 0 — ICAO Global Reporting Format Runway Condition Code scale (6 = Dry, 5 = Good/Wet ≤3 mm, 0 = Nil)",
+            ">3 mm (>25% area) — Standing-water depth threshold classifying a runway as contaminated",
+            "9 × √P (knots) — Dynamic hydroplaning speed estimate (P = main tyre pressure in PSI, non-rotating wheel)"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Dispatch factors (60% / 70% / 115%) are conservative planning gates using old dry certification flight-test data (often flown aggressively without reverse thrust). In flight, if a malfunction occurs (e.g., Flap 15 landing or one reverser inop) or weather worsens, you use the EFB/QRH LDTA tables with the actual RWYCC + 15% margin — NOT the 60% dispatch rule.",
+            "RCAM quick memory: 6 = Dry; 5 = Good (wet ≤3 mm, frost); 4 = Good-to-Medium (compacted snow ≤-15°C); 3 = Medium (wet slippery, dry/wet snow >3 mm, slush ≤3 mm); 2 = Medium-to-Poor (standing water >3 mm, slush >3 mm); 1 = Poor (ice); 0 = Nil (wet ice / water on compacted snow — do NOT land).",
+            "At 200 PSI tyre pressure, dynamic hydroplaning starts around 9 × √200 ≈ 127 kt — right around jet touchdown speed. Firm touchdown (never float to grease it on!), immediate spoilers and reverse thrust, and autobrakes are essential."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Applying the 60% dispatch rule to an in-flight abnormal landing — In flight you use actual LDTA + 15% safety margin, not the 60% pre-flight dispatch rule",
+            "Trying to 'grease' a landing on a wet/contaminated runway — Floating wastes ~200–250 ft per second and increases dynamic hydroplaning risk; aim for a firm touchdown in the touchdown zone",
+            "Landing on RWYCC 0 (Nil braking) — Operations on RWYCC 0 are prohibited",
+            "Forgetting that 115% wet applies on top of the 60%/70% factored dry distance — Total wet dispatch factor for a jet is 1.67 × 1.15 ≈ 1.92× unfactored dry distance"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Under CASR Part 121 MOS Chapter 9, what are the standard dry-runway dispatch landing distance limits for turbojet vs turboprop Class A aeroplanes?",
+          "answer": "60% of LDA (1.67× factor) for turbojets and 70% of LDA (1.43× factor) for turboprops, multiplied by 115% if forecast wet (unless approved AFM wet data is used).",
+          "distractors": [
+            "70% of LDA for turbojets and 80% of LDA for turboprops, multiplied by 110% if wet.",
+            "85% of LDA for all Class A aeroplanes regardless of propulsion type.",
+            "50% of LDA for turbojets and 60% of LDA for turboprops."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Under the ICAO Global Reporting Format (RCAM), what Runway Condition Code (RWYCC) applies to standing water deeper than 3 mm?",
+          "answer": "RWYCC 2 (Medium to Poor braking action — runway classified as contaminated).",
+          "distractors": [
+            "RWYCC 5 (Good braking action — standard wet runway).",
+            "RWYCC 4 (Good to Medium braking action).",
+            "RWYCC 0 (Nil braking action)."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: Why does an airline require a separate in-flight LDTA check even though you passed the 60% dispatch rule before pushback? A: Dispatch used forecast weather and normal configuration; by top of descent, actual landing weight, tailwinds, runway contamination (RWYCC), or an in-flight failure (e.g., abnormal flap or brake fault) can drastically extend actual stopping distance.",
+            "Q: What happens if a pilot lands 10 kt fast and 500 ft long on a wet runway? A: Each 10 kt excess speed adds roughly 15–20% to stopping distance, plus 500 ft lost immediately — easily consuming the entire 15% in-flight margin and risking a runway excursion."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Descending into Hobart in heavy rain, ATIS reports RWYCC 5/5/5 (wet), wind 10 kt tailwind on RWY 12, and you have an amber autobrake fault requiring manual braking. Your EFB LDTA calculation with 15% margin exceeds LDA with the tailwind. You request RWY 30 (into wind) or hold/divert — never accept a negative LDTA margin."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASR Part 121 MOS",
+          "chapter": "Chapter 9",
+          "note": "Division 2 landing performance: 60% jet, 70% turboprop, 115% wet dispatch factors, and in-flight LDTA + 15% margin. Accessed 2026-12-16."
+        },
+        {
+          "source": "ICAO Doc 10064 / AIP Australia",
+          "section": "Global Reporting Format (GRF) & RCAM",
+          "note": "RWYCC 6–0 scale, >3 mm / >25% contamination threshold, and TALPA braking action assessment. Accessed 2026-12-16."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "version": "1.0",
+  "sectionId": "part121-fuel-edto-mel",
+  "sectionTitle": "Part 121/135 Fuel, EDTO & MEL Dispatch",
+  "sectionDescription": "Airline operational control under CASR Parts 121 and 135: statutory fuel policy, take-off/isolated alternates, EDTO critical fuel, and MEL/CDL dispatch rules.",
+  "categories": [
+    {
+      "id": "p121-fuel-alternates",
+      "title": "Fuel Policy & Alternates",
+      "description": "Part 121/135 MOS Chapter 7 fuel tiers, MINIMUM/MAYDAY FUEL, take-off alternates, two-alternate rules, and isolated destinations.",
+      "moduleIds": ["P121-001", "P121-002"]
+    },
+    {
+      "id": "p121-edto-mel",
+      "title": "EDTO & MEL / CDL Dispatch",
+      "description": "60-minute EDTO threshold, critical fuel scenarios, ETP vs PNR, and MEL Categories A–D.",
+      "moduleIds": ["P121-003", "P121-004"]
+    }
+  ],
+  "modules": [
+    {
+      "id": "P121-001",
+      "title": "Part 121 & Part 135 Fuel Policy & Fuel Emergencies",
+      "categoryId": "p121-fuel-alternates",
+      "level": "airline",
+      "estReadingMinutes": 8,
+      "tags": ["fuel", "part-121", "part-135", "minimum-fuel", "mayday-fuel", "contingency"],
+      "summary": "How CASR 91.035 hands fuel rules over to Part 121/135 MOS Chapter 7, the complete airline fuel ladder, and exact MINIMUM FUEL vs MAYDAY FUEL triggers.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "CASR 91.035 disapplies CASR 91.455 (Part 91 fuel) for Part 121 and Part 135 air transport flights — fuel is governed instead by CASR 121.235 / Part 121 MOS Chapter 7 (and CASR 135.220 / Part 135 MOS Chapter 7).",
+            "Part 121 required fuel ladder: Taxi Fuel + Trip Fuel + Contingency Fuel (standard 5% of trip fuel, or 3% with an approved Fuel Consumption Monitoring Program / ERA) + Destination Alternate Fuel (if required) + Final Reserve Fuel (30 min holding at 1,500 ft above aerodrome elevation in ISA for turbine aeroplanes) + Additional Fuel (e.g., EDTO/isolated/decompression) + Holding Fuel (weather/traffic) + Discretionary Fuel.",
+            "Fuel planning and carriage under Part 121 is a joint responsibility of the operator (exposition/flight-planning system) and the PIC (final acceptance prior to flight).",
+            "MINIMUM FUEL must be declared to ATC when, having committed to land at a specific aerodrome, any change to the existing clearance may result in landing with LESS than Final Reserve Fuel. It is NOT an emergency and does not grant priority, but alerts ATC that no undue delay can be accepted.",
+            "MAYDAY MAYDAY MAYDAY FUEL MUST be declared whenever calculated usable fuel predicted to be remaining on landing at the nearest aerodrome where a safe landing can be made is LESS than Final Reserve Fuel."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "30 minutes — Part 121 MOS Ch 7 turbine Final Reserve Fuel (holding at 1,500 ft AAL, ISA)",
+            "5% of trip fuel — Standard Part 121 contingency fuel (reducible to 3% with approved ERA / fuel monitoring program)",
+            "MINIMUM FUEL — Declaration when committed to land and any clearance delay may cause landing below Final Reserve Fuel",
+            "MAYDAY FUEL — Mandatory emergency declaration when predicted landing fuel at nearest safe aerodrome is LESS than Final Reserve Fuel"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "In airline ops, you continuously track EFOB (Estimated Fuel On Board at destination) against Required Fuel (Alternate + Final Reserve, or Final Reserve alone once committed to land) at every waypoint.",
+            "Once you pass the point where you can no longer divert to your alternate with Final Reserve intact, you are 'committed to destination' — verify destination weather/runway remains open and protect Final Reserve aggressively.",
+            "Never delay declaring MAYDAY FUEL hoping ATC will 'squeeze you in' — CASA and ATSB investigations repeatedly flag late fuel declarations as a leading contributor to fuel-exhaustion incidents."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Quoting Part 91 MOS Chapter 19 for an airline flight — CASR 91.035 explicitly disapplies Part 91 fuel for Parts 121 and 135; cite Part 121/135 MOS Chapter 7",
+            "Treating MINIMUM FUEL as an emergency requesting priority — MINIMUM FUEL only advises ATC you cannot accept additional delay; if you need priority or expect to land below FRF, you must declare MAYDAY FUEL",
+            "Waiting until you actually enter Final Reserve before declaring MAYDAY FUEL — The trigger is PREDICTED landing fuel below FRF, even while you are still 100 NM out"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "When MUST a Part 121 crew declare 'MAYDAY MAYDAY MAYDAY FUEL'?",
+          "answer": "Whenever calculated usable fuel predicted to remain on landing at the nearest aerodrome where a safe landing can be made is less than Final Reserve Fuel.",
+          "distractors": [
+            "Only once the aircraft actually begins burning Final Reserve Fuel in the hold.",
+            "Whenever Contingency Fuel drops below 5% of remaining trip fuel.",
+            "Whenever an ATC vector adds more than 5 minutes to planned flight time."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Under CASR Part 121 MOS Chapter 7, what is the standard turbine Final Reserve Fuel?",
+          "answer": "Fuel to fly for 30 minutes at holding speed at 1,500 ft above aerodrome elevation in ISA conditions.",
+          "distractors": [
+            "45 minutes at normal cruise speed at FL100.",
+            "15 minutes at approach speed at 1,000 ft AGL.",
+            "60 minutes at long-range cruise speed."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: You are 60 NM from Melbourne with 30 min Final Reserve intact, no alternate fuel left (committed to Melbourne), and ATC announces a sudden 20-minute holding delay due to a runway inspection. What do you declare? A: Immediately check updated EFOB: if 20 minutes of holding will put predicted landing fuel below Final Reserve, declare MAYDAY MAYDAY MAYDAY FUEL now (not MINIMUM FUEL) and request immediate priority or diversion to the nearest suitable airfield (e.g., Avalon) if that preserves FRF.",
+            "Q: What is the difference between Contingency Fuel and Discretionary Fuel? A: Contingency Fuel is statutory fuel (typically 5% or 3% of trip fuel) covering unforeseen burn/routing/wind variance; Discretionary Fuel is extra fuel elected by the PIC for operational judgment (e.g., convective weather or known congestion)."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Inbound to Brisbane on a busy Friday afternoon, your EFOB at destination equals Final Reserve + 5 minutes, and you are committed to Brisbane. ATC issues a 10-minute speed/vector delay. Because any delay now risks landing below FRF, you advise 'MINIMUM FUEL' if the current track still protects FRF — or immediately escalate to 'MAYDAY MAYDAY MAYDAY FUEL' if the delay pushes predicted landing fuel below FRF."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASR Part 121 / Part 121 MOS",
+          "chapter": "CASR 121.235 & MOS Chapter 7",
+          "note": "Part 121 fuel requirements, contingency fuel, turbine 30-min FRF, and fuel emergency declarations. Accessed 2026-12-16."
+        },
+        {
+          "source": "CASR Part 91",
+          "section": "91.035",
+          "note": "Disapplication of CASR 91.455 fuel rules for Parts 121 and 135 operations. Accessed 2026-12-16."
+        },
+        {
+          "source": "AIP Australia",
+          "section": "ENR 1.1 & ENR 1.5",
+          "note": "MINIMUM FUEL and MAYDAY FUEL phraseology and ATC handling. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "P121-002",
+      "title": "Take-Off Alternates, Two-Alternate Rules & Isolated Destinations",
+      "categoryId": "p121-fuel-alternates",
+      "level": "airline",
+      "estReadingMinutes": 8,
+      "tags": ["takeoff-alternate", "two-alternates", "isolated-aerodrome", "part-121", "alternates"],
+      "summary": "Airline alternate planning beyond Part 91: when you need a take-off alternate, when two destination alternates are mandatory, and how isolated destinations work.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "Take-Off Alternate (Part 121 MOS Ch 4, s 4.07): Mandatory whenever weather at the departure aerodrome is below landing minima for the runway in use, or when an immediate return is not possible for operational/performance reasons (e.g., landing weight exceeds MLW with no fuel jettison, or crosswind/runway limits).",
+            "Take-Off Alternate distance limits (still air, OEI cruise speed): within 60 minutes flight time for a 2-engine aeroplane, or within 120 minutes for a 3- or 4-engine aeroplane (unless extended under approved EDTO/exposition limits).",
+            "Two Destination Alternates: Required under Part 121 MOS Ch 4 when meteorological conditions at the destination are forecast below applicable planning minima (including TEMPO/INTER periods) or when no reliable meteorological information is available for the destination.",
+            "Isolated Destination Aerodrome (Part 121 MOS Ch 4 & Ch 7): An aerodrome for which no suitable destination alternate exists (or the fuel to reach the nearest suitable alternate exceeds the statutory isolated-destination holding threshold). Requires a planned Point of No Return / Critical Point and specific additional fuel (e.g., 2 hours normal cruise fuel including FRF for turbine aircraft, or Part 121 MOS Ch 7 isolated-destination formula)."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "60 minutes (OEI still air) — Maximum distance to a Take-Off Alternate for a twin-engine Part 121 aeroplane",
+            "120 minutes (OEI still air) — Maximum distance to a Take-Off Alternate for a 3- or 4-engine Part 121 aeroplane",
+            "2 destination alternates — Number of destination alternates required when destination weather is below planning minima or no met forecast exists",
+            "Critical Point (CP) — En-route decision point for an isolated destination separating return/ERA options from commitment to destination"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Take-off minima can be much lower than landing minima (e.g., 150 m RVR LVO departure when the best approach back in requires 550 m RVR CAT I). That is the classic scenario where a Take-Off Alternate is legally required before you even push back.",
+            "Isolated destination operations are everyday reality in Australia — flights to Lord Howe Island, Norfolk Island, Christmas Island, Cocos (Keeling) Islands, and remote WA/NT mine sites rely on strict Critical Point fuel planning.",
+            "Before passing the Critical Point to an isolated destination, you must check updated destination weather, runway state, and lighting/navaid status — after the CP, you are committed."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Forgetting a Take-Off Alternate on a Low Visibility Departure — If departure visibility is below your landing minima, you cannot legally take off without a suitable Take-Off Alternate within 60 min OEI (twin)",
+            "Nominating an alternate that itself fails planning minima — Take-off and destination alternates must satisfy alternate planning minima (higher margins than normal landing minima) at the applicable ETA window",
+            "Confusing an En-Route Alternate (ERA) with a Destination Alternate — An ERA supports contingency-fuel reduction or EDTO/isolated Critical Point planning, not destination missed-approach diversion"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "For a twin-engine Part 121 aeroplane, within what flight time must a required Take-Off Alternate be located?",
+          "answer": "Within 60 minutes flight time at one-engine-inoperative cruising speed in still air.",
+          "distractors": [
+            "Within 30 minutes flight time at all-engines cruising speed.",
+            "Within 120 minutes flight time at one-engine-inoperative cruising speed.",
+            "Within 60 NM regardless of aircraft cruise speed."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "When is a Take-Off Alternate mandatory under CASR Part 121 MOS Chapter 4?",
+          "answer": "Whenever departure aerodrome weather is below applicable landing minima or an immediate return to land is not possible for operational/performance reasons.",
+          "distractors": [
+            "On every IFR flight exceeding 2 hours planned duration.",
+            "Only when departing from an aerodrome without an ILS.",
+            "Only during night operations in Class G airspace."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: You are departing Melbourne in 300 m fog (LVO take-off approved down to 150 m RVR), and your aircraft is only CAT I landing capable (550 m RVR). What alternate must be on your OFP? A: A suitable Take-Off Alternate within 60 minutes OEI still air (e.g., Avalon or Sydney/Adelaide depending on weather and type speed) whose forecast meets alternate minima at ETA.",
+            "Q: What must you verify before crossing the Critical Point en route to an isolated destination like Norfolk Island? A: Latest destination TAF/METAR/SPECI, wind/crosswind limits, runway availability/NOTAMs, aircraft technical status (no system failures affecting landing), and fuel remaining versus the CP minimum fuel figure."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Dispatching a twin-jet from Perth to Christmas Island (isolated destination): TAF shows marginal cloud near minima. Before passing the Critical Point, you pull updated weather via ACARS/HF and check actual fuel on board against the CP minimum fuel. If weather drops below minima or fuel is below CP minimum before the CP, you turn back or divert to your En-Route Alternate (Learmonth/Port Hedland) while you still can."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASR Part 121 MOS",
+          "chapter": "Chapter 4 (s 4.07, 4.12) & Chapter 7",
+          "note": "Take-off alternate distance limits, two-alternate rules, and isolated destination fuel/CP planning. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "P121-003",
+      "title": "EDTO / ETOPS Operations, Critical Fuel & ETP / PNR",
+      "categoryId": "p121-edto-mel",
+      "level": "airline",
+      "estReadingMinutes": 9,
+      "tags": ["edto", "etops", "etp", "pnr", "critical-fuel", "part-121"],
+      "summary": "Australia's EDTO framework (Extended Diversion Time Operations): the 60-minute threshold, Adequate vs Suitable alternates, Critical Fuel Scenario, and ETP vs PNR.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "EDTO (Extended Diversion Time Operations — Australia's ICAO-aligned term covering ETOPS) applies to twin-turbine aeroplanes (>8,618 kg MTOW or >19 passenger seats) operating on any route containing a point further than the 60-minute threshold distance (at OEI still-air cruise speed) from an adequate aerodrome.",
+            "Adequate Aerodrome: Meets physical performance, runway, lighting, navigation, and RFFS requirements for the aircraft type (independent of current weather).",
+            "EDTO Alternate (Suitable Aerodrome): An adequate aerodrome that ALSO has forecast weather at or above EDTO alternate planning minima (and crosswind within limits) for the entire validity window (earliest possible arrival to latest possible arrival + 1 hour).",
+            "EDTO Critical Fuel Scenario: Fuel from the most critical Equal Time Point (ETP) must cover the worst-case of (1) simultaneous engine failure + depressurisation, (2) depressurisation alone at 10,000 ft (all engines), or (3) engine failure alone at OEI cruise altitude — plus icing/anti-ice penalties, 5% wind/error allowance, 15 minutes holding at 1,500 ft, one instrument approach, and a missed approach/second approach + landing.",
+            "EDTO-Significant Systems (e.g., cargo fire suppression time-limited bottles, APU, generators, bleed/pack redundancy) carry stricter MEL dispatch limits than non-EDTO flights."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "60 minutes (OEI still air) — Standard EDTO threshold distance for twin-turbine Part 121 aeroplanes",
+            "10,000 ft — Standard cruise altitude assumed in the EDTO depressurisation Critical Fuel Scenario",
+            "15 minutes at 1,500 ft — Holding fuel allowance included at the EDTO alternate inside the Critical Fuel Scenario",
+            "ETP = (D × H) / (O + H) — Equal Time Point distance from departure (D = total distance, H = groundspeed home, O = groundspeed onward)",
+            "PNR = (E × O × H) / (O + H) — Point of No Return distance (E = safe endurance, O = GS out, H = GS home)"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Why is depressurisation at 10,000 ft with ALL engines running often the worst-case EDTO Critical Fuel Scenario for a jet? Because turbofan specific fuel consumption skyrockets at low altitude (dense air, low TAS), burning far more fuel per nautical mile than flying high on one engine.",
+            "Once airborne (after entering the EDTO segment), EDTO alternate dispatch planning minima no longer apply — in flight, an EDTO alternate only needs actual/forecast weather at or above normal landing minima.",
+            "Keep ETP and PNR completely distinct in an interview: ETP depends ONLY on distance and wind (groundspeeds) — never on fuel — whereas PNR depends directly on safe fuel endurance and groundspeeds."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Confusing Adequate vs Suitable (EDTO Alternate) — Adequate is physical infrastructure only; Suitable adds weather ≥ EDTO planning minima during the arrival window",
+            "Thinking ETP changes when you burn extra fuel — ETP is purely a time/distance/wind point and is unaffected by fuel on board; PNR is the fuel-dependent limit",
+            "Assuming OEI cruise is always the worst-case EDTO fuel burn — All-engine depressurisation at 10,000 ft is frequently the most fuel-critical case on modern jets",
+            "Applying EDTO dispatch alternate minima after crossing the EDTO entry point — Higher planning minima govern dispatch; normal landing minima govern in-flight monitoring"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Which scenario is frequently the most fuel-critical in a modern twin-jet's EDTO Critical Fuel calculation?",
+          "answer": "Rapid depressurisation requiring descent and cruise at 10,000 ft (all engines operating or OEI), because low-altitude turbofan fuel burn per nautical mile is dramatically higher.",
+          "distractors": [
+            "An engine failure at FL370 maintaining FL250 OEI cruise.",
+            "A single hydraulic system failure at FL390.",
+            "A 10-minute ATC vector at destination at normal cruise altitude."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "What is the key operational difference between an Equal Time Point (ETP) and a Point of No Return (PNR)?",
+          "answer": "ETP is the point of equal flying time to two aerodromes (depends only on distance and groundspeeds, not fuel); PNR is the furthest point from which the aircraft can safely return to departure with required reserves (depends on fuel endurance and groundspeeds).",
+          "distractors": [
+            "ETP applies only to piston aircraft and PNR applies only to jets.",
+            "ETP depends on fuel on board while PNR depends only on wind.",
+            "ETP and PNR are always the exact same geographic point."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: Why does a headwind shift the ETP FURTHER along track (closer to the destination)? A: With a headwind, returning home is fast (tailwind) and continuing onward is slow (headwind), so to make the time home equal the time onward, the ETP moves closer to the destination.",
+            "Q: What happens if your APU becomes inoperative before an EDTO 180 departure? A: The APU is an EDTO-significant system (backup electrical/bleed source); the operator's MEL will either prohibit EDTO dispatch, require APU to run continuously, or restrict the diversion time limit depending on aircraft certification."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Flying Perth–Singapore or Melbourne–Auckland under EDTO 120, your flight plan lists EDTO Entry Point (EEP), ETP, and EDTO Exit Point (EXP). Prior to the EEP, you verify both nominated EDTO alternates remain above landing minima and no EDTO-significant system faults have appeared. Crossing EEP with a degraded electrical system without verifying MEL/QRH compliance would violate your EDTO approval."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASR Part 121 MOS",
+          "chapter": "EDTO Operations & Fuel (Ch 4 & Ch 7)",
+          "note": "60-minute twin-turbine threshold, adequate vs EDTO alternates, Critical Fuel Scenario, and EDTO-significant systems. Accessed 2026-12-16."
+        },
+        {
+          "source": "CASA AC 121-07",
+          "section": "Extended Diversion Time Operations (EDTO)",
+          "note": "Guidance on EDTO dispatch minima, time-limited systems, and in-flight monitoring. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "P121-004",
+      "title": "MEL, CDL, DDG & Dispatch Defect Management",
+      "categoryId": "p121-edto-mel",
+      "level": "airline",
+      "estReadingMinutes": 8,
+      "tags": ["mel", "mmel", "cdl", "ddg", "dispatch", "part-121"],
+      "summary": "Navigating MMEL vs operator MEL, Categories A/B/C/D calendar-day counting, (O)/(M) procedures, CDL aerodynamic penalties, and the doors-closed dispatch boundary.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "MMEL (Master Minimum Equipment List) is produced by the aircraft manufacturer and approved by the state of design; an operator's MEL is tailored to the company's specific aircraft configuration and approved by CASA, and may NEVER be less restrictive than the MMEL.",
+            "MEL Rectification Interval Categories: Cat A = exact interval specified in the MEL remarks column; Cat B = 3 consecutive calendar days; Cat C = 10 consecutive calendar days; Cat D = 120 consecutive calendar days.",
+            "For Categories B, C, and D, the calendar-day clock starts at 00:01 UTC on the calendar day FOLLOWING the day the malfunction is recorded in the maintenance/tech log (the day of discovery is excluded).",
+            "MEL symbols: (O) = Operational procedure performed by flight crew before/during flight; (M) = Maintenance procedure performed by licensed engineering personnel prior to dispatch (unless explicitly authorised for trained crew in the MEL).",
+            "CDL (Configuration Deviation List) covers missing secondary external airframe/engine parts (e.g., flap track fairing, static wick, seal) and usually imposes explicit weight, fuel-burn, or performance penalties.",
+            "Dispatch boundary: The MEL governs legality ONLY up to commencement of flight (doors closed / movement under own power for the purpose of flight, per operator exposition). Once taxiing for take-off or airborne, defects are managed via QRH/ECAM/FCOM — NOT the MEL (though the MEL may inform continuation/diversion judgment)."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "3 consecutive calendar days — MEL Category B rectification interval (excluding day of discovery)",
+            "10 consecutive calendar days — MEL Category C rectification interval (excluding day of discovery)",
+            "120 consecutive calendar days — MEL Category D rectification interval (excluding day of discovery)",
+            "00:01 UTC next day — Start time of the rectification clock for MEL Categories B, C, and D"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Every time an MEL item is active on your aircraft, check FOUR things before pushback: (1) Is it still within its expiry date/time? (2) Have all (M) maintenance actions been signed off in the tech log? (3) Do you understand and brief all (O) operational procedures and placards? (4) Does it interact with weather, airspace (RVSM/RNP/LVO), EDTO, or performance (e.g., no Flex thrust, landing distance penalty)?",
+            "Multiple MEL items can compound! Two individually legal items (e.g., one pack inop + APU bleed inop) can together make the aircraft unairworthy or non-dispatchable — always check cumulative operational impact.",
+            "If a defect occurs on taxi-out before take-off, even though flight has 'commenced' legally, good airline airmanship is to stop, consult the MEL/engineering, and never take a fresh unknown defect into the air."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Counting the day of discovery in a Cat B/C/D interval — The clock starts at 00:01 UTC the following day (e.g., Cat B logged on 10 March expires at 23:59 UTC on 13 March)",
+            "Assuming an item NOT listed in the MEL is automatically okay to fly inoperative — If an item is not in the MEL (and not a purely non-essential passenger-convenience item), it MUST be serviceable for dispatch",
+            "Missing an (M) maintenance sign-off — Flight crew cannot dispatch on an MEL requiring an (M) action until engineering has completed and certified it in the tech log",
+            "Applying the MEL in flight — In flight you fly the QRH/ECAM/FCOM, not the MEL"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "A Category B MEL defect is recorded in the maintenance log at 14:00 UTC on 10 March. When does the rectification interval expire?",
+          "answer": "At 23:59 UTC on 13 March (3 consecutive calendar days starting at 00:01 UTC on 11 March, excluding the day of discovery).",
+          "distractors": [
+            "At 14:00 UTC on 13 March (exactly 72 hours from discovery).",
+            "At 23:59 UTC on 12 March (counting 10 March as Day 1).",
+            "At 00:01 UTC on 14 April (30 days from discovery)."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "What does a Configuration Deviation List (CDL) cover compared to an MEL?",
+          "answer": "Missing secondary external airframe/engine parts (such as fairings, seals, or static wicks), typically with defined weight, drag/fuel, or performance penalties.",
+          "distractors": [
+            "Inoperative flight-deck avionics and navigation systems only.",
+            "Temporary reductions in cabin crew minimum complement.",
+            "Exemptions from CASA Flight and Duty Time limits."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: What is your process if an amber ECAM/EICAS message appears during pushback or taxi-out? A: Stop the aircraft safely, run the QRH/ECAM to identify the exact system fault, then consult the MEL and maintenance/dispatch before deciding whether to return to the bay or continue — never rush a take-off with an unresolved defect.",
+            "Q: Can an operator's MEL ever allow dispatch when the manufacturer's MMEL prohibits it? A: Never. The operator's MEL can be MORE restrictive than the MMEL, never less restrictive."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Pre-flighting for a wet-runway departure into a short regional runway, the tech log shows one thrust reverser locked out under a Cat C MEL with both (M) and (O) procedures. Engineering signed the (M) deactivation, but you also check the (O) performance section: Flex thrust is prohibited on wet runways and your landing distance penalty applies at destination. You recompute both take-off and LDTA before accepting the aircraft."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "CASR Part 91 / Part 121 MOS",
+          "section": "MEL & Permissible Unserviceabilities",
+          "note": "Operator MEL approval, MMEL hierarchy, rectification Categories A/B/C/D (00:01 UTC counting), (O)/(M) procedures, and CDL penalties. Accessed 2026-12-16."
+        }
+      ]
+    }
+  ]
+}

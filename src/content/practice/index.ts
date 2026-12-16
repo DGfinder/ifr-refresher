@@ -1,4 +1,5 @@
 import type { Section, Module, Category, ContentBlock } from "@/content/model/section";
+import { airlineTransitionSections } from "@/content/registry/sections";
 import generated from "./items.generated.json";
 
 export type PracticeItemKind =
@@ -105,3 +106,13 @@ function toSections(items: PracticeItem[]): Section[] {
 }
 
 export const practiceSections: Section[] = toSections(practiceItems);
+
+/**
+ * Full practice corpus combining the source IFR Cheat Sheet baseline with
+ * Stage 3 Airline Transition sections (Performance Class A, Part 121/135
+ * Fuel/EDTO/MEL, Jet High-Altitude Ops, and Multi-Crew CRM/TEM).
+ */
+export const allPracticeSections: Section[] = [
+  ...practiceSections,
+  ...airlineTransitionSections,
+];

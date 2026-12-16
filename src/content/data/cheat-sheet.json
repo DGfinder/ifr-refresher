@@ -2529,7 +2529,7 @@
           "type": "numbers",
           "content": [
             "POB — Persons On Board: required in Class G taxi calls and Class D/C taxi calls for IFR flights other than air transport operations",
-            "SAR 1800 815 257 — SAR phone number for cancelling SARWATCH after landing at Class G aerodrome"
+            "CENSAR 1800 814 931 — Airservices CENSAR phone number for cancelling SARWATCH/SARTIME after landing at a Class G aerodrome (AMSA JRCC emergency SAR is 1800 815 257)"
           ]
         },
         {
@@ -2537,7 +2537,7 @@
           "content": [
             "Omitting POB from the Class G taxi call — required for IFR flights other than air transport operations.",
             "Using a departure report format in ADS-B coverage when radio contact was not established on the ground — a different format is required, stating 'Airborne [aerodrome] [time]' to initiate SARWATCH.",
-            "Forgetting to cancel SARWATCH after landing at an uncontrolled aerodrome — call the FISO, ATC, or phone SAR 1800 815 257.",
+            "Forgetting to cancel SARWATCH after landing at an uncontrolled aerodrome — notify ATC/ATS on frequency or phone Airservices CENSAR on 1800 814 931 (not the AMSA JRCC emergency number 1800 815 257).",
             "Confusing Class D and Class C airborne report formats — Class C requires heading/turning info when assigned; Class D reports are simpler departure reports."
           ]
         },
@@ -2584,7 +2584,7 @@
         {
           "type": "qa",
           "question": "How do you cancel a SARWATCH after landing at a Class G aerodrome?",
-          "answer": "Call the FISO, ATC, or phone SAR on 1800 815 257.",
+          "answer": "Notify ATC/ATS on frequency or phone Airservices CENSAR on 1800 814 931.",
           "distractors": [
             "Broadcast 'Cancel SARWATCH' on area frequency — no phone call required.",
             "Call the nearest Class D tower on the published frequency.",

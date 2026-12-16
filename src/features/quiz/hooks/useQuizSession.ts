@@ -24,7 +24,7 @@ import {
   addQuizResult,
   migrateQuizHistoryAgainst,
 } from "@/features/quiz/storage/quizHistoryStore";
-import { useDrill } from "@/features/drill";
+import { buildDrillQuestions, filterDrillQuestions } from "@/features/drill";
 
 interface UseQuizSessionOptions {
   sections: Section[];
@@ -76,7 +76,11 @@ export function useQuizSession({
   sections,
   programId,
 }: UseQuizSessionOptions): UseQuizSessionReturn {
-  const { filteredQuestions: drillQuestions, allQuestions } = useDrill(sections, { programId });
+  const allQuestions = useMemo(() => buildDrillQuestions(sections), [sections]);
+  const drillQuestions = useMemo(
+    () => filterDrillQuestions(allQuestions, { programId }),
+    [allQuestions, programId],
+  );
 
   // Migrate any old-format question ids in persisted quiz history against the
   // current question list. Idempotent — re-runs are no-ops.

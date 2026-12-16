@@ -1,5 +1,7 @@
 import type { Section, ContentBlock } from "@/content/model/section";
-import type { DrillQuestion, QuestionSourceKind } from "@/features/drill/model/types";
+import type { DrillFilter, DrillQuestion, QuestionSourceKind } from "@/features/drill/model/types";
+import type { ProgramId } from "@/features/programs";
+import { getProgramById } from "@/features/programs";
 import { questionIdFor } from "@/features/drill/model/questionIds";
 
 /**
@@ -168,11 +170,17 @@ function processBlock(
       for (const item of block.content) {
         const parsed = splitEmDash(item);
         if (!parsed) continue; // skip items without separator
+        // Recall the aviation number/limit from its operational condition,
+        // not the other way around ("Final reserve fuel, IFR ≤ 5,700 kg" -> "45 minutes").
+        const prompt =
+          parsed.back.length > 0
+            ? parsed.back.charAt(0).toUpperCase() + parsed.back.slice(1)
+            : parsed.back;
         questions.push({
           ...baseInfo,
-          id: mintId(seenIds, section.sectionId, module.id, kind, parsed.front),
-          prompt: parsed.front,
-          answer: parsed.back,
+          id: mintId(seenIds, section.sectionId, module.id, kind, prompt),
+          prompt,
+          answer: parsed.front,
           kind,
           tags: [...(module.tags || []), kind],
         });
@@ -210,4 +218,60 @@ export function getModuleContext(
     }
   }
   return [];
+}
+
+export interface FilterDrillQuestionsOptions {
+  sectionId?: string | null | undefined;
+  moduleId?: string | null | undefined;
+  filter?: DrillFilter | undefined;
+  programId?: ProgramId | undefined;
+}
+
+/**
+ * Pure filter for drill/quiz question pools so consumers like Quiz can select
+ * questions without mounting IndexedDB-backed drill state hooks.
+ */
+export function filterDrillQuestions(
+  allQuestions: DrillQuestion[],
+  options: FilterDrillQuestionsOptions = {},
+): DrillQuestion[] {
+  const { sectionId, moduleId, filter, programId } = options;
+  let questions = allQuestions;
+
+  const program = programId ? getProgramById(programId) : undefined;
+
+  if (sectionId) {
+    questions = questions.filter((q) => q.sectionId === sectionId);
+  }
+
+  if (moduleId) {
+    questions = questions.filter((q) => q.moduleId === moduleId);
+  }
+
+  const mergedFilter: DrillFilter = {
+    ...program?.filter,
+    ...filter,
+  };
+
+  if (mergedFilter.sectionIds && mergedFilter.sectionIds.length > 0) {
+    questions = questions.filter((q) => mergedFilter.sectionIds!.includes(q.sectionId));
+  }
+
+  if (mergedFilter.kinds && mergedFilter.kinds.length > 0) {
+    questions = questions.filter((q) => mergedFilter.kinds!.includes(q.kind));
+  }
+
+  if (mergedFilter.tags && mergedFilter.tags.length > 0) {
+    questions = questions.filter((q) =>
+      q.tags?.some((tag) => mergedFilter.tags!.includes(tag)),
+    );
+  }
+
+  if (mergedFilter.levels && mergedFilter.levels.length > 0) {
+    questions = questions.filter((q) =>
+      q.level && mergedFilter.levels!.includes(q.level),
+    );
+  }
+
+  return questions;
 }

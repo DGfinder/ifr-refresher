@@ -1,0 +1,391 @@
+{
+  "version": "1.0",
+  "sectionId": "jet-high-altitude-ops",
+  "sectionTitle": "Jet & High-Altitude Airline Operations",
+  "sectionDescription": "Swept-wing transonic aerodynamics, jet energy management and stabilised approaches, RVSM/SLOP airspace, PBN/RNP AR, Low Visibility Operations, and flight-deck alerting.",
+  "categories": [
+    {
+      "id": "jet-aero-energy",
+      "title": "Swept-Wing Aero & Energy Management",
+      "description": "Coffin corner, Mach/IAS crossover, upset recovery, 3:1 descent planning, CDFA, and stabilised approach gates.",
+      "moduleIds": ["JET-001", "JET-002"]
+    },
+    {
+      "id": "jet-airspace-lvo",
+      "title": "RVSM, PBN / LVO & Flight-Deck Alerting",
+      "description": "RVSM tolerances, SLOP, RNP AR, cold-temperature Baro-VNAV, CAT II/III LVO, TCAS RA, EGPWS, and windshear escape.",
+      "moduleIds": ["JET-003", "JET-004"]
+    }
+  ],
+  "modules": [
+    {
+      "id": "JET-001",
+      "title": "Swept-Wing & High-Altitude Aerodynamics",
+      "categoryId": "jet-aero-energy",
+      "level": "airline",
+      "estReadingMinutes": 9,
+      "tags": ["swept-wing", "coffin-corner", "mach-tuck", "dutch-roll", "upset-recovery", "jet"],
+      "summary": "Why swept-wing jets behave differently at FL350+: Mach/IAS crossover, low- vs high-speed buffet (coffin corner), Mach tuck, Dutch roll, and high-altitude stall recovery.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "Wing sweep delays the onset of transonic shockwaves (raising Critical Mach, Mcrit) because only the airflow component perpendicular to the leading edge governs local acceleration over the aerofoil.",
+            "In a constant-IAS climb, TAS and Mach number increase with altitude (lower air density and lower speed of sound in colder air) until reaching the Crossover Altitude (typically FL260–FL310), where crews transition from climbing/descending at constant IAS to constant Mach (and reverse on descent).",
+            "At high altitude, the low-speed stall/buffet boundary (higher IAS due to compressibility effects) converges with the high-speed Mach buffet boundary (MMO) — creating the 'Coffin Corner' (aerodynamic ceiling) where stalling and overspeeding are separated by a narrow speed band.",
+            "Airlines limit cruise altitude to preserve at least a 1.3g manoeuvring buffet margin (equivalent to a 40° bank angle before initial buffet onset).",
+            "Mach Tuck: As shockwaves move aft past Mcrit, the centre of pressure shifts aft and downwash over the tailplane changes, producing a nose-down pitching tendency countered automatically by a Mach Trim system.",
+            "Dutch Roll: Swept wings exhibit strong dihedral/lateral stability relative to directional stability, coupling yaw and roll into an out-of-phase oscillation damped by the Yaw Damper.",
+            "High-altitude stall recovery priority: Immediately REDUCE ANGLE OF ATTACK (push nose down — unload!) before applying roll or excessive bank, and recognise that full thrust alone will NOT fly a jet out of a high-altitude stall because thrust margin is minimal at FL350+."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "1.3g (40° bank) — Minimum manoeuvring buffet margin typically protected when selecting airline optimum/maximum cruise altitude",
+            "FL260–FL310 — Typical jet IAS/Mach crossover altitude band during climb and descent",
+            "1 / cos(bank angle) — Load factor formula explaining why steep banks at high altitude sharply raise stall/buffet speed"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "At FL390, true airspeed is ~450 kt while indicated airspeed may be only ~240 kt — a gentle-feeling pitch input produces massive vertical speed changes, and aerodynamic damping is much weaker than at sea level.",
+            "If you encounter severe turbulence at high altitude, disconnect autothrust if hunting, fly turbulence penetration speed/Mach, maintain wings-level attitude rather than chasing altitude, and request a lower flight level if buffet margins tighten.",
+            "Never pull back to hold altitude during a high-altitude speed decay (e.g., autothrust failure or mountain wave): once behind the back side of the power curve at FL380, the ONLY way to recover airspeed is to pitch down and trade altitude for energy."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Trying to recover from a high-altitude stall with thrust while holding altitude — At FL350+ excess thrust is tiny; you MUST unload pitch (reduce AoA) and sacrifice altitude to recover",
+            "Using ailerons aggressively at high AoA near stall — Down-going aileron increases local AoA on the already stalled wingtip (especially on swept wings) and can worsen wing drop; unload pitch first, then level wings",
+            "Forgetting that IAS stall speed rises slightly at very high altitude due to Mach/compressibility effects — Low-speed buffet speed is NOT a fixed IAS all the way up to FL410",
+            "Confusing Mach Tuck with a nose-up pitch — Aft shift of the centre of pressure creates a NOSE-DOWN pitch tendency"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "What is the primary cause of Mach Tuck in a swept-wing jet approaching MMO?",
+          "answer": "Transonic shockwaves form and move aft across the wing, shifting the centre of pressure rearward and reducing downwash on the tailplane, creating a nose-down pitching moment.",
+          "distractors": [
+            "Forward shift of the centre of pressure causing an uncommanded nose-up pitch.",
+            "Loss of rudder effectiveness due to yaw damper disengagement.",
+            "Engine compressor stall caused by cold tropopause air."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "What bank angle corresponds to the standard 1.3g high-altitude buffet margin?",
+          "answer": "Approximately 40° of bank (since 1 / cos 40° ≈ 1.305g).",
+          "distractors": [
+            "60° of bank (which is 2.0g).",
+            "15° of bank (which is 1.04g).",
+            "30° of bank (which is 1.15g)."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: Why do swept wings tend to stall at the wingtips first, and how do manufacturers mitigate it? A: Spanwise outward airflow thickens the boundary layer at the tips, causing tip stall and a dangerous pitch-up (since tips are behind the CG). Designers use washout, wing fences/vortex generators, leading-edge slats, and stick pushers to ensure the root stalls first.",
+            "Q: What happens to IAS if you climb at a constant Mach number? A: IAS decreases with altitude because air density falls faster than the speed of sound (and above the tropopause temperature is constant, so TAS stays constant while IAS drops)."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Cruising at FL390 near maximum weight, a sudden +15°C ISA temperature jump and mountain-wave downdraft decays airspeed toward the top of the amber low-speed band. Rather than pulling back to fight for FL390, you set MCT, request an immediate descent to FL350, and gently pitch down to protect AoA and restore full 1.3g buffet margin."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "ICAO Doc 10011 / CASA CAAP / UPRT",
+          "section": "High-Altitude Aerodynamics & Upset Prevention and Recovery Training",
+          "note": "Swept-wing aerodynamics, Coffin Corner, 1.3g buffet margin, Mach tuck, Dutch roll, and AoA-first stall recovery. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "JET-002",
+      "title": "Jet Energy Management, CDFA & Stabilised Approaches",
+      "categoryId": "jet-aero-energy",
+      "level": "airline",
+      "estReadingMinutes": 8,
+      "tags": ["energy-management", "descent", "cdfa", "stabilised-approach", "jet"],
+      "summary": "Why slick jets cannot easily go down and slow down at once: 3:1 descent math, deceleration allowances, CDFA vs dive-and-drive, and mandatory stabilised approach gates.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "3:1 Idle-Descent Rule: Distance required (NM) ≈ Altitude to lose (thousands of feet) × 3, adjusted for wind (add ~1 NM per 10 kt tailwind; subtract ~1 NM per 10 kt headwind) plus deceleration allowance.",
+            "Deceleration allowance: A clean jet needs roughly 1 NM per 10 kt of speed reduction in level flight (or ~2 NM per 10 kt while continuing a 3° descent) — e.g., slowing from 300 kt to 250 kt at 10,000 ft takes ~5 NM level.",
+            "CDFA (Continuous Descent Final Approach): Fly non-precision (2D) approaches on a constant vertical path (~3°) from FAF to landing or missed approach without levelling off at MDA — adding a small company-approved height additive (DDA, typically +50 ft) so a go-around initiated at DDA never dips below MDA.",
+            "Standard Airline Stabilised Approach Gates: Fully stabilised by 1,000 ft AAL in IMC (and 500 ft AAL in VMC) — on correct lateral and vertical flight path, in landing configuration, speed within target range (typically VREF to VREF +10/+15 kt), sink rate ≤1,000 fpm, spooled thrust (not idle), and all briefings/checklists complete.",
+            "If NOT stabilised at the gate (or if stability is lost below the gate), a GO-AROUND is mandatory — no 'we'll catch it by 300 ft' bargaining."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "3 NM per 1,000 ft — Baseline 3° idle-descent distance rule for transport jets",
+            "1 NM per 10 kt (level) — Approximate deceleration distance required for a clean jet in level flight",
+            "5 × GS (fpm) — Approximate rate of descent needed to hold a 3° glidepath (e.g., 140 kt GS → 700 fpm)",
+            "1,000 ft AAL (IMC) / 500 ft AAL (VMC) — Standard airline stabilised approach gate heights",
+            "≤ 1,000 fpm — Maximum stabilised sink rate on final approach (unless briefed for steep approach)"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Unlike a piston/turboprop where pulling power creates instant propeller drag, a clean turbofan jet at flight idle has a glide ratio near 17:1–20:1. Being 2,000 ft high and 30 kt fast at 15 NM means you have ~9 NM of excess energy that speedbrakes alone may not shed without an early gear/flap strategy or asking ATC for track miles.",
+            "High-energy / low-drag traps happen most often on ATC shortcut vectors ('direct to final, 8 NM'). Ask early for track miles or slow down early while you still have room.",
+            "Spool-up time matters: turbofans take 5–8 seconds to accelerate from flight idle to go-around thrust. Landing with thrust stabilised above idle ensures instant energy if a late go-around is called."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Forgetting deceleration distance in Top of Descent math — Losing 30,000 ft takes 90 NM PLUS ~10–15 NM to slow from 300 kt to 250 kt and then to approach/flap speeds",
+            "Diving to MDA and flying level ('dive and drive') — Increases CFIT risk and destabilises the visual transition; airlines mandate CDFA with a Derived Decision Altitude (DDA)",
+            "Continuing an unstabilised approach below 1,000 ft IMC / 500 ft VMC — Unstabilised approaches are the single largest precursor to runway excursions; call 'GO AROUND' without hesitation",
+            "Using speedbrakes with high flap settings — Most jets prohibit or limit speedbrake use beyond intermediate flap settings (check type FCOM)"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "You are descending in a jet at 140 kt groundspeed on a 3° glidepath. What approximate rate of descent maintains the path?",
+          "answer": "700 fpm (approximately 5 × groundspeed in knots).",
+          "distractors": [
+            "1,400 fpm (10 × groundspeed in knots).",
+            "420 fpm (3 × groundspeed in knots).",
+            "1,000 fpm regardless of groundspeed."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Why do airline SOPs add a small Derived Decision Altitude (DDA, e.g. +50 ft) to MDA when flying a 2D approach as a CDFA?",
+          "answer": "So that initiating a missed approach at the DDA accounts for aircraft inertia and spool-up without descending below the statutory MDA.",
+          "distractors": [
+            "To convert a 2D approach legally into a CAT II precision approach.",
+            "To compensate for using Area QNH instead of local QNH.",
+            "To eliminate the requirement to check visibility minima."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: You are at FL360 with a 60 kt tailwind and need to cross a STAR fix at 10,000 ft and 250 kt (current cruise 300 kt IAS). Roughly how far before the fix do you start down? A: 26,000 ft × 3 = 78 NM + 6 NM for 60 kt tailwind + ~5 NM to decelerate 300→250 kt ≈ 89–90 NM prior to the fix.",
+            "Q: ATC gives you a tight shortcut onto final and you are high and fast at 6 NM. What are your options? A: Immediately assess whether early gear/flaps + speedbrake will guarantee full stability by 1,000 ft IMC / 500 ft VMC. If not, refuse the shortcut ('unable direct, request track miles / vectors for descent') or execute a clean go-around at the gate."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Vectored onto ILS RWY 16 at Melbourne with a surprise 15 kt tailwind at 2,500 ft, you are still 20 kt fast and descending at 1,300 fpm passing 1,100 ft AAL in IMC. As PM calls '1,000 ft — unstable, speed and sink rate', PF immediately calls 'Go-around, flaps, TOGA' — demonstrating disciplined airline energy management."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "AIP Australia",
+          "section": "ENR 1.5 (CDFA)",
+          "note": "Continuous Descent Final Approach technique and MDA/DDA protection. Accessed 2026-12-16."
+        },
+        {
+          "source": "CASA / Flight Safety Foundation ALAR",
+          "section": "Stabilised Approach Criteria",
+          "note": "1,000 ft IMC / 500 ft VMC stabilised gates, sink rate ≤1,000 fpm, and mandatory go-around policy. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "JET-003",
+      "title": "RVSM, SLOP & Oceanic / Remote Airspace",
+      "categoryId": "jet-airspace-lvo",
+      "level": "airline",
+      "estReadingMinutes": 8,
+      "tags": ["rvsm", "slop", "oceanic", "altimetry", "fl290", "fl410"],
+      "summary": "Operating between FL290 and FL410: RVSM minimum equipment, ground/in-flight altimeter tolerances, 300 ft AAD reporting, SLOP lateral offsets, and contingency procedures.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "RVSM (Reduced Vertical Separation Minimum) reduces vertical separation from 2,000 ft to 1,000 ft between FL290 and FL410 inclusive (below FL290 separation is already 1,000 ft; above FL410 it reverts to 2,000 ft).",
+            "Minimum RVSM equipment required for entry: (1) Two independent primary altitude measurement systems, (2) One altitude-alerting system, (3) One automatic altitude-control system (autopilot with altitude hold), and (4) One SSR Mode C/S altitude-reporting transponder.",
+            "Pre-flight ground altimeter check: Both primary altimeters must read within ±75 ft of known airfield elevation (and agree within type AFM limits).",
+            "In-flight RVSM cross-check: Compare primary altimeters at least hourly; difference must not exceed ±200 ft (check AFM/SOP — tighter limits apply on some types).",
+            "Assigned Altitude Deviation (AAD): Notify ATC immediately if the aircraft deviates by ≥300 ft from cleared level, or if any required RVSM equipment fails or severe turbulence prevents maintaining cleared level ('UNABLE RVSM DUE EQUIPMENT / TURBULENCE').",
+            "SLOP (Strategic Lateral Offset Procedures): In designated oceanic/remote continental airspace, crews may offset 0 NM (centreline) or right of track up to 2 NM in 0.1 NM increments (micro-offsets, or 1 / 2 NM on older FMS) to mitigate wake turbulence and GPS precision collision risk — NEVER offset left of track."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "FL290 to FL410 inclusive — RVSM vertical band (1,000 ft vertical separation)",
+            "±75 ft — Maximum pre-flight ground altimeter error vs known aerodrome elevation for RVSM",
+            "±200 ft — Maximum permitted in-flight discrepancy between the two primary altimeters in RVSM",
+            "≥ 300 ft — Assigned Altitude Deviation (AAD) requiring immediate ATC notification in RVSM",
+            "0 to 2.0 NM RIGHT (0.1 NM increments) — Permitted Strategic Lateral Offset Procedure (SLOP) range"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Because modern GPS/RNAV keeps aircraft within metres of exact airway centrelines, opposite-direction traffic separated by 1,000 ft flies directly over/under each other; SLOP offsets right of track reduce collision probability during a level bust and escape wake turbulence from traffic 1,000 ft above.",
+            "When climbing or descending in RVSM airspace, limit vertical speed to 500–1,000 fpm in the last 1,000 ft before level-off to prevent nuisance TCAS RAs against traffic 1,000 ft away.",
+            "In oceanic/remote airspace without comms, if forced to deviate from cleared level (e.g., depressurisation or engine failure), standard ICAO weather/contingency offset turns 90° (or 45°/30° per current ICAO Doc 4444 contingency procedure — 5 NM right of track) off the airway before descending through occupied flight levels, turns on all exterior lights, and broadcasts on 121.5 MHz / 123.45 MHz."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Saying vertical separation below FL290 is 2,000 ft — Below FL290 it is ALREADY 1,000 ft; RVSM reduces FL290–FL410 from 2,000 ft to 1,000 ft, and above FL410 it returns to 2,000 ft",
+            "Offsetting LEFT for SLOP — SLOP is ONLY centreline or RIGHT of track (up to 2 NM), never left",
+            "Staying silent after an autopilot failure inside RVSM — Loss of autopilot altitude-hold invalidates RVSM minimum equipment; notify ATC immediately ('UNABLE RVSM DUE EQUIPMENT')",
+            "Climbing at 3,000 fpm into a level-off in RVSM — High vertical closure rate triggers unnecessary TCAS RAs against aircraft 1,000 ft above/below"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Which four equipment items are mandatory to enter RVSM airspace (FL290–FL410)?",
+          "answer": "Two independent primary altimetry systems, one altitude-alerting system, one autopilot with altitude hold, and one altitude-reporting Mode C/S transponder.",
+          "distractors": [
+            "Dual ILS receivers, dual HF radios, TCAS II, and weather radar.",
+            "Three inertial reference units, dual autopilots, and ADS-C.",
+            "One primary altimeter, one standby altimeter, and a flight director."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "In designated oceanic/remote airspace, which directions and distances are permitted under Strategic Lateral Offset Procedures (SLOP)?",
+          "answer": "Centreline (0 NM) or RIGHT of track up to 2 NM (in 0.1 NM increments where aircraft capability allows; never left of track).",
+          "distractors": [
+            "Up to 2 NM either LEFT or RIGHT of track at pilot discretion.",
+            "Up to 5 NM LEFT of track to clear opposite-direction traffic.",
+            "Up to 10 NM RIGHT of track only after ATC clearance."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: Your only serviceable autopilot fails at FL370 in RVSM airspace. What do you do? A: Hand-fly accurately to maintain FL370, advise ATC immediately 'UNABLE RVSM DUE EQUIPMENT', and request either 2,000 ft vertical separation or descent below FL290.",
+            "Q: Why must you avoid high vertical rates in the last 1,000 ft approaching a cleared flight level in RVSM? A: TCAS II calculates tau (time to co-altitude); closure rates >1,500 fpm with traffic 1,000 ft away can trigger a nuisance Resolution Advisory (RA) even when both aircraft are complying with ATC clearances."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Crossing the Great Australian Bight at FL360 in RVSM, your hourly altimeter cross-check shows Capt 36,000 ft and FO 36,240 ft (240 ft split, exceeding the 200 ft RVSM tolerance). You cross-check against the standby altimeter to identify the healthy system, advise Melbourne Centre 'UNABLE RVSM DUE EQUIPMENT', and coordinate 2,000 ft separation or descent below FL290."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "AIP Australia",
+          "section": "ENR 1.1 & ENR 1.7 (RVSM & SLOP)",
+          "note": "RVSM FL290–FL410 band, minimum equipment, ±75 ft/±200 ft/≥300 ft tolerances, and SLOP procedures. Accessed 2026-12-16."
+        },
+        {
+          "source": "CASA AC 91-20",
+          "section": "Reduced Vertical Separation Minimum (RVSM)",
+          "note": "Australian RVSM airworthiness, operational approval, and height-keeping monitoring. Accessed 2026-12-16."
+        }
+      ]
+    },
+    {
+      "id": "JET-004",
+      "title": "PBN / RNP AR, Low Visibility Operations & Flight-Deck Alerting",
+      "categoryId": "jet-airspace-lvo",
+      "level": "airline",
+      "estReadingMinutes": 9,
+      "tags": ["rnp-ar", "baro-vnav", "lvo", "cat-iii", "tcas", "egpws", "windshear"],
+      "summary": "Airline precision navigation and safety nets: RNP AR and cold-temperature Baro-VNAV, CAT II/III Low Visibility Operations and controlling RVR, plus TCAS RA, EGPWS, and windshear escape.",
+      "content": [
+        {
+          "type": "law",
+          "content": [
+            "RNP vs RNAV: RNP (Required Navigation Performance) requires on-board performance monitoring and alerting (e.g., RNP 1 = 95% containment within ±1 NM). RNP AR (Authorisation Required) uses tighter containment down to RNP 0.3–0.1 NM and RF (Radius-to-Fix) curved legs, requiring specific aircraft certification, CASA operational approval, and crew training.",
+            "Cold-Temperature Baro-VNAV: Because Baro-VNAV computes its vertical glidepath from barometric altitude, temperatures colder than ISA make true altitude LOWER than indicated — steepening/flattening risk causes an actual glidepath SHALLOWER than 3° and closer to terrain. Every Baro-VNAV chart publishes a minimum temperature limit below which Baro-VNAV is prohibited (unless temperature-compensated or using SBAS LPV).",
+            "Low Visibility Operations (LVO): CAT I = DH ≥200 ft, RVR ≥550 m (or 800 m vis); CAT II = DH <200 ft down to 100 ft, RVR ≥300 m; CAT III = DH <100 ft (or no DH) and RVR <300 m (down to 75 m or 0 m depending on fail-passive vs fail-operational autoland approval).",
+            "Controlling RVR for LVO: Touchdown Zone (TDZ) RVR is ALWAYS controlling; Midpoint (MID) and Stop-End (ROLLOUT) RVR are controlling when required for the specific LVO category/RVR band (typically below 550 m / CAT II–III per AIP/company LVO exposition).",
+            "TCAS II Resolution Advisory (RA): Flight crew MUST follow a TCAS RA promptly and accurately — even if it directly contradicts an ATC clearance — and report 'TCAS RA' to ATC (and 'Clear of Conflict, returning to...' once clear).",
+            "EGPWS / TAWS Warning ('PULL UP') & Windshear Escape: Immediate full-thrust, maximum-climb-attitude memory manoeuvre — never delay to verify terrain visually in IMC."
+          ]
+        },
+        {
+          "type": "numbers",
+          "content": [
+            "RNP 0.3 to 0.1 NM — Typical lateral navigation accuracy for RNP AR approaches with RF curved legs",
+            "DH ≥200 ft / RVR ≥550 m — Standard ILS CAT I minima",
+            "DH 100–199 ft / RVR ≥300 m — Standard ILS CAT II minima",
+            "DH <100 ft (or No DH) / RVR <300 m — Standard ILS CAT III minima",
+            "5 seconds (initial) / 2.5 seconds (reversal) — Target pilot response time to a TCAS II Resolution Advisory"
+          ]
+        },
+        {
+          "type": "ops_context",
+          "content": [
+            "Fail-Passive vs Fail-Operational autoland: A fail-passive system (typically dual-channel autopilot, CAT IIIA with DH ≥50 ft) disconnects without significant out-of-trim manoeuvre on a single failure, requiring the pilot to take over or go around; a fail-operational system (triple-channel / HUD redundancy, CAT IIIB no-DH capable) continues the flare and rollout automatically after a single failure.",
+            "On an RNP AR approach, you must verify RNP value, Dual GNSS/FMS/IRS status, valid cold-temperature check, and fly with Flight Director/Autopilot coupled — if an 'UNABLE RNP' alert triggers, execute the missed approach immediately.",
+            "On a TCAS RA: disconnect autopilot (unless equipped with certified TCAS AP/FD mode), follow the pitch guidance smoothly (avoid abrupt g-loads), and ignore ATC vertical commands that conflict with the RA until 'Clear of Conflict'."
+          ]
+        },
+        {
+          "type": "traps",
+          "content": [
+            "Obeying an ATC clearance over a TCAS II RA — TCAS RA ALWAYS takes precedence over ATC vertical clearances; pilots have died following ATC against an RA (Überlingen lesson)",
+            "Flying a Baro-VNAV approach below the charted minimum temperature — True glidepath is lower than 3° in extreme cold, eroding obstacle clearance",
+            "Assuming Midpoint/Rollout RVR can be ignored on a CAT II/III approach — TDZ is always controlling, and MID/ROLLOUT become controlling under LVO minima",
+            "Confusing Reactive vs Predictive Windshear — Predictive windshear uses forward-looking weather radar to warn BEFORE entry (allowing early go-around/avoidance); reactive windshear triggers only AFTER you are already inside the shear"
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "In flight, ATC instructs you to climb to FL310 at the exact moment TCAS II issues a 'DESCEND, DESCEND' Resolution Advisory. What must you do?",
+          "answer": "Immediately follow the TCAS II 'DESCEND' Resolution Advisory and notify ATC 'TCAS RA' — a TCAS RA always takes precedence over an ATC clearance.",
+          "distractors": [
+            "Follow ATC's climb clearance because ATC has radar separation authority.",
+            "Maintain current level until ATC resolves the conflict.",
+            "Switch TCAS to TA-Only mode and follow ATC."
+          ]
+        },
+        {
+          "type": "qa",
+          "question": "Why does an RNP APCH (LNAV/VNAV) chart using Baro-VNAV publish a minimum temperature limit?",
+          "answer": "In temperatures colder than ISA, true altitude is lower than indicated altitude, making the barometric glidepath shallower and reducing vertical obstacle clearance.",
+          "distractors": [
+            "Because GPS satellites cannot compute vertical guidance below freezing.",
+            "Because cold air makes the barometric glidepath steeper and exceeds aircraft pitch limits.",
+            "Because pitot heat is automatically disabled during LNAV/VNAV approaches."
+          ]
+        },
+        {
+          "type": "airline_questions",
+          "content": [
+            "Q: What is the difference between a Fail-Passive and a Fail-Operational autoland system? A: Fail-Passive disconnects cleanly with no significant out-of-trim force upon a single failure (pilot must take over or go around, so a DH ≥50 ft applies). Fail-Operational retains full automatic landing, flare, and rollout capability after a single failure, enabling CAT III operations with very low or no DH.",
+            "Q: What are the three core requirements for any Low Visibility Operation (CAT II/III)? A: Approved aircraft & equipment (maintained to LVO standard), approved/trained & current flight crew, and an LVO-capable aerodrome with Low Visibility Procedures (LVP) officially in force (protecting ILS sensitive areas)."
+          ]
+        },
+        {
+          "type": "scenario",
+          "content": [
+            "Approaching Melbourne RWY 16 in dense fog with LVP in force, ATIS gives RVR TDZ 350 m / MID 250 m / ROLLOUT 200 m. You are briefed for a CAT II approach (minima 300 m TDZ / 125 m MID / 75 m ROLLOUT per operator LVO chart). Passing 1,200 ft (prior to the 1,000 ft approach ban), ATC reports TDZ RVR drops to 250 m: you immediately discontinue / go around because TDZ RVR is below your CAT II controlling minimum (unless qualified and briefed for CAT III)."
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "source": "AIP Australia",
+          "section": "ENR 1.5 & AD 1.1 (PBN, LVO, TCAS)",
+          "note": "RNP AR, Baro-VNAV cold-temperature limits, CAT I/II/III LVO minima, controlling RVR, and mandatory TCAS RA compliance. Accessed 2026-12-16."
+        },
+        {
+          "source": "CASR Part 121 MOS / ICAO Doc 9613",
+          "section": "PBN Manual & LVO Operational Approvals",
+          "note": "Fail-passive vs fail-operational autoland and RNP AR requirements. Accessed 2026-12-16."
+        }
+      ]
+    }
+  ]
+}

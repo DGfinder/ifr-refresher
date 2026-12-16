@@ -14,8 +14,8 @@ describe("normalisePhrase", () => {
     expect(normalisePhrase("hello    world")).toBe("hello world");
   });
 
-  it("strips punctuation", () => {
-    expect(normalisePhrase("Lima, Echo, Foxtrot.")).toBe("lima echo foxtrot decimal");
+  it("strips punctuation without turning sentence full stops into decimal", () => {
+    expect(normalisePhrase("Lima, Echo, Foxtrot.")).toBe("lima echo foxtrot");
     expect(normalisePhrase("Roger!")).toBe("roger");
     expect(normalisePhrase("Climb? Climb!")).toBe("climb climb");
   });
@@ -48,6 +48,14 @@ describe("normalisePhrase", () => {
 
   it("collapses hyphens (PAN-PAN → PAN PAN)", () => {
     expect(normalisePhrase("PAN-PAN")).toBe("pan pan");
+  });
+
+  it("recovers common Web Speech 'in sight' welds for visual-approach calls", () => {
+    expect(normalisePhrase("airfield insights")).toBe("airfield in sight");
+    expect(normalisePhrase("field insight request visual approach")).toBe(
+      "field in sight request visual approach",
+    );
+    expect(normalisePhrase("airport in sites")).toBe("airport in sight");
   });
 
   it("is idempotent — running twice yields the same result", () => {
@@ -258,6 +266,38 @@ describe("evaluateSpokenCall — Web Speech near-miss handling", () => {
       "Next waypoint + ETA",
     ]);
   });
+
+  it("scores observed 'airfield insights' visual-request transcript as field in sight", () => {
+    const visualRequest: RadioSpokenCall = {
+      kind: "spoken",
+      id: "visual-request",
+      prompt: "Request a visual approach.",
+      expectedText:
+        "Canberra Approach, Lima Mike Sierra, airfield in sight, request visual approach runway three five.",
+      elements: [
+        { label: "Addressed station", accept: ["Canberra Approach", "Approach"], required: true },
+        { label: "Callsign", accept: ["Lima Mike Sierra", "LMS"], required: true },
+        {
+          label: "Field in sight",
+          accept: ["airfield in sight", "field in sight", "airport in sight"],
+          required: true,
+        },
+        {
+          label: "Request visual",
+          accept: ["request visual approach runway three five", "request visual approach"],
+          required: true,
+        },
+      ],
+    };
+
+    const out = evaluateSpokenCall(
+      visualRequest,
+      "Canberra Approach Lima Mike Sierra airfield insights request visual approach",
+    );
+
+    expect(out.isCorrect).toBe(true);
+    expect(out.missedRequired).toEqual([]);
+  });
 });
 
 describe("evaluateSpokenCall — aviation normalisation in action", () => {
@@ -324,5 +364,39 @@ describe("evaluateSpokenCall — aviation normalisation in action", () => {
     expect(evaluateSpokenCall(freq, "one two five point one, MXG").isCorrect).toBe(true);
     expect(evaluateSpokenCall(freq, "125.1 MXG").isCorrect).toBe(true);
     expect(evaluateSpokenCall(freq, "one two five decimal one MXG").isCorrect).toBe(true);
+  });
+
+  it("enforces token boundaries so short words never match inside unrelated words", () => {
+    const runwayCall: RadioSpokenCall = {
+      kind: "spoken",
+      id: "rwy-boundary",
+      prompt: "Read back runway.",
+      expectedText: "Runway one, Lima Echo Foxtrot.",
+      elements: [
+        { label: "Runway number", accept: ["one"], required: true },
+        { label: "Direction", accept: ["east"], required: true },
+      ],
+    };
+
+    const out = evaluateSpokenCall(runwayCall, "none done southeast");
+    expect(out.isCorrect).toBe(false);
+    expect(out.missedRequired.map((e) => e.label)).toEqual(["Runway number", "Direction"]);
+  });
+
+  it("does not allow missing trailing zero on headings, runways, or squawks", () => {
+    const readback: RadioSpokenCall = {
+      kind: "spoken",
+      id: "trailing-zero-guard",
+      prompt: "Read back heading and squawk.",
+      expectedText: "Heading two seven zero, squawk four one two zero.",
+      elements: [
+        { label: "Heading", accept: ["heading two seven zero", "heading 270"], required: true },
+        { label: "Squawk", accept: ["squawk four one two zero", "squawk 4120"], required: true },
+      ],
+    };
+
+    const out = evaluateSpokenCall(readback, "heading two seven squawk four one two");
+    expect(out.isCorrect).toBe(false);
+    expect(out.missedRequired.map((e) => e.label)).toEqual(["Heading", "Squawk"]);
   });
 });

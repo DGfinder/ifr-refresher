@@ -71,8 +71,8 @@ export const radioCallTemplates: RadioCallTemplate[] = [
     title: "Request taxi — {city}",
     prompt: "Make the initial call to {ground} to request taxi.",
     summaryTemplate:
-      "Clearance copied and readback confirmed at {city}. Switched to Ground. Ready to taxi. ATIS {atisCode} still current.",
-    expectedTextTemplate: "{ground}, {callsign}, POB {pob}, information {atisCode}, IFR, request taxi.",
+      "Clearance copied and readback confirmed at {city}, parked at the GA apron. Switched to Ground. Ready to taxi. ATIS {atisCode} still current.",
+    expectedTextTemplate: "{ground}, {callsign}, at the GA apron, POB {pob}, information {atisCode}, IFR, request taxi.",
     elements: [
       {
         label: "Addressed station",
@@ -83,6 +83,12 @@ export const radioCallTemplates: RadioCallTemplate[] = [
         label: "Callsign",
         acceptTemplates: ["{callsign}", "{callsignShort}"],
         required: true,
+      },
+      {
+        label: "Position",
+        acceptTemplates: ["at the GA apron", "GA apron", "at the apron", "apron"],
+        required: false,
+        hint: "Give Ground your apron or bay position so they can issue a taxi routing.",
       },
       {
         label: "Request",
@@ -540,7 +546,7 @@ export const radioCallTemplates: RadioCallTemplate[] = [
     prompt:
       "You have the airfield in sight and want to request a visual approach rather than the published instrument approach.",
     summaryTemplate:
-      "Inbound to {city}, being vectored by Approach for the published instrument approach. Conditions are CAVOK, airfield in sight at 12 miles.",
+      "Inbound to {city}, being vectored by Approach for the published instrument approach to runway {runway}. Conditions are CAVOK, airfield in sight at 12 miles.",
     lastTransmissionTemplate: {
       speaker: "atc",
       station: "approach",

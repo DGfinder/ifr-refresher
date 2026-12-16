@@ -30,7 +30,12 @@ import {
   AccordionTrigger,
 } from "@/shared/ui/accordion";
 
-function StudyPageContent() {
+interface StudyScreenProps {
+  sectionsOverride?: Section[];
+  basePath?: string;
+}
+
+function StudyPageContent({ sectionsOverride, basePath = "/study" }: StudyScreenProps) {
   const { progress, getStatus, setStatus, getCompletionStats } = useProgress();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -40,7 +45,7 @@ function StudyPageContent() {
   // bookmarked /study?section=radio-calls deep-links there so older URLs,
   // saved bookmarks, and home-screen shortcuts keep working.
   useEffect(() => {
-    if (searchParams.get("section") !== "radio-calls") return;
+    if (basePath !== "/study" || searchParams.get("section") !== "radio-calls") return;
     const params = new URLSearchParams();
     params.set("tab", "learn");
     const moduleId = searchParams.get("module");
@@ -48,10 +53,10 @@ function StudyPageContent() {
     const tag = searchParams.get("tag");
     if (tag) params.set("tag", tag);
     router.replace(`/radio?${params.toString()}`);
-  }, [router, searchParams]);
+  }, [basePath, router, searchParams]);
 
   // All sections available in study mode
-  const programSections = sections;
+  const programSections = sectionsOverride ?? sections;
   const requestedSectionId = searchParams.get("section");
   const requestedCategoryId = searchParams.get("category");
   const requestedModuleId = searchParams.get("module");
@@ -116,7 +121,7 @@ function StudyPageContent() {
     setSelectedCategoryId(null);
     setSelectedModuleId(null);
     setSearchQuery("");
-    router.replace(`/study?section=${encodeURIComponent(sectionId)}`, { scroll: false });
+    router.replace(`${basePath}?section=${encodeURIComponent(sectionId)}`, { scroll: false });
   };
 
   // Handle module selection
@@ -124,7 +129,7 @@ function StudyPageContent() {
     setSelectedModuleId(moduleId);
     const categoryParam = selectedCategoryId ? `&category=${encodeURIComponent(selectedCategoryId)}` : "";
     router.replace(
-      `/study?section=${encodeURIComponent(currentSection.sectionId)}${categoryParam}&module=${encodeURIComponent(moduleId)}`,
+      `${basePath}?section=${encodeURIComponent(currentSection.sectionId)}${categoryParam}&module=${encodeURIComponent(moduleId)}`,
       { scroll: false }
     );
     const currentStatus = getStatus(currentSection.sectionId, moduleId);
@@ -137,7 +142,7 @@ function StudyPageContent() {
   const handleBack = () => {
     setSelectedModuleId(null);
     const categoryParam = selectedCategoryId ? `&category=${encodeURIComponent(selectedCategoryId)}` : "";
-    router.replace(`/study?section=${encodeURIComponent(currentSection.sectionId)}${categoryParam}`, { scroll: false });
+    router.replace(`${basePath}?section=${encodeURIComponent(currentSection.sectionId)}${categoryParam}`, { scroll: false });
   };
 
   // Handle category selection
@@ -145,7 +150,7 @@ function StudyPageContent() {
     setSelectedCategoryId(categoryId);
     setSearchQuery("");
     const categoryParam = categoryId ? `&category=${encodeURIComponent(categoryId)}` : "";
-    router.replace(`/study?section=${encodeURIComponent(currentSection.sectionId)}${categoryParam}`, { scroll: false });
+    router.replace(`${basePath}?section=${encodeURIComponent(currentSection.sectionId)}${categoryParam}`, { scroll: false });
   };
 
   // Handle mark as completed
@@ -528,10 +533,10 @@ function NestedCategoryAccordion({
   );
 }
 
-export function StudyScreen() {
+export function StudyScreen(props: StudyScreenProps = {}) {
   return (
     <Suspense fallback={null}>
-      <StudyPageContent />
+      <StudyPageContent {...props} />
     </Suspense>
   );
 }
